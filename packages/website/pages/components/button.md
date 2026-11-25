@@ -87,7 +87,7 @@ title: Button
 
 ## RouterBtn
 
-`RouterBtn` is a `Btn` wrapped in Vue Router's `RouterLink`. It takes `to`, and props to apply when the route is active. It needs `vue-router` in your app (an optional peer dependency), so this site, which runs on VitePress's router, shows it as code only:
+`RouterBtn` is a `Btn` wrapped in Vue Router's `RouterLink`. It takes `to`, and props to apply when the route is active. It needs `vue-router` 4 or 5 in your app (an optional peer dependency), so this site, which runs on VitePress's router, shows it as code only:
 
 ```html
 <RouterBtn

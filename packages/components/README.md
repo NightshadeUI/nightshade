@@ -20,4 +20,4 @@ app.component('HGroup', HGroup);
 
 Their CSS sits in the `nightshade-components` layer. A system's components land in its layer through `cssLayer()` from `@nightshadeui/vite` (or `nightshade/vite`); an app's own can stay unlayered.
 
-`RouterBtn` needs `vue-router`. Overlays teleport into an element with `id="overlays"`.
+`RouterBtn` needs `vue-router` 4 or 5. Overlays teleport into an element with `id="overlays"`.
