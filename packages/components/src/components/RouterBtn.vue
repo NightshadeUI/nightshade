@@ -7,7 +7,16 @@
             tagName="a"
             :href="href"
             v-bind="actualProps(isActive, isExactActive)"
-            @click="navigate" />
+            @click="navigate">
+            <template
+                v-for="(_, name) in $slots"
+                :key="name"
+                #[name]="slotProps">
+                <slot
+                    :name="name"
+                    v-bind="slotProps || {}" />
+            </template>
+        </Btn>
     </RouterLink>
 </template>
 
