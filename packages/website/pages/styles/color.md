@@ -8,7 +8,7 @@ title: Color
 
 ## Ramps
 
-A ramp has steps `0` to `950`, from the canvas end to the ink end. Every ramp uses the same two curves, so step `500` of primary and step `500` of success have the same perceived lightness. That's what OKLCH buys you.
+A ramp has steps `0` to `950`, from the canvas end to the ink end. Ramps share the palette's curves by default. Per-ramp curves and multipliers can give the same step different lightness or chroma.
 
 <PaletteRamps />
 
@@ -30,7 +30,8 @@ Set `color-scheme` and the whole system follows. Nightshade's base sets `light d
 
 ### Contrast
 
-Each ramp also gets `--color-<ramp>-contrast`: black or white, whichever reads better on step `500` in each scheme. `--tone-fill-text` uses it.
+Each ramp also gets `--color-<ramp>-contrast`: black or white, chosen using the OKLCH lightness and chroma of step `500` in each scheme.
+Chromatic tones use it for `--tone-fill-text`. Check the contrast of the actual text and fill.
 
 ## Canvas roles
 

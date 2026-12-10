@@ -53,7 +53,8 @@ Each step is `light-dark(<light>, <dark>)`, where the dark value is the ramp mir
 
 ## The spec
 
-Every field is optional; anything you leave out takes the default. A `ramps` list replaces the default ramps, and must keep `base` and `primary`: the styles read them by name. The [Palette Studio](/studio) copies a complete spec for you.
+Top-level fields are optional. A supplied `ramps` list replaces the starter list.
+Each entry requires `name`, `hue`, `chroma` and `lightness`. The [Palette Studio](/studio) copies a complete spec for you.
 
 ```json
 {

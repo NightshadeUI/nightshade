@@ -2,23 +2,23 @@
 
 3.0 renames the color context to *tone*, makes every ramp scheme-aware, replaces per-tone variables with one finite set of roles, and makes components inherit their tone and size. Most of it is a mechanical rename.
 
-<!-- Keep in sync with packages/website/pages/migration.md: the same body, under a different header. -->
+<!-- #region migration -->
 
 ## What changed, and why
 
-- **`kind` is now `tone`**, everywhere: the prop, the classes and the variables. One word for one concept.
+- **Nightshade color props use `tone`.** Update `kind` on Nightshade controls and menu items.
 - **Every ramp is scheme-aware.** Each step is `light-dark(<light>, <dark>)`, with the dark ramp mirrored. `base-light`, `base-dark` and `--color-inverse-*` are gone: `base` covers both schemes, and `.tone-inverse` is `base` mirrored.
 - **Tones are contexts over ramps.** `.tone-<tone>` sets the context ramp, `--tone-0` to `--tone-950`. The generator writes one per ramp, so a new tone is a new ramp and nothing else.
 - **One set of tone roles, no per-tone variables.** `--ui-primary-surface-color` and friends are gone. Roles are stated once against the context ramp: `--tone-fill`, `--tone-text`, `--tone-border`… Read them inside a `.tone-*` context, or read the ramp step in app code.
 - **`surface` is `fill` for tones.** `--tone-fill` is a control's solid fill; `--surface-base` stays the canvas. One word each.
-- **Canvas roles are new.** Components and apps used to read `--color-base-200` for wells and dividers; now there are three surface levels (`--surface-base`, `--surface-shade`, `--surface-deep`), each with its border (`--border-base`…). The standard components read roles only, so they re-tone with one class.
+- **Canvas roles are new.** Components and apps used to read `--color-base-200` for wells and dividers; now there are three surface levels (`--surface-base`, `--surface-shade`, `--surface-deep`), each with its border (`--border-base`…). The standard controls read roles and the context ramp, so they follow the nearest tone class.
 - **New roles and settings.** `--tone-tint` and `--tone-tint-text` are a tone's soft background and the text on it. Each font face has its own line height (`--line-height-main|alt|monospace`), and the utilities gain `.text-m` and `.font-monospace`.
 - **Components inherit `tone` and `size`.** They used to default to `base` and `m` and stamp their own class, which broke context. Omit the prop, and a component takes the tone and size of its surroundings. `:root` still gives `base` and `m`. A bound `undefined` (`:tone="item.tone"`) counts as omitted, so `$nightshade.defaults` still reach it.
-- **States are shared.** Disabled and hover looks come from `--input-disabled-opacity|filter` and `--input-hover-overlay|filter`, not per-component values. Focus rings show on `:focus-visible` (text fields: `:focus-within`), so a mouse click no longer rings a button.
+- **States are shared.** Disabled and hover looks come from `--input-disabled-opacity|filter` and `--input-hover-overlay|filter`, not per-component values. Buttons use `:focus-visible`. A text field's wrapper uses `:focus-within` whenever the input has focus.
 - **Geometry is tighter.** Round controls take half their own height as radius. Check custom CSS that compensated for that.
 - **`--ui-*-z` is gone.** Stacking order has nothing to do with color. Focused controls still rise above their neighbours.
 - **Radius is a scale.** `--border-radius` is now `--radius-m`, with `--radius-s` and `--radius-l` beside it.
-- **The palette is yours.** `@nightshadeui/stylesheets` no longer brings one: import your generated `palette.css` next to it, or the starter `@nightshadeui/stylesheets/palette.css` while prototyping. The styles read `base`, `primary` and `secondary` by name, and the generator throws on a spec without them.
+- **The palette is yours.** `@nightshadeui/stylesheets` no longer brings one: import your generated `palette.css` next to it, or the starter `@nightshadeui/stylesheets/palette.css` while prototyping. Current 3.x styles require `base` and `primary`. The starter also includes `secondary`.
 - **The palette spec speaks ramps and curves.** `scales` is `ramps`, `lightnessScale` is `lightnessCurve`, `int` is `chroma` and `lum` is `lightness`. `reverse` is gone: replace `base-light` and `base-dark` with one `base` ramp.
 - **`@nightshadeui/core` is `@nightshadeui/components`**, and `coreComponents` is `standardComponents`. It's an opt-in: the styles don't need it, but it now depends on `@nightshadeui/stylesheets`, and declares `vue-router` as an optional peer for `RouterBtn`.
 - **`GhyphXmark` is spelled `GlyphXmark`.**
@@ -106,18 +106,17 @@ The inverse ramp mirrors `base` by position, not by subtracting from 950:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `--color-base-*` | 950 | 900 | 800 | 700 | 600 | 500 | 400 | 300 | 200 | 100 | 50 | 0 |
 
-Raw ramp steps can stay in single-tone components. In multi-tone ones, and wherever a role names the use, replace them: `--color-base-0` → `--surface-base`, `--color-base-100`/`200` for wells → `--surface-deep`, for dividers → the border of the surface they sit on. Per-tone variables become the role inside a context: `color: var(--ui-primary-text-color)` → `class="tone-primary"` and `color: var(--tone-text)`. Ramps are scheme-aware now, so `light-dark(var(--color-x-300), var(--color-x-700))` is just `var(--color-x-300)`.
+Raw ramp steps can stay in single-tone components. In multi-tone ones, and wherever a role names the use, replace them: `--color-base-0` → `--surface-base`, `--color-base-100`/`200` for wells → `--surface-deep`, for dividers → the border of the surface they sit on. Per-tone variables become the role inside a context: `color: var(--ui-primary-text-color)` → `class="tone-primary"` and `color: var(--tone-text)`. Revisit each explicit `light-dark()` pair. A single ramp token can replace it when the mirrored step produces the intended dark color.
 
 ## Palette spec
 
-A complete spec has the three ramps the styles read. The curves are optional, with twelve values each, one per step:
+This spec includes the two required ramps. Optional curves take twelve values each, one per step.
 
 ```json
 {
     "ramps": [
         { "name": "base", "hue": 320, "chroma": 0.2, "lightness": 1 },
-        { "name": "primary", "hue": 340, "chroma": 1.2, "lightness": 1 },
-        { "name": "secondary", "hue": 172, "chroma": 0.72, "lightness": 1 }
+        { "name": "primary", "hue": 340, "chroma": 1.2, "lightness": 1 }
     ]
 }
 ```
@@ -136,7 +135,7 @@ A complete spec has the three ramps the styles read. The curves are optional, wi
 Run it on a clean working tree, then review the diff. It covers the mechanical renames. `--Bubble-filter` and `--Tab-filter` take the whole `drop-shadow(…)` now, so wrap the old values. What needs a human: per-tone variables (`--ui-primary-surface-color`), each of which becomes a role inside a `.tone-*` class or a ramp step in app code; ramp-to-role replacements; and the `.color-<tone>` utilities, which become two classes.
 
 ```bash
-perl -pi -e '
+git ls-files -z -- '*.vue' '*.css' '*.ts' | xargs -0 perl -pi -e '
     BEGIN {
         @steps = (0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950);
         %mirror = map { $steps[$_] => $steps[$#steps - $_] } 0 .. $#steps;
@@ -186,12 +185,12 @@ perl -pi -e '
     s/\bGhyphXmark\b/GlyphXmark/g;
     s/\bactiveKind\b/activeTone/g;
     s/\btooltipKind\b/tooltipTone/g;
-    s/(?<![\w-])kind(?==")/tone/g;
-    s/:kind(?==)/:tone/g;
-' $(git ls-files '*.vue' '*.css' '*.ts')
+' --
 ```
 
-Check `kind:` keys in your own objects by hand: menu items and `$nightshade.defaults` need `tone:`, anything else may not.
+Review `kind` and `:kind` attributes and object keys by hand. Rename those that
+select a Nightshade tone, including menu items and `$nightshade.defaults`.
+An unrelated component can have its own prop named `kind`.
 
 ## Migrating a repository
 
@@ -200,4 +199,6 @@ Check `kind:` keys in your own objects by hand: menu items and `$nightshade.defa
 3. **Mechanical renames.** On a clean working tree, run the script above and review the diff.
 4. **Manual pass.** Search for what the script leaves: `--ui-`, `light-dark(`, `kind:`, `color-primary`… Turn per-tone variables into a `.tone-*` class plus a role, or into the ramp step they meant. Ramp steps in single-tone components can stay; swap them for a canvas role where one names the use (`--surface-deep` for a well). Replace `useScroller` with a `ScrollerController`.
 5. **Defaults.** Components inherit `tone` and `size` now. Look for places that relied on a `base` or `m` default inside a toned or sized region, and set the prop explicitly where the old look was intended.
-6. **Check.** Run `npx nightshade-methodology tokens`, build, and look at both color schemes, with the keyboard too: focus rings now show on keyboard focus only.
+6. **Check.** Run `npx nightshade-methodology tokens`, build, and check both color schemes. Tab through buttons and fields to check their focus indicators.
+
+<!-- #endregion migration -->

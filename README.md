@@ -47,7 +47,7 @@ Want the standard components too? `npm i nightshade` bundles the styles and `@ni
 npm i --save-dev @nightshadeui/methodology
 ```
 
-It writes the always-on rules into your `AGENTS.md` and installs the `nightshade` skill (`/nightshade` in Claude Code): the token catalog, the palette workflow, the component grammar, recipes and a token checker. See [`packages/methodology`](packages/methodology/README.md).
+It links the always-on rules from your `AGENTS.md` and installs the `nightshade` skill (`/nightshade` in Claude Code): the token catalog, the palette workflow, the component grammar, recipes and a token checker. See [`packages/methodology`](packages/methodology/README.md).
 
 ## Tokens in one paragraph
 

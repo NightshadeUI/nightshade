@@ -1,6 +1,7 @@
 # Token catalog
 
-Every variable the styles define, by tier. Defaults are Nightshade's; the project may override any of them at its `:root`.
+Nightshade's public tokens and their defaults, grouped by tier. Each section shows
+where the value is declared and which elements inherit it.
 
 ## Scales
 
@@ -8,18 +9,18 @@ Enumerable ladders, in `scales/`. Single values live in `settings/`, below.
 
 ### Color ramps
 
-Generated into the app's `palette.css`, one ramp per entry in the palette spec. `base` and `primary` are required; the styles read them by name. The starter spec adds `tertiary`, `success`, `warning` and `danger`.
+Generated into the app's `palette.css`, one ramp per entry in the palette spec. `base` and `primary` are required; the styles read them by name. The starter spec adds `secondary`, `tertiary`, `success`, `warning` and `danger`.
 
 | Variable | Meaning |
 |----------|---------|
 | `--color-<ramp>-<step>` | step `0`, `50`, `100`, `200` … `900`, `950`; `0` is the canvas end in both schemes |
-| `--color-<ramp>-contrast` | black or white, whichever reads on step 500 (per scheme) |
+| `--color-<ramp>-contrast` | black or white, selected for step 500 by a lightness and chroma threshold in each scheme |
 
 Single-tone components may read these directly. Multi-tone components read them through roles and the context ramp, so that they follow `.tone-*`.
 
 ### Spacing
 
-`--sp` is the grid unit (8px). Steps are multiples of it: `--sp0-25`, `--sp0-5`, `--sp1`, `--sp1-5`, `--sp2`, `--sp2-5`, `--sp3` … `--sp10`, then `--sp12`, `--sp16`, `--sp20` and every fourth step to `--sp100`. Override `--sp` and the whole system re-grids.
+`--sp` is the grid unit (8px). Steps are multiples of it: `--sp0-25`, `--sp0-5`, `--sp1`, `--sp1-5`, `--sp2`, `--sp2-5`, `--sp3` … `--sp10`, then `--sp12`, `--sp16`, `--sp20` and every fourth step to `--sp100`. Override `--sp` at the root to resize lengths derived from the grid.
 
 ### Radius
 
@@ -108,7 +109,7 @@ The page, read from the base ramp. A tone context never changes them.
 | `--text-subtle` | base 600 | secondary text |
 | `--text-faint` | base 500 | hints, captions, placeholders |
 | `--shadow-light|medium|heavy` | black at 10/20/30% (dark: 20/40/60%) | reference colors for shadow geometry |
-| `--text-shadow-auto` | the inverse of the current text color at 25% | lifts text off any fill |
+| `--text-shadow-auto` | inverted current text color at 25% when relative RGB is supported, otherwise transparent | shadow color for text over a fill |
 | `--translucency-mix-light|medium|heavy` | 15%, 50%, 75% | how much background shows through |
 | `--translucency-blur` | 3px | backdrop blur |
 | `--translucency-highlight` | white at 50% / 16% | the inner rim light |
@@ -119,7 +120,7 @@ A surface pairs with the border of the same level: a divider on `--surface-shade
 
 Stated once against the context ramp; read them inside any `.tone-*` context.
 
-| Role | Step | Neutral (`base`) override |
+| Role | Step | `base` override |
 |------|------|---------------------------|
 | `--tone-text` | 600 | 900 |
 | `--tone-tint` | 100 | — |
@@ -132,7 +133,10 @@ Stated once against the context ramp; read them inside any `.tone-*` context.
 | `--tone-focus-outline` | 300 | `--input-focus-outline` |
 | `--tone-focus-border` | 600 | `--input-focus-border` |
 
-Tint is a soft background with readable text on it (chips, badges, callouts). Fill is a control's solid face, with `--tone-fill-text` on it. Top and bottom are the ends of a filled control's gradient.
+The inverse context has its own overrides. For example, its fill is `--tone-0`,
+which maps to `--color-base-950`.
+
+Tint is a soft background paired with tint text (chips, badges, callouts). Fill is a control's solid face, with `--tone-fill-text` on it. Top and bottom are the ends of a filled control's gradient.
 
 ### When nothing fits
 

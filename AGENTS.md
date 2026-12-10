@@ -1,6 +1,6 @@
 ## Nightshade
 
-Nightshade is a seed for application-owned design systems: principles, styles as CSS variables, and a palette generator. Standard Vue components and other packages are opt-ins. It is published as a set of `@nightshadeui/*` libraries. It is not an end-user app: there is no app container, no mesh-ioc and no managers in the packages. Read the Flexent rules above through that lens.
+Nightshade is a seed for application-owned design systems: principles, styles as CSS variables, and a palette generator. Standard Vue components and other packages are opt-ins. It is published as a set of `@nightshadeui/*` libraries. It is not an end-user app: there is no app container, no mesh-ioc and no managers in the packages. Read the linked Flexent rules through that lens.
 
 ### The model
 
@@ -16,7 +16,7 @@ Principles → styles (`stylesheets`) → the app's own system. Simplicity is th
 - Utility: `util` (geometry helpers, `dom/` input classes, `readStored`/`writeStored`). Framework-free.
 - Vite plugins: `vite` (`cssLayer`, `cssLayerOrder` for cascade layers). Re-exported as `nightshade/vite`.
 - Distribution: `nightshade`, a thin umbrella package. No runtime logic here.
-- Methodology: `methodology`, the rules and the `nightshade` skill for apps grown from the seed. Its `AGENTS.md` is the source of the Nightshade methodology block above (synced with `npx nightshade-methodology sync`). When the model, tokens or grammar change, update it and the skill references with them.
+- Methodology: `methodology`, the rules and the `nightshade` skill for apps grown from the seed. Its `AGENTS.md` is the source for `.agents/nightshade/RULES.md` (synced with `npx nightshade-methodology sync`). When the model, tokens or grammar change, update it and the skill references with them.
 - Website: `website`, the VitePress documentation site (private). It is an app grown from the seed, built on the `docs` theme: its navigation is its `themeConfig`, and the Palette Studio, the look playground and the opt-in demos are its own.
 
 ### Library conventions
@@ -30,7 +30,7 @@ Principles → styles (`stylesheets`) → the app's own system. Simplicity is th
 
 ### Components and CSS
 
-The Nightshade methodology block above applies to the packages too: tiers, roles, the variable grammar, the prop grammar and class naming. On top of it:
+The linked Nightshade methodology applies to the packages too: tiers, roles, the variable grammar, the prop grammar and class naming. On top of it:
 
 - The standard components and the opt-ins' components are multi-tone: they read roles and the context ramp, never `--color-*`. The website is an app, and its single-tone views and components may read ramps directly.
 - Drive visual variants through context classes (`tone-*`, `input-size-*`) and computed style objects (`baseStyle`, `effectiveStyle`).

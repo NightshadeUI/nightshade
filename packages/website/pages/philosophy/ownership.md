@@ -38,10 +38,15 @@ Tone roles are stated on every tone context, not only on `:root`, so reassign th
 
 ## Add tones for your domain
 
-Plans, environments, statuses: if your product has a color vocabulary, make each word a tone. Add a ramp to the spec and regenerate:
+Plans, environments, statuses: if your product has a color vocabulary, add a ramp for each tone you need. Append an entry like this to the existing `ramps` array, then regenerate the palette.
 
 ```json
-{ "ramps": [{ "name": "pro", "hue": 290, "chroma": 1, "lightness": 1 }] }
+{
+    "name": "pro",
+    "hue": 290,
+    "chroma": 1,
+    "lightness": 1
+}
 ```
 
 The generator writes `--color-pro-*` and `.tone-pro`, and every role resolves against it. Now `<Btn tone="pro">` works, and so does `<section class="tone-pro">` around anything.
@@ -62,7 +67,7 @@ A handful of variables sets the character of the whole system:
 
 ## Wrap, map or replace components
 
-Your system's components can wrap the standard ones, or skip them and read the same roles directly. Already on a component library? Map its variables to the roles once, at your `:root`. Either way, everything speaks the same grammar.
+Your system's components can wrap the standard ones, or skip them and read the same roles directly. Already on a component library? Map its variables to Nightshade roles on the library control so they pick up the surrounding tone.
 
 ```vue
 <template>
@@ -76,7 +81,7 @@ Need a look the standard control doesn't have? Write it on the [grammar](/compon
 
 ## Ship it as your package
 
-Put your CSS in its own cascade layer after Nightshade's, and publish it. Apps depend on your system, not on Nightshade directly. Nightshade's names, then yours, before any `@import`. The first `@layer` in the document is the order: [Tokens](/styles/#cascade-layers). Your components land in your layer through `cssLayer('acme')` in the package's Vite build; they never write `@layer`.
+Put your CSS in its own cascade layer after Nightshade's, and publish it. Apps depend on your system, not on Nightshade directly. Nightshade's names, then yours, before any `@import`. Declare the order before any component styles load. [Tokens](/styles/#cascade-layers). Your components land in your layer through `cssLayer('acme')` in the package's Vite build; they never write `@layer`.
 
 ```css
 @layer nightshade, nightshade-docs, nightshade-components, acme;
@@ -103,7 +108,7 @@ The methodology package teaches agents the same model: the tiers, the complete r
 npm i --save-dev @nightshadeui/methodology
 ```
 
-It adds the rules to your `AGENTS.md` and installs the `nightshade` skill, which Claude Code exposes as `/nightshade`. `npx nightshade-methodology tokens src` reports CSS that breaks the variable grammar.
+It adds a pointer to the rules in your `AGENTS.md` and installs the `nightshade` skill, which Claude Code exposes as `/nightshade`. `npx nightshade-methodology tokens src` reports CSS that breaks the variable grammar.
 
 ## Shortcuts that cost later
 

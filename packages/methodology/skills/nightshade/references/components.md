@@ -1,16 +1,16 @@
 # Components
 
-A component reads roles and the size context, exposes its own knobs as `--<Component>-*`, and takes its tone and size from wherever it's placed. Do that, and it snaps into any tone, size and scheme with nothing extra.
+Use local CSS variables to express how a control draws its current tone, size and state.
 
 ## The variable grammar
 
-Every knob is defaulted on the component's root class and read without fallbacks:
+Declare each local variable on the component's root class and read it without a fallback.
 
 | Kind | Named after | Holds | Examples |
 |------|-------------|-------|----------|
 | Color | a role | a color | `--Btn-fill`, `--Chip-text`, `--Toggle-border`, `--Btn-shadow`, `--InputBase-outline` |
-| Value | a CSS property | a full value | `--Btn-background`, `--Btn-box-shadow`, `--Toggle-border-size`, `--Chip-radius`, `--Bubble-filter` |
-| Size | a metric | a length | `--Btn-size`, `--Btn-padding`, `--Btn-gap`, `--Btn-font-size` |
+| Value | a CSS property | a full value | `--Btn-background`, `--Btn-box-shadow`, `--Bubble-filter` |
+| Size | a metric | a length | `--Btn-size`, `--Btn-padding`, `--Toggle-border-size`, `--Chip-radius` |
 
 The property is the one the value feeds: a shadow drawn with `filter: drop-shadow()` is `--Bubble-filter`, a glyph's `text-shadow` is `--Checkbox-mark-text-shadow`. A color variable always holds a color: to drop a shadow, set its geometry (`--Btn-box-shadow: none`) or the color to `transparent`, never the color to `none`.
 
@@ -25,7 +25,8 @@ Color knobs feed value knobs, which keeps geometry in one place:
 
 ## Writing a component
 
-A system's or library's component CSS lands in its cascade layer through the `cssLayer()` Vite plugin ([model.md](model.md#cascade-layers)): don't write `@layer` in the component, and don't list Nightshade's order there. The system's CSS entry does that once. An app's own components need neither: their CSS can stay unlayered ([model.md](model.md#the-apps-css)). The order inside a scoped style block is: base, then states, then looks and modifiers.
+Group scoped styles by base rules, states, then visual variants. The library build
+places them in the system's [cascade layer](model.md#cascade-layers).
 
 ```vue
 <template>
@@ -42,7 +43,9 @@ A system's or library's component CSS lands in its cascade layer through the `cs
             },
         ]"
         :disabled="disabled">
-        <span class="Label">{{ label }}</span>
+        <span class="Label">
+            {{ label }}
+        </span>
     </button>
 </template>
 
@@ -53,10 +56,10 @@ export default {
         label: { type: String },
         tone: { type: String },
         size: { type: String },
-        round: { type: Boolean, default: false },
-        outline: { type: Boolean, default: false },
-        flat: { type: Boolean, default: false },
-        disabled: { type: Boolean, default: false },
+        round: Boolean,
+        outline: Boolean,
+        flat: Boolean,
+        disabled: Boolean,
     },
 
 };
@@ -118,14 +121,15 @@ export default {
 </style>
 ```
 
-What makes it snap:
+Use the major height and padding for a single-line control, and the minor height
+for a knob or a companion such as a checkbox. Leave line height inherited.
+A round control uses half its height as its radius. Keep border width stable
+when selection changes so neighboring controls stay in place.
 
-- **Context, not defaults.** `tone` and `size` have no default value, and the class is added only when the prop is set. Without them, the component inherits the region's tone and size.
-- **Heights, not padding.** A single-line control has a fixed `height` from `--input-major-height` and is `border-box`, so it lands on the grid. Inner or companion elements use `--input-minor-height` and sit centered beside it. Leave line-height inherited (`--line-height`, `--sp2`). Padding is the padding token: don't subtract the border from it. Content doesn't jump when `outline` stays a look.
-- **Looks, not selected.** `outline` is a look. Chosen drops `ghost`; the rest stay ghost. Don't toggle a border as selected, especially in a row or toolbar that would jump.
-- **Roles, not ramps, when it's multi-tone.** A control that takes a `tone` reads roles, and the context ramp (`--tone-200`) when none fits, never `--color-*`. A single-tone component may read ramp steps directly. Neither calls `light-dark()`.
-- **Shared states.** Disabled uses `--input-disabled-opacity` and `--input-disabled-filter`. Hover on a filled control is an overlay of `--input-hover-overlay`; hover on a well is `filter: var(--input-hover-filter)`. Focus rings use `:focus-visible` (`:focus-within` for text fields) with the focus roles.
-- **A round control's radius is half its own height**, never a radius token.
+Use the shared disabled opacity and filter. Hover uses `--input-hover-overlay`
+on filled controls and `--input-hover-filter` on wells. Draw focus with the
+tone's focus roles. A text-field wrapper uses `:focus-within` to reflect focus
+on the input inside it.
 
 ## Naming classes
 
@@ -138,8 +142,8 @@ Controls share one set of props. A new control takes the ones that make sense fo
 
 | Prop | Effect |
 |------|--------|
-| `tone` | the tone; inherits the context when omitted |
-| `size` | `xs` `s` `m` `l` `xl`; inherits the context when omitted |
+| `tone` | the tone; inherits context unless an app default supplies it |
+| `size` | `xs` `s` `m` `l` `xl`; inherits context unless an app default supplies it |
 | `flat` | no gradient, no raised shadow |
 | `outline` | a border in `--tone-border`. A look, not selected |
 | `ghost` | no surface; text in `--tone-text`. Unchosen stays ghost; chosen drops it |
@@ -170,7 +174,8 @@ Or register all of them: `standardComponents` maps every name to its component.
 
 ## App-wide defaults
 
-Every standard component resolves a prop in three steps: the prop passed, then `$nightshade.defaults`, then its own default. Provide the defaults once:
+Standard controls that use Nightshade defaults resolve a prop in this order:
+explicit value, `$nightshade.defaults`, component default. Provide shared defaults once.
 
 ```ts
 import { reactive } from 'vue';
@@ -190,4 +195,8 @@ app.provide('$nightshade', reactive({
 
 ## Another component library
 
-Skip `@nightshadeui/components` and map the library's own variables to the roles and context, once, at `:root` (or on its root class). The library then follows tones, sizes and schemes like everything else.
+Map the library's variables where their inputs are in scope. A canvas role can
+be mapped at `:root`. For a variable that should follow nested tone or size
+classes, declare the mapping on the control itself or on each relevant context.
+A variable defined as `var(--tone-fill)` at `:root` inherits the root's
+resolved fill even inside a different tone.
