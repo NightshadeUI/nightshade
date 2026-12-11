@@ -23,6 +23,10 @@ Nightshade supplies a pixel-based type scale. Its default body size is
 sizes and unitless line heights in your system's layer so multi-line titles
 have room between lines.
 
+Reserve `h1`–`h6` for the sections of a document. Give application titles and panel headers an app-owned
+component, role class or utility. The chat, inbox and data cards share the site’s `SectionTitle` component.
+Its typography is independent of the article’s heading levels. [See the examples](/components/examples)
+
 Code is the same. Nightshade sets the monospace face on `pre` and `code`, not their size. Map code blocks for the whole app, and inline code inside running text only: a bare `code` rule in your layer would beat the `<code>` labels that components in lower layers draw.
 
 ```css
@@ -48,11 +52,14 @@ h2 { font-size: var(--font-size-xxl);  line-height: 1.2; } /* 40px */
 | `--font-weight-heavy` | 700 |
 | `--line-height` | `--sp2` |
 | `--line-height-main`, `-alt`, `-monospace` | `--line-height` |
-| `--line-height-prose` | `1.5` |
+| `--line-height-prose` | `1.35` |
 
 `--font-weight-bold` is 500, not 700: on screens, medium usually reads as bold without shouting. Set it to what your typeface needs.
 
-`--line-height` is `--sp2`: one line of a single-line control. The page sets it and everything inherits it, so application components don't fight an irregular line height to fit the grid. Don't set `line-height` to a spacing step. Running text reads `--line-height-prose` (a ratio, `1.5`), or takes the `.prose` class. Headings are the app's: map the tags, with a display ratio, not `--line-height-prose`.
+The default body line height of `--sp2` fits a single-line control or label to the spacing grid.
+Give text that can wrap its own leading. Apply `.prose` to a paragraph or a container of messages,
+or set `line-height: var(--line-height-prose)`. Headings use the display ratios in the app’s type scale.
+For de-emphasized descriptions and empty notices, the standard [Hint](/components/hint) supplies both leading and color.
 
 ```css
 .Article {

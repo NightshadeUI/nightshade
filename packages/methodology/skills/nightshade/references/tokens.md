@@ -9,7 +9,9 @@ Enumerable ladders, in `scales/`. Single values live in `settings/`, below.
 
 ### Color ramps
 
-Generated into the app's `palette.css`, one ramp per entry in the palette spec. `base` and `primary` are required; the styles read them by name. The starter spec adds `secondary`, `tertiary`, `success`, `warning` and `danger`.
+- The generator writes one ramp per spec entry into the app's `palette.css`.
+- Include `base` and `primary`. The starter spec also supplies `secondary`, `tertiary`, `success`, `warning` and
+  `danger`.
 
 | Variable | Meaning |
 |----------|---------|
@@ -20,7 +22,9 @@ Single-tone components may read these directly. Multi-tone components read them 
 
 ### Spacing
 
-`--sp` is the grid unit (8px). Steps are multiples of it: `--sp0-25`, `--sp0-5`, `--sp1`, `--sp1-5`, `--sp2`, `--sp2-5`, `--sp3` … `--sp10`, then `--sp12`, `--sp16`, `--sp20` and every fourth step to `--sp100`. Override `--sp` at the root to resize lengths derived from the grid.
+- `--sp` defaults to 8px. Override it at the root to resize lengths derived from the grid.
+- Steps include `--sp0-25`, `--sp0-5`, `--sp1`, `--sp1-5`, `--sp2`, `--sp2-5`, then integers through `--sp10` and
+  every fourth step from `--sp12` to `--sp100`.
 
 ### Radius
 
@@ -66,15 +70,21 @@ Single values, in `settings/`. Same tier as the scales; some pick a step of one.
 | `--font-size`, `--font-weight` | `--font-size-m`, `--font-weight-normal` (the body text) |
 | `--line-height` | `--sp2` |
 | `--line-height-main|alt|monospace` | `--line-height`; set one where a face needs its own |
-| `--line-height-prose` | `1.5`, a ratio, for running text (`.prose`) |
+| `--line-height-prose` | `1.35`, a ratio, for running text (`.prose`) |
 
-Nightshade does not map `h1`–`h6`. The app (or the system grown from the seed) maps tags to `--font-size-*` and sets a display line-height, a ratio, in its cascade layer. Don't scope the ladder to `.Prose` only. Code is the app's too: `pre` takes a size step and a ratio app-wide, inline `code` a step inside running text (`p > code`), never the bare tag. Layer order: [model.md](model.md#cascade-layers).
+- Map prose headings (`h1`–`h6`) to `--font-size-*` in the system layer. Set a unitless line height and apply the heading
+  ladder app-wide.
+- Give `pre` a size step and unitless line height app-wide. Size inline `code` inside running text, such as `p >
+  code`. [Cascade layers](model.md#cascade-layers)
 
 ### Controls
 
 Fixed for every size: `--input-border-size` (1px), `--input-outline-size` (2px), `--input-outline-offset` (0).
 
-Shared states: `--input-disabled-opacity` (.6), `--input-disabled-filter` (`saturate(50%)`), `--input-hover-overlay` (a 10% grey, for filled controls), `--input-hover-filter` (`brightness(.96)`, for wells), `--input-focus-outline` and `--input-focus-border` (primary 300 and 600: the neutral tones' focus ring; point them at another ramp for another accent).
+- Disabled controls use `--input-disabled-opacity` (.6) and `--input-disabled-filter` (`saturate(50%)`).
+- Fills use `--input-hover-overlay` (10% grey). Wells use `--input-hover-filter` (`brightness(.96)`).
+- Neutral focus uses `--input-focus-outline` and `--input-focus-border` (primary 300 and 600). Change these settings
+  for a different accent.
 
 ## Context
 
@@ -140,8 +150,22 @@ Tint is a soft background paired with tint text (chips, badges, callouts). Fill 
 
 ### When nothing fits
 
-In a single-tone component, read the ramp step you mean (`--color-primary-50`). In a multi-tone component, read the context ramp: `background: var(--tone-50)` inside a tone context follows the tone and the scheme. Add a role only when every tone can answer it; a role that only makes sense for one tone is a ramp step in disguise.
+- A single-tone component can read the named ramp step, such as `--color-primary-50`.
+- A multi-tone component reads the current context. Add a role when it has meaning across tones.
+
+```css
+.Chip {
+    background: var(--tone-50);
+}
+```
 
 ## Utilities
 
-Single-purpose, low specificity: `.color-subtle`, `.color-faint`, `.color-tone` (text in `--tone-text`; pair it with a `.tone-*` class), `.text-xxxs` … `.text-xxxl`, `.text-thin|light|normal|bold|heavy`, `.font-alt`, `.font-monospace`, `.prose`, `.nowrap`, `.flex-1` … `.flex-12`. Optional modules: `@nightshadeui/stylesheets/kbd` and `/transitions`.
+- Text color: `.color-subtle`, `.color-faint`, `.color-tone`. Pair `.color-tone` with a `.tone-*` context for
+  `--tone-text`.
+- Typography: `.text-xxxs` … `.text-xxxl`, `.text-thin|light|normal|bold|heavy`, `.font-alt`, `.font-monospace`,
+  `.prose`.
+- Body leading fits a single line to the `--sp` grid. Give multiline text an appropriate line height. Apply
+  `.prose` to a paragraph, message, or group of descriptions to inherit `--line-height-prose`.
+- Layout: `.nowrap`, `.flex-1` … `.flex-12`.
+- Optional stylesheet modules: `@nightshadeui/stylesheets/kbd` and `@nightshadeui/stylesheets/transitions`.

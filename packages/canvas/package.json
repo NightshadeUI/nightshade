@@ -15,18 +15,21 @@
     },
     "files": [
         "dist",
-        "src"
+        "src",
+        "!src/test"
     ],
     "scripts": {
         "build:watch": "vite build --watch",
-        "build": "NODE_ENV=production vite build"
+        "build": "NODE_ENV=production vite build",
+        "test": "cd src/test && node --test"
     },
     "peerDependencies": {
         "vue": "^3.5.22"
     },
     "dependencies": {
+        "@flexent/dom": "^2.27.0",
+        "@flexent/init-decorator": "^2.27.0",
         "@nightshadeui/util": "3.18.0",
-        "@flexent/init-decorator": "^2.24.0",
         "mesh-ioc": "^4.3.1",
         "nanoevent": "^1.0.0"
     },

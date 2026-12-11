@@ -10,7 +10,9 @@
                 </div>
                 <h1>
                     Grow your own<br />
-                    <span class="GradientText">design system</span>
+                    <span class="GradientText">
+                        design system
+                    </span>
                 </h1>
                 <p class="Lead">
                     Not a framework to fight, a seed to grow from: CSS variables first,
@@ -29,6 +31,7 @@
                         tagName="a"
                         :href="withBase('/philosophy/')"
                         label="Read the philosophy"
+                        tone="secondary"
                         size="l"
                         icon="fas fa-arrow-right"
                         iconPos="right" />
@@ -37,16 +40,24 @@
                     class="Install"
                     title="Copy"
                     @click="copyInstall">
-                    <span class="Prompt">$</span>
-                    <code>npm i nightshade</code>
+                    <span class="Prompt">
+                        $
+                    </span>
+                    <code>
+                        npm i nightshade
+                    </code>
                     <i :class="copied ? 'fas fa-check' : 'far fa-copy'" />
                 </button>
             </div>
             <div class="Specimen">
                 <div class="Glass">
                     <div class="SpecimenHeader">
-                        <span class="SpecimenTitle">Turn the hue</span>
-                        <span class="HueValue">{{ hue }}°</span>
+                        <span class="SpecimenTitle">
+                            Turn the hue
+                        </span>
+                        <span class="HueValue">
+                            {{ hue }}°
+                        </span>
                     </div>
                     <Slider
                         class="HueSlider"
@@ -101,10 +112,14 @@
                             tone="secondary" />
                         <Btn label="Cancel" />
                     </div>
-                    <p class="Footnote">
-                        The switches above set <code>$nightshade.defaults</code> for this whole site.
-                        <a :href="withBase('/components/#app-wide-defaults')">Your app can do the same.</a>
-                    </p>
+                    <Hint class="Footnote">
+                        The switches above set <code>
+                            $nightshade.defaults
+                        </code> for this whole site.
+                        <a :href="withBase('/components/#app-wide-defaults')">
+                            Your app can do the same.
+                        </a>
+                    </Hint>
                 </div>
             </div>
         </div>
@@ -329,9 +344,7 @@ h1 .GradientText {
 }
 
 .Footnote {
-    margin: 0;
     font-size: var(--font-size-xs);
-    color: var(--text-faint);
 }
 
 .Footnote code {

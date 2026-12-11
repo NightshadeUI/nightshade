@@ -1,49 +1,25 @@
-import BaseMenu from './BaseMenu.vue';
-import Btn from './Btn.vue';
-import Bubble from './Bubble.vue';
-import Checkbox from './Checkbox.vue';
-import Chip from './Chip.vue';
-import ContextMenu from './ContextMenu.vue';
-import ContextPopup from './ContextPopup.vue';
-import Filler from './Filler.vue';
-import HGroup from './HGroup.vue';
-import InputBase from './InputBase.vue';
-import InputGroup from './InputGroup.vue';
-import InputSelect from './InputSelect.vue';
-import InputText from './InputText.vue';
-import InputTextarea from './InputTextarea.vue';
-import ModalOverlay from './ModalOverlay.vue';
-import RouterBtn from './RouterBtn.vue';
-import Slider from './Slider.vue';
-import Tab from './Tab.vue';
-import TabCap from './TabCap.vue';
-import Toggle from './Toggle.vue';
-import ToolPanel from './ToolPanel.vue';
-import Tooltip from './Tooltip.vue';
-import VGroup from './VGroup.vue';
-
-export {
-    BaseMenu,
-    Btn,
-    Bubble,
-    Checkbox,
-    Chip,
-    ContextMenu,
-    ContextPopup,
-    Filler,
-    HGroup,
-    InputBase,
-    InputGroup,
-    InputSelect,
-    InputText,
-    InputTextarea,
-    ModalOverlay,
-    RouterBtn,
-    Slider,
-    Tab,
-    TabCap,
-    Toggle,
-    ToolPanel,
-    Tooltip,
-    VGroup,
-};
+export { default as BaseMenu } from './BaseMenu.vue';
+export { default as Btn } from './Btn.vue';
+export { default as Bubble } from './Bubble.vue';
+export { default as Checkbox } from './Checkbox.vue';
+export { default as Chip } from './Chip.vue';
+export { default as ContextMenu } from './ContextMenu.vue';
+export { default as ContextPopup } from './ContextPopup.vue';
+export { default as FieldLabel } from './FieldLabel.vue';
+export { default as Filler } from './Filler.vue';
+export { default as HGroup } from './HGroup.vue';
+export { default as Hint } from './Hint.vue';
+export { default as InputBase } from './InputBase.vue';
+export { default as InputGroup } from './InputGroup.vue';
+export { default as InputSelect } from './InputSelect.vue';
+export { default as InputText } from './InputText.vue';
+export { default as InputTextarea } from './InputTextarea.vue';
+export { default as ModalOverlay } from './ModalOverlay.vue';
+export { default as RouterBtn } from './RouterBtn.vue';
+export { default as Slider } from './Slider.vue';
+export { default as Tab } from './Tab.vue';
+export { default as TabCap } from './TabCap.vue';
+export { default as Toggle } from './Toggle.vue';
+export { default as ToolPanel } from './ToolPanel.vue';
+export { default as Tooltip } from './Tooltip.vue';
+export { default as VGroup } from './VGroup.vue';

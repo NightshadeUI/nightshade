@@ -1,4 +1,5 @@
-import { Box, boxFromPoints, boxOverlap, InputStateManager, Point } from '@nightshadeui/util';
+import { InputStateManager } from '@flexent/dom';
+import { Box, boxFromPoints, boxOverlap, Point } from '@nightshadeui/util';
 import { dependency } from 'mesh-ioc';
 
 import { CanvasConfig } from './CanvasConfig.js';
@@ -79,7 +80,7 @@ export class CanvasBoxSelect {
         };
     }
 
-    private stopSelecting() {
+    stopSelecting() {
         this.selectionOriginPos = null;
         this.initialSelectionIds.clear();
         this.objectBoxes = [];

@@ -1,9 +1,3 @@
-import CanvasBoxSelect from './components/CanvasBoxSelect.vue';
-import CanvasDebugCoords from './components/CanvasDebugCoords.vue';
-import CanvasObject from './components/CanvasObject.vue';
-import CanvasView from './components/CanvasView.vue';
-
-export * from './CanvasBoxSelect.js';
 export * from './CanvasConfig.js';
 export * from './CanvasController.js';
 export * from './CanvasEvents.js';
@@ -14,11 +8,8 @@ export * from './CanvasSelection.js';
 export * from './CanvasSpace.js';
 export * from './CanvasViewport.js';
 export * from './CanvasZoom.js';
-export { InputStateManager } from '@nightshadeui/util';
-
-export {
-    CanvasBoxSelect,
-    CanvasDebugCoords,
-    CanvasObject,
-    CanvasView,
-};
+export { default as CanvasBoxSelect } from './components/CanvasBoxSelect.vue';
+export { default as CanvasDebugCoords } from './components/CanvasDebugCoords.vue';
+export { default as CanvasObject } from './components/CanvasObject.vue';
+export { default as CanvasView } from './components/CanvasView.vue';
+export { InputStateManager } from '@flexent/dom';

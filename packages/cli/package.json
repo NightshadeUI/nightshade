@@ -14,19 +14,22 @@
     },
     "types": "./out/cli.d.ts",
     "bin": {
-        "nightshade": "./out/cli.js"
+        "nightshade": "./bin/nightshade.mjs"
     },
     "engines": {
         "node": ">=22.12"
     },
     "files": [
+        "bin",
         "out"
     ],
     "scripts": {
         "build": "tsc -b"
     },
     "dependencies": {
+        "@flexent/stack-cli": "^2.27.0",
         "@nightshadeui/palette-generator": "3.18.0",
-        "commander": "^15.1.0"
+        "mesh-ioc": "^4.3.1",
+        "reflect-metadata": "^0.2.2"
     }
 }

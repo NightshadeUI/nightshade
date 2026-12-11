@@ -127,6 +127,8 @@ That's what the Flat, Round, Outline and Translucent switches do, in the home pa
 
 ## Combinations
 
+Try a complete [profile form, chat, confirmation popup, inbox and data cards](/components/examples) on the Examples page.
+
 Controls are built to sit together: one height per size, one grid, one set of switches. Flip the playground bar above and watch them change in step, in both schemes.
 
 <Demo dual column :initial="{ name: 'Ada', comment: '', notify: true, plan: 'team', seats: 12 }" v-slot="{ state }">
@@ -141,7 +143,7 @@ Controls are built to sit together: one height per size, one grid, one set of sw
         </InputGroup>
         <HGroup tagName="label">
             <Toggle v-model="state.notify" tone="primary" />
-            Notify me
+            <FieldLabel>Notify me</FieldLabel>
         </HGroup>
     </HGroup>
     <ToolPanel>
@@ -173,8 +175,9 @@ Or register them all: `standardComponents`. `@nightshadeui/components/css` still
 |-----------|------|
 | `Btn`, `RouterBtn` | [Button](/components/button) |
 | `Chip` | [Chip](/components/chip) |
+| `Hint` | [Hint](/components/hint) |
 | `InputBase`, `InputText`, `InputTextarea`, `InputSelect`, `InputGroup` | [Text inputs](/components/inputs) |
-| `Toggle`, `Checkbox` | [Toggle and checkbox](/components/toggle) |
+| `Toggle`, `Checkbox`, `FieldLabel` | [Toggle and checkbox](/components/toggle) |
 | `Slider` | [Slider](/components/slider) |
 | `HGroup`, `VGroup`, `Filler`, `ToolPanel`, `Tab` | [Layout](/components/layout) |
 | `Bubble`, `ContextPopup`, `Tooltip` (and `v-tooltip`), `ModalOverlay`, `BaseMenu`, `ContextMenu` | [Overlays and menus](/components/overlays) |

@@ -75,8 +75,12 @@
                         <a
                             :href="withBase(ring.link)"
                             class="ItemLink">
-                            <span class="ItemTitle">{{ ring.title }}</span>
-                            <code class="Package">{{ ring.package }}</code>
+                            <span class="ItemTitle">
+                                {{ ring.title }}
+                            </span>
+                            <code class="Package">
+                                {{ ring.package }}
+                            </code>
                         </a>
                         <p class="Summary">
                             {{ ring.summary }}
@@ -100,8 +104,12 @@
                         <a
                             :href="withBase(satellite.link)"
                             class="OptInLink">
-                            <span class="OptInTitle">{{ satellite.title }}</span>
-                            <span class="OptInNote">{{ satellite.note }}</span>
+                            <span class="OptInTitle">
+                                {{ satellite.title }}
+                            </span>
+                            <span class="OptInNote">
+                                {{ satellite.note }}
+                            </span>
                         </a>
                     </li>
                 </ul>

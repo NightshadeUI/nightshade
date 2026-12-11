@@ -86,7 +86,9 @@
                 :data-value="tick"
                 :style="tickElementStyle(tick)">
                 <div class="Mark" />
-                <div class="Label">{{ scaleLabel(tick) }}</div>
+                <div class="Label">
+                    {{ scaleLabel(tick) }}
+                </div>
             </div>
         </div>
     </component>

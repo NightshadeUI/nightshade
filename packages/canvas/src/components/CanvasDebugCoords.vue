@@ -3,24 +3,44 @@
         class="CanvasDebugCoords"
         gap="s">
         <HGroup class="Row">
-            <strong>page</strong>
-            <span>{{ format(pagePos) }}</span>
+            <strong>
+                page
+            </strong>
+            <span>
+                {{ format(pagePos) }}
+            </span>
         </HGroup>
         <HGroup class="Row">
-            <strong>viewport</strong>
-            <span>{{ format(viewportPos) }}</span>
+            <strong>
+                viewport
+            </strong>
+            <span>
+                {{ format(viewportPos) }}
+            </span>
         </HGroup>
         <HGroup class="Row">
-            <strong>canvas</strong>
-            <span>{{ format(canvasPos) }}</span>
+            <strong>
+                canvas
+            </strong>
+            <span>
+                {{ format(canvasPos) }}
+            </span>
         </HGroup>
         <HGroup class="Row">
-            <strong>local</strong>
-            <span>{{ format(localPos) }}</span>
+            <strong>
+                local
+            </strong>
+            <span>
+                {{ format(localPos) }}
+            </span>
         </HGroup>
         <HGroup class="Row">
-            <strong>zoom</strong>
-            <span>{{ canvas.space.zoom.toFixed(2) }}</span>
+            <strong>
+                zoom
+            </strong>
+            <span>
+                {{ canvas.space.zoom.toFixed(2) }}
+            </span>
         </HGroup>
     </VGroup>
 </template>

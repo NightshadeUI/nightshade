@@ -69,7 +69,9 @@
                     v-for="control in controls"
                     :key="control.key"
                     class="Control">
-                    <span class="ControlLabel">{{ control.label }}</span>
+                    <span class="ControlLabel">
+                        {{ control.label }}
+                    </span>
                     <div
                         v-if="control.axes"
                         class="Axes">
@@ -77,7 +79,9 @@
                             v-for="(axis, i) in control.axes"
                             :key="axis"
                             class="Axis">
-                            <span class="AxisLabel">{{ axis }}</span>
+                            <span class="AxisLabel">
+                                {{ axis }}
+                            </span>
                             <Slider
                                 v-model="settings[control.key][i]"
                                 tone="secondary"

@@ -16,7 +16,9 @@
                         size="s"
                         tone="primary"
                         round />
-                    Allow multi select
+                    <FieldLabel>
+                        Allow multi select
+                    </FieldLabel>
                 </HGroup>
             </div>
         </template>
@@ -134,7 +136,9 @@
                             outline
                             flat
                             size="s" />
-                        Is Selected
+                        <FieldLabel>
+                            Is Selected
+                        </FieldLabel>
                     </HGroup>
                     <HGroup tagName="label">
                         <Checkbox
@@ -143,7 +147,9 @@
                             outline
                             flat
                             size="s" />
-                        Selectable
+                        <FieldLabel>
+                            Selectable
+                        </FieldLabel>
                     </HGroup>
                     <HGroup tagName="label">
                         <Checkbox
@@ -152,7 +158,9 @@
                             outline
                             flat
                             size="s" />
-                        Movable
+                        <FieldLabel>
+                            Movable
+                        </FieldLabel>
                     </HGroup>
                     <HGroup tagName="label">
                         <Checkbox
@@ -161,7 +169,9 @@
                             outline
                             flat
                             size="s" />
-                        Snap to grid
+                        <FieldLabel>
+                            Snap to grid
+                        </FieldLabel>
                     </HGroup>
                 </HGroup>
             </VGroup>

@@ -1,6 +1,6 @@
+import { InputStateManager } from '@flexent/dom';
 import { invokeInitHandlers } from '@flexent/init-decorator';
-import { InputStateManager } from '@nightshadeui/util';
-import { dependency, Mesh } from 'mesh-ioc';
+import { dependency, Mesh, MESH_REF } from 'mesh-ioc';
 import { markRaw, reactive } from 'vue';
 
 import { CanvasBoxSelect } from './CanvasBoxSelect.js';
@@ -17,26 +17,24 @@ import { CanvasZoom } from './CanvasZoom.js';
 
 export class CanvasController {
 
-    mesh = markRaw(new Mesh());
-    boxSelect = dependency(this, CanvasBoxSelect);
-    config = dependency(this, CanvasConfig);
-    space = dependency(this, CanvasSpace);
-    viewport = dependency(this, CanvasViewport);
-    pan = dependency(this, CanvasPan);
-    events = dependency(this, CanvasEvents);
-    inputStateManager = dependency(this, InputStateManager);
-    objectRegistry = dependency(this, CanvasObjectRegistry);
-    selection = dependency(this, CanvasSelection);
-    zoom = dependency(this, CanvasZoom);
+    declare readonly [MESH_REF]?: Mesh;
+    // Keep local dependencies in this mesh when a parent also connects the controller.
+    readonly mesh = markRaw(new Mesh('Canvas'));
+    boxSelect = dependency(this.mesh, CanvasBoxSelect);
+    config = dependency(this.mesh, CanvasConfig);
+    space = dependency(this.mesh, CanvasSpace);
+    viewport = dependency(this.mesh, CanvasViewport);
+    pan = dependency(this.mesh, CanvasPan);
+    events = dependency(this.mesh, CanvasEvents);
+    inputStateManager = dependency(this.mesh, InputStateManager);
+    objectRegistry = dependency(this.mesh, CanvasObjectRegistry);
+    selection = dependency(this.mesh, CanvasSelection);
+    zoom = dependency(this.mesh, CanvasZoom);
 
-    private ownsInputStateManager: boolean;
-
-    constructor(config: CanvasConfigSpec = {}) {
-        const inputStateManager = config.inputStateManager ?? new InputStateManager();
-        this.ownsInputStateManager = config.inputStateManager == null;
+    constructor(config: CanvasConfigSpec = {}, parentMesh = this[MESH_REF]) {
         this.mesh.connect(this);
+        this.mesh.parent = parentMesh;
         this.mesh.use(_ => reactive(_));
-        this.mesh.constant(InputStateManager, inputStateManager);
         this.mesh.service(CanvasBoxSelect);
         this.mesh.service(CanvasViewport);
         this.mesh.service(CanvasPan);
@@ -47,8 +45,15 @@ export class CanvasController {
         this.mesh.service(CanvasObjectRegistry);
         this.mesh.service(CanvasSelection);
         this.mesh.service(CanvasZoom);
+        if (!parentMesh?.getBinding(InputStateManager)) {
+            this.mesh.service(InputStateManager);
+        }
         this.config.set(config);
-        invokeInitHandlers(this.mesh);
+        invokeInitHandlers(this.mesh, false);
+    }
+
+    private get localInputStateManager() {
+        return this.mesh.tryResolve(InputStateManager, false);
     }
 
     createObjectController(objectId: string) {
@@ -56,18 +61,26 @@ export class CanvasController {
     }
 
     mount(viewportEl: HTMLElement) {
-        this.viewport.mount(viewportEl);
-        this.events.mounted.emit();
-        if (this.ownsInputStateManager) {
-            this.inputStateManager.mount();
+        if (this.viewport.viewportEl === viewportEl) {
+            return;
         }
+        if (this.viewport.viewportEl) {
+            this.unmount();
+        }
+        this.viewport.mount(viewportEl);
+        this.localInputStateManager?.mount(viewportEl.ownerDocument.defaultView ?? window);
+        this.events.mounted.emit();
     }
 
     unmount() {
-        this.viewport.destroy();
-        if (this.ownsInputStateManager) {
-            this.inputStateManager.unmount();
+        const viewportEl = this.viewport.viewportEl;
+        if (!viewportEl) {
+            return;
         }
+        this.inputStateManager.cancelGesture(viewportEl);
+        this.boxSelect.stopSelecting();
+        this.viewport.destroy();
+        this.localInputStateManager?.unmount();
         this.events.unmounted.emit();
     }
 

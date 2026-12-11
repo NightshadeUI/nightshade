@@ -8,10 +8,14 @@
             :src="logo"
             alt=""
             class="Logo" />
-        <span class="Wordmark">{{ name }}</span>
+        <span class="Wordmark">
+            {{ name }}
+        </span>
         <span
             v-if="version"
-            class="Version">{{ version }}</span>
+            class="Version">
+            {{ version }}
+        </span>
     </a>
 </template>
 

@@ -8,6 +8,38 @@ title: Toggle and checkbox
 
 <PlaygroundBar />
 
+## Labeling a control
+
+Wrap one control and its text in an `HGroup` rendered as a native label. Click the text or focus the
+control and press Space. `FieldLabel` and the text-style label on `InputText` use uppercase text and
+`--text-subtle` by default.
+
+<Demo :initial="{ digest: true }" v-slot="{ state }">
+    <HGroup tagName="label">
+        <Toggle v-model="state.digest" activeTone="primary" />
+        <FieldLabel>Weekly digest</FieldLabel>
+    </HGroup>
+</Demo>
+
+```vue
+<HGroup tagName="label">
+    <Toggle v-model="digest" />
+    <FieldLabel>Weekly digest</FieldLabel>
+</HGroup>
+```
+
+Style `.FieldLabel` in your app’s layer to change both uses.
+
+```css
+@layer acme {
+    .FieldLabel {
+        text-transform: none;
+        color: var(--text-base);
+        font-weight: var(--font-weight-bold);
+    }
+}
+```
+
 ## Toggle
 
 <Demo :initial="{ a: true, b: false, c: true }" v-slot="{ state }">
@@ -37,6 +69,9 @@ title: Toggle and checkbox
 ## Checkbox
 
 `mark` picks the glyph: `check`, `xmark`, `dot` or `knob`.
+
+Use the boolean `indeterminate` prop on a select-all checkbox when some rows are selected. It sets the native
+input’s mixed state and displays a dash. [Email inbox example](/components/examples#email-inbox)
 
 <Demo :initial="{ check: true, xmark: true, dot: true, knob: true }" v-slot="{ state }">
     <Checkbox v-model="state.check" tone="primary" />

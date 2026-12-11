@@ -34,16 +34,30 @@
                 :key="step.tier"
                 class="Step">
                 <div class="StepHeader">
-                    <span class="StepIndex">{{ index + 1 }}</span>
-                    <span class="StepTier">{{ step.tier }}</span>
+                    <span class="StepIndex">
+                        {{ index + 1 }}
+                    </span>
+                    <span class="StepTier">
+                        {{ step.tier }}
+                    </span>
                 </div>
                 <code class="StepCode">
-                    <span class="Line"><span class="Selector">{{ step.selector }}</span> {</span>
-                    <span class="Line Line-indent">
-                        <span class="Property">{{ step.property }}</span>:
-                        <span class="Value">{{ step.value }}</span>;
+                    <span class="Line">
+                        <span class="Selector">
+                            {{ step.selector }}
+                        </span> {
                     </span>
-                    <span class="Line">}</span>
+                    <span class="Line Line-indent">
+                        <span class="Property">
+                            {{ step.property }}
+                        </span>:
+                        <span class="Value">
+                            {{ step.value }}
+                        </span>;
+                    </span>
+                    <span class="Line">
+                        }
+                    </span>
                 </code>
                 <div class="StepFoot">
                     <span
@@ -51,13 +65,19 @@
                         class="Swatch"
                         :class="`tone-${current}`"
                         :style="{ background: `var(${step.swatch})` }" />
-                    <span class="StepNote">{{ step.note }}</span>
+                    <span class="StepNote">
+                        {{ step.note }}
+                    </span>
                 </div>
             </li>
             <li class="Step Step-result">
                 <div class="StepHeader">
-                    <span class="StepIndex">{{ steps.length + 1 }}</span>
-                    <span class="StepTier">Result</span>
+                    <span class="StepIndex">
+                        {{ steps.length + 1 }}
+                    </span>
+                    <span class="StepTier">
+                        Result
+                    </span>
                 </div>
                 <div class="Result">
                     <Btn

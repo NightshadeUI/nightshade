@@ -28,6 +28,9 @@ title: Text inputs
 
 `labelStyle` places the label: `inline` sits on the border, `text` above the field, `tab` in a tab above it.
 
+The text style renders a [FieldLabel](/components/toggle#labeling-a-control). Customize its class in your
+app’s stylesheet to give input labels and labeled toggles the same typography.
+
 <Demo
     column
     :initial="{ value: 'Nightshade' }"
@@ -47,7 +50,7 @@ There's no `error` prop. A field in the `danger` tone is an error, because that'
     v-slot="{ state }">
     <div class="tone-danger FieldWithHint">
         <InputText v-model="state.email" label="Email" />
-        <span class="Hint">Enter a full address, like ada@example.com.</span>
+        <span class="ValidationMessage prose">Enter a full address, like ada@example.com.</span>
     </div>
 </Demo>
 
@@ -64,7 +67,7 @@ There's no `error` prop. A field in the `danger` tone is an error, because that'
     gap: var(--sp0-5);
 }
 
-.FieldWithHint .Hint {
+.FieldWithHint .ValidationMessage {
     font-size: var(--font-size-xs);
     color: var(--tone-text);
 }

@@ -7,7 +7,8 @@
     "type": "module",
     "sideEffects": [
         "*.css",
-        "./src/index.ts"
+        "./src/index.ts",
+        "./src/docs-theme.ts"
     ],
     "exports": {
         ".": "./src/index.ts",
@@ -28,7 +29,7 @@
     ],
     "scripts": {
         "build": "tsc -b",
-        "test": "node --test \"out/test/**/*.test.js\""
+        "test": "cd out/test && node --test"
     },
     "peerDependencies": {
         "@nightshadeui/particle-system": "3.18.0",

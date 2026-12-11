@@ -23,9 +23,13 @@
                         class="Ring"
                         :style="{ '--ScrollerDemo-ring': ring }" />
                 </div>
-                <code class="Value">t = {{ probe.controller.t.toFixed(3) }}</code>
+                <code class="Value">
+                    t = {{ probe.controller.t.toFixed(3) }}
+                </code>
                 <span class="Bar" />
-                <code class="Params">{{ formatParams(probe.params) }}</code>
+                <code class="Params">
+                    {{ formatParams(probe.params) }}
+                </code>
             </div>
         </div>
     </div>

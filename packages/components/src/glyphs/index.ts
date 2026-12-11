@@ -1,7 +1,2 @@
-import GlyphCheck from './GlyphCheck.vue';
-import GlyphXmark from './GlyphXmark.vue';
-
-export {
-    GlyphCheck,
-    GlyphXmark,
-};
+export { default as GlyphCheck } from './GlyphCheck.vue';
+export { default as GlyphXmark } from './GlyphXmark.vue';

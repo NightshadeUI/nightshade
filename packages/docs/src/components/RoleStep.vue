@@ -3,14 +3,20 @@
         v-if="split"
         class="Step Step-split"
         :title="title">
-        <span class="StepLight">{{ step.light.context }}</span>
-        <span class="StepDark">{{ step.dark.context }}</span>
+        <span class="StepLight">
+            {{ step.light.context }}
+        </span>
+        <span class="StepDark">
+            {{ step.dark.context }}
+        </span>
     </span>
     <span
         v-else
         class="Step"
         :title="title">
-        <span class="StepBoth">{{ step.context }}</span>
+        <span class="StepBoth">
+            {{ step.context }}
+        </span>
     </span>
 </template>
 

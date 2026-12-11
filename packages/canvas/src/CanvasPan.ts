@@ -1,5 +1,5 @@
+import { DomEventProxy } from '@flexent/dom';
 import { init } from '@flexent/init-decorator';
-import { DomEventProxy } from '@nightshadeui/util';
 import { dependency } from 'mesh-ioc';
 
 import { CanvasEvents } from './CanvasEvents.js';
@@ -10,8 +10,7 @@ export class CanvasPan {
     private viewport = dependency(this, CanvasViewport);
     private events = dependency(this, CanvasEvents);
 
-    private windowEvents = new DomEventProxy(window);
-    private isPanning = false;
+    private windowEvents?: DomEventProxy;
 
     @init()
     init() {
@@ -19,24 +18,22 @@ export class CanvasPan {
     }
 
     onMouseDown(ev: MouseEvent) {
-        if (ev.button !== 1) {
+        const viewportEl = this.viewport.viewportEl;
+        if (ev.button !== 1 || !viewportEl || this.windowEvents) {
             return;
         }
         ev.preventDefault();
-        this.isPanning = true;
+        this.windowEvents = new DomEventProxy(viewportEl.ownerDocument.defaultView ?? window);
         this.windowEvents.add('mousemove', event => this.onMouseMove(event as MouseEvent));
         this.windowEvents.add('mouseup', event => this.onMouseUp(event as MouseEvent));
     }
 
     stopPanning() {
-        this.isPanning = false;
-        this.windowEvents.removeAll();
+        this.windowEvents?.removeAll();
+        this.windowEvents = undefined;
     }
 
     private onMouseMove(ev: MouseEvent) {
-        if (!this.isPanning) {
-            return;
-        }
         this.viewport.scrollBy(-ev.movementX, -ev.movementY);
     }
 

@@ -1,5 +1,5 @@
 <template>
-    <label
+    <span
         class="Toggle InputElement"
         :class="[
             effectiveStyle.tone && `tone-${effectiveStyle.tone}`,
@@ -15,17 +15,18 @@
                 'Toggle-forceHover': resolvedProps.forceHover,
             }
         ]"
-        :tabindex="resolvedProps.disabled ? -1 : 0"
         @mouseenter="hover = true"
         @mouseleave="hover = false"
         @focusin="focus = true"
         @focusout="focus = false">
         <input
             type="checkbox"
+            :aria-label="$attrs['aria-label']"
+            :aria-labelledby="$attrs['aria-labelledby']"
             :checked="resolvedProps.modelValue"
             :disabled="resolvedProps.disabled"
             @change="onChange" />
-    </label>
+    </span>
 </template>
 
 <script>
@@ -157,7 +158,13 @@ export default {
 }
 
 .Toggle input {
-    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
 }
 
 .Toggle::before {
@@ -187,7 +194,7 @@ export default {
     filter: var(--input-hover-filter);
 }
 
-.Toggle:not(.Toggle-disabled):focus-visible, .Toggle.Toggle-forceFocus {
+.Toggle:has(input:focus-visible), .Toggle.Toggle-forceFocus {
     z-index: 10;
     --Toggle-outline: var(--tone-focus-outline);
     --Toggle-border: var(--tone-focus-border);

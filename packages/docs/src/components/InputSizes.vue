@@ -4,7 +4,9 @@
             v-for="size in sizes"
             :key="size.name"
             class="Row">
-            <code class="Name">{{ size.name }}</code>
+            <code class="Name">
+                {{ size.name }}
+            </code>
             <div class="Sample">
                 <Btn
                     :size="size.name"
@@ -19,15 +21,21 @@
                     tone="primary" />
             </div>
             <span class="Metric">
-                <span class="MetricLabel">height</span>
+                <span class="MetricLabel">
+                    height
+                </span>
                 {{ size.height }}
             </span>
             <span class="Metric">
-                <span class="MetricLabel">minor</span>
+                <span class="MetricLabel">
+                    minor
+                </span>
                 {{ size.minor }}
             </span>
             <span class="Metric">
-                <span class="MetricLabel">font</span>
+                <span class="MetricLabel">
+                    font
+                </span>
                 {{ size.font }}
             </span>
         </div>

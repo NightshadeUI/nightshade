@@ -8,13 +8,19 @@
                 class="Preview"
                 :class="`Preview-${preview}`"
                 :style="previewStyle(token.name)" />
-            <code class="Name">{{ token.name }}</code>
+            <code class="Name">
+                {{ token.name }}
+            </code>
             <code
                 v-if="token.value"
-                class="Value">{{ token.value }}</code>
+                class="Value">
+                {{ token.value }}
+            </code>
             <span
                 v-if="token.note"
-                class="Note">{{ token.note }}</span>
+                class="Note">
+                {{ token.note }}
+            </span>
         </div>
     </div>
 </template>

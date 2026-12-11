@@ -17,6 +17,16 @@
             "import": "./src/index.ts",
             "default": "./src/index.ts"
         },
+        "./dom": {
+            "types": "./out/dom/index.d.ts",
+            "import": "./out/dom/index.js",
+            "default": "./out/dom/index.js"
+        },
+        "./src/dom": {
+            "types": "./src/dom/index.ts",
+            "import": "./src/dom/index.ts",
+            "default": "./src/dom/index.ts"
+        },
         "./vector2": {
             "types": "./out/vector2.d.ts",
             "import": "./out/vector2.js",
@@ -34,5 +44,8 @@
     ],
     "scripts": {
         "build": "tsc -b"
+    },
+    "dependencies": {
+        "@flexent/dom": "^2.27.0"
     }
 }

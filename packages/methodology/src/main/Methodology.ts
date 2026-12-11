@@ -1,14 +1,17 @@
 import {
+    appendFileSync,
+    cpSync,
     existsSync,
     lstatSync,
     mkdirSync,
     readdirSync,
     readFileSync,
+    readlinkSync,
     rmSync,
     symlinkSync,
     writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export interface MethodologyIssue {
@@ -16,28 +19,17 @@ export interface MethodologyIssue {
     message: string;
 }
 
-const NAME = 'nightshade';
-const TITLE = 'Nightshade';
-const RULES = `.agents/${NAME}/RULES.md`;
-/** The one line in the project's `AGENTS.md`; sync finds it by its `[Nightshade] ` prefix. */
-const POINTER = `[${TITLE}] Follow ${RULES}`;
-const MANAGED = `<!-- Managed by @nightshadeui/methodology: \`npx ${NAME}-methodology sync\` rewrites this file. -->`;
-/** The block earlier versions wrote into `AGENTS.md`; sync removes it. */
-const LEGACY_BEGIN = `<!-- ${NAME}-methodology:begin -->`;
-const LEGACY_END = `<!-- ${NAME}-methodology:end -->`;
+interface InstallationChange extends MethodologyIssue {
+    apply(): void;
+}
 
-/**
- * Installs the methodology into a project and checks that it stays current. Everything it writes is
- * its own, except one line in `AGENTS.md`:
- *
- * - `.agents/nightshade/RULES.md`: the always-on rules, the one real document;
- * - `AGENTS.md`: the line `[Nightshade] Follow .agents/nightshade/RULES.md`, upserted near the end
- *   (Codex and other agents read only `AGENTS.md`); the rest of the file is the project's;
- * - `.claude/rules/nightshade.md`: a link to the rules, which Claude Code loads on every session;
- * - `.cursor/rules/nightshade.mdc`: the rules as an always-on Cursor rule;
- * - the skill under `.agents/skills`, linked from `.claude/skills`;
- * - `CLAUDE.md` importing `AGENTS.md`, only when the project has none.
- */
+const SKILL = '.agents/skills/nightshade';
+const RULES = '.agents/nightshade/RULES.md';
+const BEGIN = '<!-- nightshade-methodology:begin -->';
+const END = '<!-- nightshade-methodology:end -->';
+const SECTION = new RegExp(`^${BEGIN}\\r?\\n[\\s\\S]*?^${END}(?=\\r?$)`, 'm');
+
+/** Keeps Nightshade's rules and skill current alongside project and Flexent instructions. */
 export class Methodology {
 
     constructor(
@@ -49,241 +41,165 @@ export class Methodology {
         return readFileSync(join(this.packageDir, 'AGENTS.md'), 'utf8').trim();
     }
 
-    /** Writes everything that is missing or stale. Returns the paths it touched. */
     sync(): string[] {
-        return [
-            ...this.syncSkill(),
-            ...this.syncClaudeSkill(),
-            ...this.syncRules(),
-            ...this.syncClaudeRules(),
-            ...this.syncCursorRule(),
-            ...this.syncAgents(),
-            ...this.syncClaude(),
-        ];
+        const changes = this.listChanges();
+        for (const change of changes) {
+            change.apply();
+        }
+        return changes.map(change => join(this.rootDir, change.path));
     }
 
-    /** Lists what `sync()` would change, without changing anything. */
     check(): MethodologyIssue[] {
-        const issues: MethodologyIssue[] = [];
-        const skillDir = join(this.rootDir, '.agents/skills', NAME);
-        if (this.listDrift(this.skillSource, skillDir).length > 0) {
-            issues.push(this.issue(skillDir, 'skill is missing or differs from the installed package'));
-        }
-        if (!this.exists(join(this.rootDir, '.claude/skills', NAME))) {
-            issues.push(this.issue(join(this.rootDir, '.claude/skills', NAME), 'Claude Code skill link is missing'));
-        }
-        if (this.readText(RULES) !== this.renderRules()) {
-            issues.push(this.issue(join(this.rootDir, RULES), 'rules are missing or stale'));
-        }
-        if (!this.claudeRulesCurrent()) {
-            issues.push(this.issue(this.claudeRulesPath, 'Claude Code rules link is missing or stale'));
-        }
-        if (this.readText(this.cursorRulePath) !== this.renderCursorRule()) {
-            issues.push(this.issue(join(this.rootDir, this.cursorRulePath), 'Cursor rule is missing or stale'));
-        }
-        if (this.readText('AGENTS.md') !== this.renderAgents(this.readText('AGENTS.md'))) {
-            issues.push(this.issue(join(this.rootDir, 'AGENTS.md'), `the "${POINTER}" line is missing`));
-        }
-        if (!this.readText('CLAUDE.md').includes('@AGENTS.md')) {
-            issues.push(this.issue(join(this.rootDir, 'CLAUDE.md'), 'does not import @AGENTS.md'));
-        }
-        return issues;
-    }
-
-    /**
-     * The project's `AGENTS.md` with the pointer line upserted: replaced where a `[Nightshade] ` line
-     * is, otherwise appended at the end, beside other methodologies' pointer lines. An earlier
-     * version's managed block is removed. Nothing else changes.
-     */
-    renderAgents(current: string): string {
-        const text = this.removeLegacyBlock(current);
-        const lines = text.split('\n');
-        const index = lines.findIndex(line => line.startsWith(`[${TITLE}] `));
-        if (index >= 0) {
-            lines[index] = POINTER;
-            return lines.join('\n');
-        }
-        const body = text.trimEnd();
-        if (!body) {
-            return `${POINTER}\n`;
-        }
-        const last = body.slice(body.lastIndexOf('\n') + 1);
-        const separator = /^\[[^\]]+\] Follow /.test(last) ? '\n' : '\n\n';
-        return `${body}${separator}${POINTER}\n`;
-    }
-
-    /** The rules as the project gets them, in `.agents/nightshade/RULES.md`. */
-    renderRules(): string {
-        return `${MANAGED}\n\n${this.rules}\n`;
-    }
-
-    /** The always-on rules as a Cursor rule file. */
-    renderCursorRule(): string {
-        return `---\ndescription: ${TITLE} methodology\nalwaysApply: true\n---\n\n${this.rules}\n`;
-    }
-
-    private get skillSource(): string {
-        return join(this.packageDir, 'skills', NAME);
-    }
-
-    private get claudeRulesPath(): string {
-        return join(this.rootDir, '.claude/rules', `${NAME}.md`);
-    }
-
-    private get cursorRulePath(): string {
-        return `.cursor/rules/${NAME}.mdc`;
-    }
-
-    private syncSkill(): string[] {
-        const target = join(this.rootDir, '.agents/skills', NAME);
-        if (this.listDrift(this.skillSource, target).length === 0) {
-            return [];
-        }
-        rmSync(target, {
-            recursive: true,
-            force: true,
-        });
-        this.copyTree(this.skillSource, target);
-        return [target];
-    }
-
-    /** Claude Code reads `.claude/skills`; a relative link keeps one copy of the skill. */
-    private syncClaudeSkill(): string[] {
-        const link = join(this.rootDir, '.claude/skills', NAME);
-        if (this.exists(link)) {
-            return [];
-        }
-        mkdirSync(dirname(link), { recursive: true });
-        try {
-            symlinkSync(join('../../.agents/skills', NAME), link, 'dir');
-        } catch {
-            this.copyTree(this.skillSource, link);
-        }
-        return [link];
-    }
-
-    private syncRules(): string[] {
-        return this.writeIfChanged(RULES, this.renderRules());
-    }
-
-    /** Claude Code loads `.claude/rules/*.md` on every session; a relative link keeps one copy. */
-    private syncClaudeRules(): string[] {
-        if (this.claudeRulesCurrent()) {
-            return [];
-        }
-        const link = this.claudeRulesPath;
-        rmSync(link, { force: true });
-        mkdirSync(dirname(link), { recursive: true });
-        try {
-            symlinkSync(join('../../.agents', NAME, 'RULES.md'), link, 'file');
-        } catch {
-            writeFileSync(link, this.renderRules());
-        }
-        return [link];
-    }
-
-    private syncCursorRule(): string[] {
-        return this.writeIfChanged(this.cursorRulePath, this.renderCursorRule());
-    }
-
-    private syncAgents(): string[] {
-        const current = this.readText('AGENTS.md');
-        return this.writeIfChanged('AGENTS.md', this.renderAgents(current));
-    }
-
-    /** Claude Code does not read `AGENTS.md` on its own. An existing `CLAUDE.md` is never rewritten. */
-    private syncClaude(): string[] {
-        const file = join(this.rootDir, 'CLAUDE.md');
-        if (this.exists(file)) {
-            return [];
-        }
-        writeFileSync(file, '@AGENTS.md\n');
-        return [file];
-    }
-
-    /** A link to the rules, or (where links aren't possible) a current copy of them. */
-    private claudeRulesCurrent(): boolean {
-        const link = this.claudeRulesPath;
-        if (!this.exists(link)) {
-            return false;
-        }
-        if (lstatSync(link).isSymbolicLink()) {
-            return existsSync(link);
-        }
-        return readFileSync(link, 'utf8') === this.renderRules();
-    }
-
-    private removeLegacyBlock(text: string): string {
-        const start = text.indexOf(LEGACY_BEGIN);
-        const end = text.indexOf(LEGACY_END);
-        if (start < 0 || end < start) {
-            return text;
-        }
-        return text.slice(0, start) + text.slice(end + LEGACY_END.length).replace(/^\n+/, '');
-    }
-
-    private writeIfChanged(name: string, content: string): string[] {
-        if (this.readText(name) === content) {
-            return [];
-        }
-        const file = join(this.rootDir, name);
-        mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, content);
-        return [file];
-    }
-
-    /** Relative paths that are missing, extra or different between two directory trees. */
-    private listDrift(source: string, target: string): string[] {
-        const sourceFiles = this.listFiles(source);
-        const targetFiles = this.listFiles(target);
-        const changed = sourceFiles.filter(file => {
-            return !targetFiles.includes(file) || !this.sameFile(join(source, file), join(target, file));
-        });
-        const extra = targetFiles.filter(file => !sourceFiles.includes(file));
-        return [...changed, ...extra];
-    }
-
-    private listFiles(dir: string): string[] {
-        if (!existsSync(dir)) {
-            return [];
-        }
-        return readdirSync(dir, {
-            recursive: true,
-            withFileTypes: true,
-        }).filter(entry => entry.isFile()).map(entry => relative(dir, join(entry.parentPath, entry.name)));
-    }
-
-    /** Plain reads and writes: no attributes copied, so it works on any filesystem. */
-    private copyTree(source: string, target: string) {
-        for (const file of this.listFiles(source)) {
-            mkdirSync(dirname(join(target, file)), { recursive: true });
-            writeFileSync(join(target, file), readFileSync(join(source, file)));
-        }
-    }
-
-    private sameFile(left: string, right: string): boolean {
-        return readFileSync(left).equals(readFileSync(right));
-    }
-
-    private readText(name: string): string {
-        const file = join(this.rootDir, name);
-        return existsSync(file) ? readFileSync(file, 'utf8') : '';
-    }
-
-    private exists(path: string): boolean {
-        try {
-            lstatSync(path);
-            return true;
-        } catch {
-            return false;
-        }
-    }
-
-    private issue(path: string, message: string): MethodologyIssue {
-        return {
-            path: relative(this.rootDir, path),
+        return this.listChanges().map(({ path, message }) => ({
+            path,
             message,
-        };
+        }));
+    }
+
+    renderAgents(current: string): string {
+        return this.renderBlock(current, this.renderLinkedRules('.agents/skills'));
+    }
+
+    renderRules(): string {
+        return this.renderLinkedRules('../skills') + '\n';
+    }
+
+    renderCursorRule(skills = '../skills'): string {
+        const header = '---\ndescription: Nightshade methodology\nalwaysApply: true\n---\n\n';
+        return header + this.renderLinkedRules(skills) + '\n';
+    }
+
+    private renderLinkedRules(skills: string) {
+        return this.rules.replaceAll('](skills/', '](' + skills + '/');
+    }
+
+    private renderBlock(current: string, rules: string) {
+        const newline = current.includes('\r\n') ? '\r\n' : '\n';
+        const block = [BEGIN, rules, END].join('\n').replaceAll('\n', newline);
+        if (SECTION.test(current)) {
+            return current.replace(SECTION, () => block);
+        }
+        const legacyPointer = /^\[Nightshade\] Follow [^\r\n]+/m;
+        if (legacyPointer.test(current)) {
+            return current.replace(legacyPointer, () => block);
+        }
+        let prefix = current;
+        if (prefix && !prefix.endsWith('\n')) {
+            prefix += newline;
+        }
+        if (prefix && !prefix.endsWith(newline + newline)) {
+            prefix += newline;
+        }
+        return prefix + block + newline;
+    }
+
+    private listChanges() {
+        const changes: InstallationChange[] = [];
+        this.planSkill(changes, SKILL);
+        this.planSkill(changes, '.claude/skills/nightshade', '../../' + SKILL);
+        this.planFile(changes, RULES, this.renderRules());
+        this.planFile(changes, '.claude/rules/nightshade.md', this.renderLinkedRules('../../.agents/skills') + '\n');
+        this.planFile(changes, '.cursor/rules/nightshade.mdc', this.renderCursorRule('../../.agents/skills'));
+        this.planInstructions(changes, 'AGENTS.md', current => this.renderAgents(current));
+        this.planInstructions(changes, '.github/copilot-instructions.md', current =>
+            this.renderBlock(current, this.renderLinkedRules('../.agents/skills')));
+        this.planInstructions(changes, 'GEMINI.md', current =>
+            /^@(?:\.\/)?AGENTS\.md\s*$/m.test(current) ? current : this.renderBlock(current, '@./AGENTS.md'));
+        if (!existsSync(join(this.rootDir, 'CLAUDE.md'))) {
+            this.planInstructions(changes, 'CLAUDE.md', current => current || '@AGENTS.md\n');
+        }
+        return changes;
+    }
+
+    private planInstructions(changes: InstallationChange[], path: string, render: (current: string) => string) {
+        const file = join(this.rootDir, path);
+        const read = () => existsSync(file) ? readFileSync(file, 'utf8') : '';
+        const original = read();
+        if (render(original) === original) {
+            return;
+        }
+        changes.push({
+            path,
+            message: 'instructions are missing or stale',
+            apply: () => {
+                mkdirSync(dirname(file), { recursive: true });
+                // A sibling package's npm hook can add instructions while this one installs the skill.
+                const current = read();
+                const next = render(current);
+                if (next === current) {
+                    return;
+                }
+                if (next.startsWith(current)) {
+                    appendFileSync(file, next.slice(current.length));
+                } else {
+                    writeFileSync(file, next);
+                }
+            },
+        });
+    }
+
+    private planFile(changes: InstallationChange[], path: string, content: string) {
+        const file = join(this.rootDir, path);
+        const info = lstatSync(file, { throwIfNoEntry: false });
+        if (info?.isFile() && readFileSync(file, 'utf8') === content) {
+            return;
+        }
+        changes.push({
+            path,
+            message: 'rules are missing or stale',
+            apply: () => {
+                mkdirSync(dirname(file), { recursive: true });
+                // Earlier releases linked the Claude rule to RULES.md. Each now has its own relative skill links.
+                if (info?.isSymbolicLink()) {
+                    rmSync(file);
+                }
+                writeFileSync(file, content);
+            },
+        });
+    }
+
+    private planSkill(changes: InstallationChange[], path: string, link?: string) {
+        const target = join(this.rootDir, path);
+        const source = join(this.packageDir, 'skills/nightshade');
+        const info = lstatSync(target, { throwIfNoEntry: false });
+        if (info?.isSymbolicLink() ? link === readlinkSync(target) : this.sameTree(source, target)) {
+            return;
+        }
+        changes.push({
+            path,
+            message: 'skill is missing or stale',
+            apply: () => {
+                rmSync(target, { recursive: true, force: true });
+                mkdirSync(dirname(target), { recursive: true });
+                if (link) {
+                    try {
+                        symlinkSync(link, target, 'dir');
+                        return;
+                    } catch (error: any) {
+                        if (!['EPERM', 'EACCES', 'ENOSYS'].includes(error?.code)) {
+                            throw error;
+                        }
+                    }
+                }
+                cpSync(source, target, { recursive: true });
+            },
+        });
+    }
+
+    private sameTree(source: string, target: string): boolean {
+        if (!lstatSync(target, { throwIfNoEntry: false })?.isDirectory()) {
+            return false;
+        }
+        const entries = readdirSync(source, { withFileTypes: true });
+        return entries.length === readdirSync(target).length && entries.every(entry => {
+            const original = join(source, entry.name);
+            const installed = join(target, entry.name);
+            if (entry.isDirectory()) {
+                return this.sameTree(original, installed);
+            }
+            return lstatSync(installed, { throwIfNoEntry: false })?.isFile() &&
+                readFileSync(original).equals(readFileSync(installed));
+        });
     }
 
 }

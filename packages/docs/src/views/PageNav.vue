@@ -4,15 +4,23 @@
             v-if="siteManager.prevPage"
             :href="withBase(siteManager.prevPage.link)"
             class="Card Card-prev">
-            <span class="Hint">Previous</span>
-            <span class="Label">{{ siteManager.prevPage.title }}</span>
+            <span class="Hint">
+                Previous
+            </span>
+            <span class="Label">
+                {{ siteManager.prevPage.title }}
+            </span>
         </a>
         <a
             v-if="siteManager.nextPage"
             :href="withBase(siteManager.nextPage.link)"
             class="Card Card-next">
-            <span class="Hint">Next</span>
-            <span class="Label">{{ siteManager.nextPage.title }}</span>
+            <span class="Hint">
+                Next
+            </span>
+            <span class="Label">
+                {{ siteManager.nextPage.title }}
+            </span>
         </a>
     </nav>
 </template>

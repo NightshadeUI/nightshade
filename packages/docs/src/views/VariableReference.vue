@@ -21,8 +21,12 @@
                     v-for="stat in stats"
                     :key="stat.label"
                     class="Stat">
-                    <dt>{{ stat.label }}</dt>
-                    <dd>{{ stat.value }}</dd>
+                    <dt>
+                        {{ stat.label }}
+                    </dt>
+                    <dd>
+                        {{ stat.value }}
+                    </dd>
                 </div>
             </dl>
         </header>
@@ -52,10 +56,16 @@
                     @click="toggleKind(item.id)">
                     <span class="StanceHead">
                         <i :class="item.icon" />
-                        <span class="StanceTitle">{{ item.title }}</span>
-                        <span class="StanceCount">{{ kindCounts[item.id] }}</span>
+                        <span class="StanceTitle">
+                            {{ item.title }}
+                        </span>
+                        <span class="StanceCount">
+                            {{ kindCounts[item.id] }}
+                        </span>
                     </span>
-                    <span class="StanceNote">{{ item.note }}</span>
+                    <span class="StanceNote">
+                        {{ item.note }}
+                    </span>
                 </button>
             </div>
         </section>
@@ -69,7 +79,9 @@
                     <i class="fas fa-magnifying-glass SearchIcon" />
                 </template>
                 <template #after>
-                    <kbd class="SearchKey">/</kbd>
+                    <kbd class="SearchKey">
+                        /
+                    </kbd>
                 </template>
             </InputText>
             <div class="Tiers">
@@ -91,7 +103,9 @@
             <span
                 v-if="copied"
                 class="Copied">
-                <i class="fas fa-check" /> Copied <code>{{ copied }}</code>
+                <i class="fas fa-check" /> Copied <code>
+                    {{ copied }}
+                </code>
             </span>
         </div>
 
@@ -115,7 +129,9 @@
                     <h3 class="GroupTitle">
                         {{ group.title }}
                     </h3>
-                    <code class="GroupFile">{{ group.file }}</code>
+                    <code class="GroupFile">
+                        {{ group.file }}
+                    </code>
                 </div>
                 <p class="GroupNote">
                     {{ group.note }}
@@ -136,7 +152,9 @@
         <p
             v-if="sections.length === 0"
             class="Empty">
-            Nothing matches <code>{{ query }}</code>. The vocabulary is short on purpose.
+            Nothing matches <code>
+                {{ query }}
+            </code>. The vocabulary is short on purpose.
         </p>
     </div>
 </template>

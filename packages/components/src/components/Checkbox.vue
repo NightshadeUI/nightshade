@@ -1,12 +1,12 @@
 <template>
-    <label
+    <span
         class="Checkbox InputElement"
         :class="[
             effectiveStyle.tone && `tone-${effectiveStyle.tone}`,
             effectiveStyle.size && `input-size-${effectiveStyle.size}`,
             `Checkbox-mark-${resolvedProps.mark}`,
             {
-                'Checkbox-active': !!resolvedProps.modelValue,
+                'Checkbox-active': isActive,
                 'Checkbox-outline': effectiveStyle.outline,
                 'Checkbox-round': effectiveStyle.round,
                 'Checkbox-flat': effectiveStyle.flat,
@@ -15,27 +15,30 @@
                 'Checkbox-forceHover': resolvedProps.forceHover,
             }
         ]"
-        :tabindex="resolvedProps.disabled ? -1 : 0"
         @mouseenter="hover = true"
         @mouseleave="hover = false"
         @focusin="focus = true"
         @focusout="focus = false">
-        <slot v-if="resolvedProps.modelValue" name="active">
+        <span v-if="resolvedProps.indeterminate" class="Dash" />
+        <slot v-else-if="resolvedProps.modelValue" name="active">
             <component
                 :is="markComponent"
                 v-if="markComponent"
                 class="Mark MarkGlyph" />
-            <div
+            <span
                 v-else
                 class="Mark" />
         </slot>
-        <slot v-if="!resolvedProps.modelValue" name="inactive" />
+        <slot v-else name="inactive" />
         <input
             type="checkbox"
+            :aria-label="$attrs['aria-label']"
+            :aria-labelledby="$attrs['aria-labelledby']"
             :checked="resolvedProps.modelValue"
+            :indeterminate.prop="resolvedProps.indeterminate"
             :disabled="resolvedProps.disabled"
             @change="onChange" />
-    </label>
+    </span>
 </template>
 
 <script>
@@ -54,6 +57,7 @@ export default {
     props: {
         mark: { type: String, default: 'check' },
         modelValue: { type: Boolean },
+        indeterminate: Boolean,
         disabled: { type: Boolean },
         tone: { type: String },
         activeTone: { type: String },
@@ -91,7 +95,7 @@ export default {
         },
 
         isActive() {
-            return !!this.resolvedProps.modelValue;
+            return this.resolvedProps.indeterminate || !!this.resolvedProps.modelValue;
         },
 
         baseStyle() {
@@ -182,7 +186,13 @@ export default {
 }
 
 .Checkbox input {
-    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
 }
 
 .Mark {
@@ -201,6 +211,13 @@ export default {
 }
 
 /* Marks */
+
+.Dash {
+    width: 55%;
+    height: 2px;
+    background: currentColor;
+    border-radius: var(--radius-s);
+}
 
 .Checkbox-mark-dot .Mark::after {
     content: '●';
@@ -227,7 +244,7 @@ export default {
     filter: var(--input-hover-filter);
 }
 
-.Checkbox:not(.Checkbox-disabled):focus-visible, .Checkbox.Checkbox-forceFocus {
+.Checkbox:has(input:focus-visible), .Checkbox.Checkbox-forceFocus {
     z-index: 10;
     --Checkbox-outline: var(--tone-focus-outline);
     --Checkbox-border: var(--tone-focus-border);

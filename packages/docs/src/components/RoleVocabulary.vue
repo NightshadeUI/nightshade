@@ -27,8 +27,12 @@
                                 class="Swatch"
                                 :style="{ background: `var(${name})` }" />
                         </span>
-                        <code class="Names">{{ role.names.join(', ') }}</code>
-                        <span class="Use">{{ role.use }}</span>
+                        <code class="Names">
+                            {{ role.names.join(', ') }}
+                        </code>
+                        <span class="Use">
+                            {{ role.use }}
+                        </span>
                     </li>
                 </ul>
             </section>
@@ -53,31 +57,47 @@
                 class="Plant"
                 :class="`tone-${tone}`">
                 <div class="PlantTop">
-                    <span class="PlantName">Monstera</span>
-                    <span class="PlantBadge">Thirsty</span>
+                    <span class="PlantName">
+                        Monstera
+                    </span>
+                    <span class="PlantBadge">
+                        Thirsty
+                    </span>
                 </div>
                 <p class="PlantText">
                     Likes bright, indirect light and a dry spell between waterings.
                 </p>
                 <div class="PlantStats">
                     <div class="PlantStat">
-                        <span class="PlantLabel">Watered</span>
-                        <span>9 days ago</span>
+                        <span class="PlantLabel">
+                            Watered
+                        </span>
+                        <span>
+                            9 days ago
+                        </span>
                     </div>
                     <div class="PlantStat">
-                        <span class="PlantLabel">Every</span>
-                        <span>7 days</span>
+                        <span class="PlantLabel">
+                            Every
+                        </span>
+                        <span>
+                            7 days
+                        </span>
                     </div>
                 </div>
                 <div class="PlantFoot">
-                    <a class="PlantLink">Care notes</a>
+                    <a class="PlantLink">
+                        Care notes
+                    </a>
                     <Btn
                         label="Water now"
                         icon="fas fa-droplet"
                         size="s" />
                 </div>
             </div>
-            <pre class="Source"><code>{{ source }}</code></pre>
+            <pre
+                class="Source"
+                v-text="source" />
         </aside>
     </div>
 </template>

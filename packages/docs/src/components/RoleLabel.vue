@@ -6,7 +6,9 @@
             <span
                 class="Swatch"
                 :style="swatchStyle" />
-            <code class="RoleName">--tone-{{ label.role }}</code>
+            <code class="RoleName">
+                --tone-{{ label.role }}
+            </code>
         </span>
         <span
             v-if="label.step"

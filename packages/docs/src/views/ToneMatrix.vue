@@ -1,7 +1,9 @@
 <template>
     <div class="ToneMatrix">
         <div class="Grid">
-            <span class="Corner">tone ╲ size</span>
+            <span class="Corner">
+                tone ╲ size
+            </span>
             <span
                 v-for="size in inputSizes"
                 :key="size"
@@ -11,7 +13,9 @@
             <template
                 v-for="tone in stylesManager.tones"
                 :key="tone">
-                <span class="RowLabel">{{ tone }}</span>
+                <span class="RowLabel">
+                    {{ tone }}
+                </span>
                 <div
                     v-for="size in inputSizes"
                     :key="size"

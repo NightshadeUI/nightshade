@@ -1,7 +1,9 @@
 <template>
     <div class="CurveEditor">
         <div class="Header">
-            <span class="Label">{{ label }}</span>
+            <span class="Label">
+                {{ label }}
+            </span>
             <span class="Readout">
                 <template v-if="hoverIndex != null">
                     {{ steps[hoverIndex] }} · {{ values[hoverIndex].toFixed(3) }}

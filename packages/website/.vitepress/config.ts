@@ -147,12 +147,20 @@ export default defineDocsConfig({
                         link: '/components/',
                     },
                     {
+                        title: 'Examples',
+                        link: '/components/examples',
+                    },
+                    {
                         title: 'Button',
                         link: '/components/button',
                     },
                     {
                         title: 'Chip',
                         link: '/components/chip',
+                    },
+                    {
+                        title: 'Hint',
+                        link: '/components/hint',
                     },
                     {
                         title: 'Text inputs',

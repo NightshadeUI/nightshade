@@ -157,7 +157,9 @@ export default {
         },
 
         getTransform(particle) {
-            return `translate(${particle.position[0]}px, ${particle.position[1]}px) rotate(${particle.rotation}deg) scale(${particle.scale[0]}, ${particle.scale[1]})`;
+            const [x, y] = particle.position;
+            const [scaleX, scaleY] = particle.scale;
+            return `translate(${x}px, ${y}px) rotate(${particle.rotation}deg) scale(${scaleX}, ${scaleY})`;
         },
     },
 

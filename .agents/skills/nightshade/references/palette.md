@@ -34,8 +34,11 @@ For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
 | `ramps[].lightness` | multiplier on the lightness curve (above 1 lightens, below darkens) |
 | `ramps[].lightnessCurve`, `ramps[].chromaCurve` | optional: this ramp's own twelve-value curve, in place of the palette's; the multipliers still apply |
 
-The three top-level fields are optional. Each supplied ramp requires `name`, `hue`,
-`chroma` and `lightness`. Omit `ramps` and you get the starter seven: `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`. A spec with `ramps` replaces that list. It must keep `base` and `primary`, the ramps the styles read by name, and the generator refuses a spec without them. Ramp names must be unique and use lowercase kebab-case, and `inverse` is reserved.
+- All three top-level fields are optional.
+- Omit `ramps` for the starter set of `base`, `primary`, `secondary`, `tertiary`, `success`, `warning` and `danger`.
+- A custom list replaces the starter set. Include `base` and `primary`, which the styles read by name.
+- Supply `name`, `hue`, `chroma` and `lightness` for every ramp. Use unique lowercase kebab-case names. The styles
+  reserve `inverse`.
 
 ## Generating
 
@@ -51,7 +54,7 @@ npx nightshade palette -f palette.json -o src/styles/palette.css
 | `-s, --selector <selector>` | where the ramps are declared, `:root` by default |
 | `--raw` | bare declarations, without a selector or tone contexts |
 
-From code, the same thing:
+Generate the same CSS in TypeScript.
 
 ```ts
 import { generatePaletteCss, PaletteSpecSchema } from '@nightshadeui/palette-generator';
@@ -60,21 +63,20 @@ const spec = PaletteSpecSchema.decode(JSON.parse(text));
 const css = generatePaletteCss(spec, ':root');
 ```
 
-Decode untrusted input (files, storage, the clipboard) with `PaletteSpecSchema` before using it. `generateRampSteps(ramp, spec)` gives the sampled steps if you need to draw swatches.
-
-The Palette Studio on the Nightshade website edits a spec visually and exports both the spec and the CSS.
+- Decode files, storage and clipboard input with `PaletteSpecSchema`.
+- Use `generateRampSteps(ramp, spec)` to draw swatches. The Palette Studio can export the spec and the CSS.
 
 ## What it writes
 
 For each ramp:
 
-- `--color-<name>-0` … `--color-<name>-950`, using `light-dark()` when the two values differ. The dark ramp is the light one reversed, so step 0 is the canvas end in both schemes.
+- `--color-<name>-0` … `--color-<name>-950`, using `light-dark()` when the two values differ. The dark ramp is the
+  light one reversed, so step 0 is the canvas end in both schemes.
 - `--color-<name>-contrast`: `#000` or `#fff`, chosen from step 500's OKLCH lightness and chroma in each scheme.
 - `.tone-<name>`: sets `--tone-0` … `--tone-950` and `--tone-contrast` to that ramp.
 
-The browser selects the active scheme. The generator uses a threshold to choose
-text color. Measure contrast on the rendered fill, especially for gradients and
-translucent controls where the background differs from step 500.
+- The browser selects the active scheme.
+- Measure contrast on the rendered fill. Gradients and translucent backgrounds can differ from step 500.
 
 ## Adding a tone
 
@@ -84,13 +86,15 @@ A tone is a word in your product's color vocabulary: a plan, an environment, a s
 2. Regenerate `palette.css` and commit both files.
 3. Use it: `<Btn tone="pro">`, `<section class="tone-pro">`, or `class="tone-pro color-tone"` for text.
 
-Every tone role already resolves against the new ramp. Don't write `--pro-fill` or `.tone-pro { --tone-fill: … }` by hand. If a tone's fill reads poorly, tune its `chroma` and `lightness` multipliers instead.
+- Existing tone roles resolve against the new ramp automatically.
+- If the fill reads poorly, tune the ramp's `chroma` and `lightness` multipliers and regenerate.
 
 ## Tuning
 
 - **Too loud or too dull overall:** scale the chroma curve, or one ramp's `chroma`.
 - **A tone's fill is too light for white text:** lower its `lightness`, regenerate and check the resulting text color.
 - **Neutral feels cold or warm:** move `base`'s hue, and keep its `chroma` low (0.1–0.3).
-- **Dark mode feels washed out:** steepen the dark end of `lightnessCurve` (the last steps), since dark mode reads the curve mirrored.
+- **Dark mode feels washed out:** steepen the dark end of `lightnessCurve` (the last steps), since dark mode reads
+  the curve mirrored.
 
 Check both schemes after any change.

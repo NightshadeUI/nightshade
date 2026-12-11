@@ -4,11 +4,15 @@
             v-for="step in steps"
             :key="step"
             class="Row">
-            <code class="Name">--sp{{ step }}</code>
+            <code class="Name">
+                --sp{{ step }}
+            </code>
             <span
                 class="Bar"
                 :style="{ width: `var(--sp${step})` }" />
-            <span class="Value">{{ lengths[step] }}</span>
+            <span class="Value">
+                {{ lengths[step] }}
+            </span>
         </div>
         <span
             ref="probe"

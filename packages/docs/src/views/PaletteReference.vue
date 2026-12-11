@@ -4,7 +4,9 @@
             v-for="ramp in stylesManager.ramps"
             :key="ramp"
             class="Ramp">
-            <code class="RampName">--color-{{ ramp }}-*</code>
+            <code class="RampName">
+                --color-{{ ramp }}-*
+            </code>
             <div class="Steps">
                 <button
                     v-for="step in steps"

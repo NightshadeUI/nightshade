@@ -28,8 +28,8 @@
 
 :root,
 .tone-base {
-    --tone-text: var(--tone-900);
-    --tone-fill: var(--tone-100);
+    --tone-text: var(--tone-950);
+    --tone-fill: var(--tone-0);
     --tone-fill-top: light-dark(var(--tone-0), var(--tone-200));
     --tone-fill-bottom: light-dark(var(--tone-200), var(--tone-0));
     --tone-fill-text: var(--tone-950);

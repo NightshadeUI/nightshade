@@ -1,6 +1,8 @@
 <template>
     <div class="PlaygroundBar">
-        <span class="Title">Playground</span>
+        <span class="Title">
+            Playground
+        </span>
         <div class="Group">
             <Btn
                 v-for="option in playgroundManager.lookOptions"

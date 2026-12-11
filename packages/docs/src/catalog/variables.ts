@@ -336,7 +336,7 @@ export const VARIABLE_GROUPS: VariableGroup[] = [
                 ],
                 examples: ['--line-height-main', '--line-height-prose'],
                 about: 'A face\'s line height. -main, -alt and -monospace inherit --line-height (--sp2). ' +
-                    '-prose is 1.5, a ratio, for articles and long copy. Don\'t set line-height to a spacing step.',
+                    '-prose defaults to 1.35 for wrapping text. Articles can set their own reading line height.',
                 stance: 'tune',
                 preview: 'none',
             },

@@ -40,7 +40,9 @@
                         v-if="compact"
                         class="DotNumber"
                         :x="leader.target.x"
-                        :y="leader.target.y">{{ leader.number }}</text>
+                        :y="leader.target.y">
+                        {{ leader.number }}
+                    </text>
                 </template>
             </svg>
             <ul
@@ -63,15 +65,21 @@
                     ref="card"
                     class="Card">
                     <header class="CardHeader">
-                        <span class="CardTitle">Nightly price check</span>
+                        <span class="CardTitle">
+                            Nightly price check
+                        </span>
                         <span
                             ref="chip"
                             class="Chip">
-                            <span ref="chipText">Running</span>
+                            <span ref="chipText">
+                                Running
+                            </span>
                         </span>
                     </header>
                     <div class="Progress">
-                        <span class="ProgressMeta">12 of 19 sites</span>
+                        <span class="ProgressMeta">
+                            12 of 19 sites
+                        </span>
                         <span class="Track">
                             <span
                                 ref="fill"
@@ -82,15 +90,21 @@
                         <span
                             ref="button"
                             class="Button">
-                            <span ref="buttonText">Run now</span>
+                            <span ref="buttonText">
+                                Run now
+                            </span>
                         </span>
                         <span
                             ref="field"
-                            class="Field">Search runs</span>
+                            class="Field">
+                            Search runs
+                        </span>
                     </div>
                     <span
                         ref="link"
-                        class="Link">View 12 runs</span>
+                        class="Link">
+                        View 12 runs
+                    </span>
                 </article>
             </div>
             <ul
@@ -111,7 +125,9 @@
                     v-for="label in numberedLabels"
                     :key="label.role"
                     class="LegendItem">
-                    <span class="LegendNumber">{{ label.number }}</span>
+                    <span class="LegendNumber">
+                        {{ label.number }}
+                    </span>
                     <RoleLabel :label="label" />
                 </li>
             </ol>

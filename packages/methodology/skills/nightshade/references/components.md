@@ -12,11 +12,16 @@ Declare each local variable on the component's root class and read it without a 
 | Value | a CSS property | a full value | `--Btn-background`, `--Btn-box-shadow`, `--Bubble-filter` |
 | Size | a metric | a length | `--Btn-size`, `--Btn-padding`, `--Toggle-border-size`, `--Chip-radius` |
 
-The property is the one the value feeds: a shadow drawn with `filter: drop-shadow()` is `--Bubble-filter`, a glyph's `text-shadow` is `--Checkbox-mark-text-shadow`. A color variable always holds a color: to drop a shadow, set its geometry (`--Btn-box-shadow: none`) or the color to `transparent`, never the color to `none`.
+- Name a full value after the property it feeds. A drop shadow on `filter` uses `--Bubble-filter`. A glyph shadow
+  uses `--Checkbox-mark-text-shadow`.
+- Remove a shadow with `--Btn-box-shadow: none` or a `transparent` shadow color.
 
-Parts go between the component and the name: `--Slider-track-background`, `--Toggle-knob-background`, `--Slider-tooltip-text`. No `-color` suffix (`--Btn-text`, not `--Btn-text-color`) and no `-surface` suffix (`--Bubble-background`). A knob that fades a part over what's behind it is `--<Component>-<part>-transparency`, a percentage.
+- Put the part before the role or property, as in `--Slider-track-background`, `--Toggle-knob-background` and
+  `--Slider-tooltip-text`.
+- Omit `-color` and `-surface` suffixes. Use `--Btn-text` and `--Bubble-background`.
+- Use `--<Component>-<part>-transparency` for the percentage of background showing through a part.
 
-Color knobs feed value knobs, which keeps geometry in one place:
+Use the shadow color in the full value to keep its geometry in one place.
 
 ```css
 --Btn-shadow: var(--tone-shadow);
@@ -123,22 +128,23 @@ export default {
 </style>
 ```
 
-Use the major height and padding for a single-line control, and the minor height
-for a knob or a companion such as a checkbox. Leave line height inherited.
-A round control uses half its height as its radius. Keep border width stable
-when selection changes so neighboring controls stay in place.
+- Use the major height and padding for a single-line control. Use minor metrics for knobs and companions.
+- Inherit the grid line height for single-line controls. Give wrapping text its own leading with `.prose` or
+  `--line-height-prose`. Set a round control's radius to half its height.
+- Keep border width stable when selection changes so neighboring controls stay in place.
 
-Use the shared disabled opacity and filter. Hover uses `--input-hover-overlay`
-on filled controls and `--input-hover-filter` on wells. Draw focus with the
-tone's focus roles. A text-field wrapper uses `:focus-within` to reflect focus
-on the input inside it.
+- Use the shared disabled opacity and filter.
+- Apply `--input-hover-overlay` to filled controls and `--input-hover-filter` to wells.
+- Draw focus using the tone's focus roles. A text-field wrapper uses `:focus-within` to reflect focus on its input.
 
 <!-- #endregion control-example -->
 
 ## Naming classes
 
-- The root and sub-elements are PascalCase and short: `Tag`, `Label`, `Icon`, `Track`, `Knob`. Sub-elements aren't prefixed (`Label`, not `Tag-Label`).
-- Modifier and state classes are the component plus a camelCased name: `Tag-flat`, `Tag-forceFocus`, `Slider-fill-track`.
+- The root and sub-elements are PascalCase and short: `Tag`, `Label`, `Icon`, `Track`, `Knob`. Sub-elements aren't
+  prefixed (`Label`, not `Tag-Label`).
+- Modifier and state classes are the component plus a camelCased name: `Tag-flat`, `Tag-forceFocus`,
+  `Slider-fill-track`.
 
 ## The prop grammar
 
@@ -160,9 +166,14 @@ Controls share one set of props. A new control takes the ones that make sense fo
 
 ## Using the standard components
 
-`@nightshadeui/components` is an opt-in set of Vue controls on this grammar: `Btn`, `RouterBtn`, `Chip`, `InputText`, `InputTextarea`, `InputSelect`, `InputGroup`, `Toggle`, `Checkbox`, `Slider`, `HGroup`, `VGroup`, `Filler`, `ToolPanel`, `Tab`, `Bubble`, `ContextPopup`, `Tooltip` (with the `v-tooltip` directive), `ContextMenu`, `BaseMenu`, `ModalOverlay`.
+- Import the controls you use from `@nightshadeui/components`. Each brings its CSS in the `nightshade-components` layer.
+- Use `standardComponents` to register the full set by name. Glyphs and the `vTooltip` directive have separate exports.
 
-Import the ones you use. Each brings its own CSS (in the `nightshade-components` layer), so an app that uses `Btn` and `Toggle` ships only their styles:
+| Role | Components |
+|------|------------|
+| Actions and input | `Btn`, `RouterBtn`, `Checkbox`, `Toggle`, `Slider`, `InputBase`, `InputText`, `InputTextarea`, `InputSelect` |
+| Layout and labels | `Chip`, `FieldLabel`, `Hint`, `HGroup`, `VGroup`, `InputGroup`, `Filler`, `ToolPanel`, `Tab`, `TabCap` |
+| Overlays and menus | `Bubble`, `ContextPopup`, `Tooltip`, `ContextMenu`, `BaseMenu`, `ModalOverlay` |
 
 ```ts
 import '@nightshadeui/stylesheets';
@@ -172,9 +183,30 @@ app.component('Btn', Btn);
 app.component('Toggle', Toggle);
 ```
 
-Or register all of them: `standardComponents` maps every name to its component.
+```ts
+import { standardComponents } from '@nightshadeui/components';
 
-`RouterBtn` needs `vue-router` in the app. Overlays teleport into an element with `id="overlays"`. Each control's `--<Component>-*` locals are defaulted on its root class from roles; they are how the control is written, not a restyle API.
+for (const [name, component] of Object.entries(standardComponents)) {
+    app.component(name, component);
+}
+```
+
+- Install `vue-router` in apps that use `RouterBtn`.
+- Use `<Hint text="No messages yet." />` for quiet descriptions and empty notices. The default slot accepts inline
+  markup, such as a link. Both forms use the subtle text role and prose line height.
+- Give overlays a teleport target with `id="overlays"`.
+- Initialize component variables from roles on the root class. These locals are implementation details.
+
+Wrap the control and its text together for a clickable label. Field labels default to uppercase in
+`--text-subtle`. Customize `.FieldLabel` in the app’s stylesheet
+to change the typography here and on inputs with `labelStyle="text"`.
+
+```vue
+<HGroup tagName="label">
+    <Toggle v-model="digest" />
+    <FieldLabel>Weekly digest</FieldLabel>
+</HGroup>
+```
 
 ## App-wide defaults
 
@@ -199,8 +231,6 @@ app.provide('$nightshade', reactive({
 
 ## Another component library
 
-Map the library's variables where their inputs are in scope. A canvas role can
-be mapped at `:root`. For a variable that should follow nested tone or size
-classes, declare the mapping on the control itself or on each relevant context.
-A variable defined as `var(--tone-fill)` at `:root` inherits the root's
-resolved fill even inside a different tone.
+- Map canvas roles at `:root`.
+- Map tone and size variables on the control or on each relevant context.
+- A mapping to `var(--tone-fill)` at `:root` inherits the root's resolved fill inside nested tones.

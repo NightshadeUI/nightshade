@@ -77,6 +77,8 @@ function docsViteConfig(): UserConfig['vite'] {
         },
         ssr: {
             noExternal: [
+                // The umbrella re-exports components whose built modules import CSS.
+                'nightshade',
                 /^@nightshadeui\//,
             ],
         },

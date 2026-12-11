@@ -1,5 +1,5 @@
+import { DomEventProxy } from '@flexent/dom';
 import {
-    DomEventProxy,
     getCssColorVar,
     getCssVarNumber,
     Point,
@@ -20,25 +20,36 @@ export class CanvasViewport {
 
     viewportEl: HTMLElement | null = null;
 
-    private windowEvents = new DomEventProxy(window);
+    private windowEvents?: DomEventProxy;
+    private centerFrame?: number;
     private config = dependency(this, CanvasConfig);
     private space = dependency(this, CanvasSpace);
 
     mount(viewportEl: HTMLElement) {
+        const view = viewportEl.ownerDocument.defaultView ?? window;
         this.viewportEl = viewportEl;
         this.recalcCanvasMetrics();
         this.updateViewportBox();
         this.centerOnOrigin();
         this.onScroll();
+        this.windowEvents = new DomEventProxy(view);
         this.windowEvents.add('resize', () => this.updateViewportBox());
         this.windowEvents.add('scroll', () => this.updateViewportBox());
         if (this.config.autoCenter) {
-            requestAnimationFrame(() => this.centerOnOrigin());
+            this.centerFrame = view.requestAnimationFrame(() => {
+                this.centerFrame = undefined;
+                this.centerOnOrigin();
+            });
         }
     }
 
     destroy() {
-        this.windowEvents.removeAll();
+        this.windowEvents?.removeAll();
+        this.windowEvents = undefined;
+        if (this.centerFrame !== undefined) {
+            (this.viewportEl?.ownerDocument.defaultView ?? window).cancelAnimationFrame(this.centerFrame);
+            this.centerFrame = undefined;
+        }
         this.viewportEl = null;
         this.space.viewportBox = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
     }

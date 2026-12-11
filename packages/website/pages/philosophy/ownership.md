@@ -108,7 +108,9 @@ The methodology package teaches agents the same model: the tiers, the complete r
 npm i --save-dev @nightshadeui/methodology
 ```
 
-It adds a pointer to the rules in your `AGENTS.md` and installs the `nightshade` skill, which Claude Code exposes as `/nightshade`. `npx nightshade-methodology tokens src` reports CSS that breaks the variable grammar.
+It adds Nightshade's rules alongside your project instructions and installs the `nightshade` skill, including
+examples of control composition and app stylesheets. A local `npm update @nightshadeui/methodology` refreshes the
+managed files when the package updates. Run `npx nightshade-methodology sync` if install scripts are disabled.
 
 ## Shortcuts that cost later
 

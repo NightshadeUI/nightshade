@@ -6,7 +6,9 @@
             </h1>
             <p class="Lead">
                 Two curves and one hue per tone. Everything you change here re-colors this whole site,
-                then exports as the same CSS that <code>nightshade palette</code> writes.
+                then exports as the same CSS that <code>
+                    nightshade palette
+                </code> writes.
             </p>
             <div class="Actions">
                 <Btn
@@ -76,7 +78,9 @@
                         Tones
                     </h2>
                     <p class="SectionNote">
-                        Each ramp is a tone: the palette emits <code>.tone-&lt;name&gt;</code> for it,
+                        Each ramp is a tone: the palette emits <code>
+                            .tone-&lt;name&gt;
+                        </code> for it,
                         and every component re-tones with that one class.
                     </p>
                 </div>
@@ -112,9 +116,9 @@
                         On the grid
                     </h2>
                     <p class="SectionNote">
-                        Control heights are multiples of <code>--sp</code>, and every control is
-                        <code>border-box</code>. Whatever the tone, size or look, full-height controls land on the grid,
-                        and smaller ones sit centered beside them.
+                        Control heights are multiples of <code v-text="'--sp'" />, and every control is
+                        <code v-text="'border-box'" />. Whatever the tone, size or look, full-height controls land
+                        on the grid, and smaller ones sit centered beside them.
                     </p>
                 </div>
                 <InputGroup>
@@ -190,7 +194,7 @@
                     size="s"
                     square
                     @click="copy(exportText, exportFormat)" />
-                <pre><code>{{ exportText }}</code></pre>
+                <pre v-text="exportText" />
             </div>
         </section>
     </div>

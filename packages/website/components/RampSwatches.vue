@@ -1,10 +1,14 @@
 <template>
     <div class="RampSwatches">
         <div class="Header">
-            <code class="Name">--color-{{ name }}-*</code>
+            <code class="Name">
+                --color-{{ name }}-*
+            </code>
             <span
                 v-if="note"
-                class="Note">{{ note }}</span>
+                class="Note">
+                {{ note }}
+            </span>
         </div>
         <div class="Steps">
             <div
@@ -16,7 +20,9 @@
                     color: schemeColor(index, contrastColor),
                 }"
                 :title="`--color-${name}-${step.step}`">
-                <span class="StepLabel">{{ step.step }}</span>
+                <span class="StepLabel">
+                    {{ step.step }}
+                </span>
             </div>
         </div>
     </div>

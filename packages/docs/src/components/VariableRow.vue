@@ -20,7 +20,9 @@
             </button>
             <code
                 v-if="single"
-                class="Value">{{ values[0].value }}</code>
+                class="Value">
+                {{ values[0].value }}
+            </code>
             <ul
                 v-else
                 class="Examples">
@@ -34,7 +36,9 @@
                         @click="$emit('copy', item.name)">
                         {{ item.name }}
                     </button>
-                    <code class="Value">{{ item.value }}</code>
+                    <code class="Value">
+                        {{ item.value }}
+                    </code>
                 </li>
             </ul>
         </div>
@@ -49,7 +53,9 @@
                 {{ entry.instead }}
             </p>
         </div>
-        <span class="Tier">{{ tier.short }}</span>
+        <span class="Tier">
+            {{ tier.short }}
+        </span>
         <Chip
             v-if="badge"
             class="Stance"

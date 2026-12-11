@@ -5,7 +5,9 @@
         <div class="Controls">
             <div class="Header">
                 <span class="Dot" />
-                <code class="Name">.tone-{{ ramp.name }}</code>
+                <code class="Name">
+                    .tone-{{ ramp.name }}
+                </code>
                 <Chip
                     v-if="!standard"
                     label="custom"
@@ -22,7 +24,9 @@
                     @click="$emit('delete')" />
             </div>
             <label class="Field">
-                <span class="FieldLabel">Hue</span>
+                <FieldLabel>
+                    Hue
+                </FieldLabel>
                 <Slider
                     class="HueSlider"
                     :modelValue="ramp.hue"
@@ -34,7 +38,9 @@
                     @update:modelValue="$emit('update', { hue: $event })" />
             </label>
             <label class="Field">
-                <span class="FieldLabel">Chroma ×</span>
+                <FieldLabel>
+                    Chroma ×
+                </FieldLabel>
                 <Slider
                     :modelValue="ramp.chroma"
                     :min="0"
@@ -46,7 +52,9 @@
                     @update:modelValue="$emit('update', { chroma: $event })" />
             </label>
             <label class="Field">
-                <span class="FieldLabel">Lightness ×</span>
+                <FieldLabel>
+                    Lightness ×
+                </FieldLabel>
                 <Slider
                     :modelValue="ramp.lightness"
                     :min="0.5"
@@ -84,7 +92,9 @@
                 <Checkbox
                     :modelValue="true"
                     size="s" />
-                <span class="Text">Aa</span>
+                <span class="Text">
+                    Aa
+                </span>
             </div>
         </div>
     </div>

@@ -37,6 +37,10 @@ const canvas = new CanvasController();
 
 `CanvasController` holds the viewport, selection, zoom and pan. Positions are in grid cells, not pixels.
 
+Canvases in the same window share one set of input listeners. To use your app’s `InputStateManager`, pass its mesh with
+`new CanvasController({}, app.mesh)`. The app manages its lifetime. Without an inherited manager, the canvas creates one
+and mounts and unmounts it with its viewport.
+
 ## Variables
 
 Defaulted on `.CanvasView` from roles, the same way every control is written. The controller reads the grid ones from the viewport, with the same defaults, so they work without the component too.

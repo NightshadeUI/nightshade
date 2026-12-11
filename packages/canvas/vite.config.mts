@@ -11,8 +11,10 @@ export default defineConfig({
             formats: ['es'],
             fileName: 'canvas',
         },
-        rollupOptions: {
-            external: ['vue', /^@nightshadeui\//],
+        rolldownOptions: {
+            external: ['vue', 'mesh-ioc', '@flexent/dom', '@flexent/init-decorator', /^@nightshadeui\//],
+            // mesh-ioc uses class names as binding keys.
+            output: { keepNames: true },
         },
         cssMinify: 'lightningcss',
     },

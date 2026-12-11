@@ -4,7 +4,9 @@
             v-for="size in sizes"
             :key="size"
             class="Row">
-            <code class="Name">--font-size-{{ size }}</code>
+            <code class="Name">
+                --font-size-{{ size }}
+            </code>
             <span
                 class="Sample"
                 :style="{ fontSize: `var(--font-size-${size})` }">

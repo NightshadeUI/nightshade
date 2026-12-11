@@ -24,11 +24,11 @@
                 class="Label TabLabel"
                 :label="resolvedProps.label"
                 :tone="effectiveStyle.tone" />
-            <div
+            <FieldLabel
                 v-if="resolvedProps.labelStyle === 'text'"
                 class="Label TextLabel">
                 {{ resolvedProps.label }}
-            </div>
+            </FieldLabel>
             <div
                 v-if="resolvedProps.labelStyle === 'inline'"
                 class="Label InlineLabel">
@@ -45,11 +45,13 @@
 import {
     nightshadeMixin,
 } from '../helpers/props.js';
+import FieldLabel from './FieldLabel.vue';
 import Tab from './Tab.vue';
 
 export default {
 
     components: {
+        FieldLabel,
         Tab,
     },
 
@@ -229,12 +231,12 @@ export default {
 }
 
 .Label.TextLabel {
-    margin: 0 var(--InputBase-padding-x);
-    height: var(--sp3);
-    line-height: var(--sp3);
-    font-size: var(--InputBase-label-font-size);
+    --FieldLabel-font-size: var(--InputBase-label-font-size);
 
-    color: var(--InputBase-text);
+    display: block;
+    align-content: center;
+    margin: 0 var(--InputBase-padding-x);
+    min-height: var(--sp3);
 
     white-space: nowrap;
     overflow: hidden;
