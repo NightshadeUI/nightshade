@@ -47,12 +47,6 @@ export const DEFAULT_RAMPS: PaletteRampSpec[] = [
         lightness: 1,
     },
     {
-        name: 'tertiary',
-        hue: 20,
-        chroma: 0.25,
-        lightness: 1,
-    },
-    {
         name: 'success',
         hue: 140,
         chroma: 1.2,

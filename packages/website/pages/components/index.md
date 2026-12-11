@@ -30,7 +30,7 @@ The playground bar above sets the same props on every demo of this section. Try 
 | `size` | `xs` `s` `m` `l` `xl` | the [input size](/styles/sizing#input-sizes); inherits context unless an app default supplies it |
 | `flat` | boolean | no gradient, no raised shadow |
 | `outline` | boolean | a border in `--tone-border`. A look, not selected |
-| `ghost` | boolean | no surface; text in `--tone-text`. Unchosen stays ghost; chosen drops it |
+| `ghost` | boolean | transparent surface and text in `--tone-text`. An outlined ghost button also uses this color for its border |
 | `round` | boolean | radius of half the control's own height |
 | `translucent` | boolean | blends with the background and blurs it |
 | `disabled` | boolean | dimmed, and ignores input |
@@ -139,7 +139,7 @@ Controls are built to sit together: one height per size, one grid, one set of sw
     <InputTextarea v-model="state.comment" label="Comment" labelStyle="tab" tone="secondary" placeholder="Say something nice" />
     <HGroup justify="space-between" wrap>
         <InputGroup>
-            <Btn v-for="plan in ['solo', 'team', 'org']" :key="plan" :label="plan" :tone="state.plan === plan ? 'primary' : undefined" @click="state.plan = plan" />
+            <Btn v-for="plan in ['solo', 'team', 'org']" :key="plan" :label="plan" :tone="state.plan === plan ? 'primary' : undefined" outline @click="state.plan = plan" />
         </InputGroup>
         <HGroup tagName="label">
             <Toggle v-model="state.notify" tone="primary" />

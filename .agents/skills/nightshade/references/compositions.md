@@ -64,7 +64,8 @@ and the form submits it through the view’s `sendMessage` method.
 ## A period selector for data cards
 
 Render the cards for `period`, initially `'Week'`. `InputGroup` joins adjacent edges. The size context applies to
-both buttons. Keep the outline on both, drop `ghost` on the selected button and expose its pressed state.
+both buttons. Give both options `outline` and omit `ghost` so each uses its tone's border color.
+Mark the selected period with the primary tone and expose its pressed state with `aria-pressed`.
 
 ```vue
 <InputGroup class="input-size-s" role="group" aria-label="Reporting period">
@@ -75,7 +76,6 @@ both buttons. Keep the outline on both, drop `ghost` on the selected button and 
         :label="option"
         :aria-pressed="period === option"
         :tone="period === option ? 'primary' : undefined"
-        :ghost="period !== option"
         outline
         @click="period = option" />
 </InputGroup>

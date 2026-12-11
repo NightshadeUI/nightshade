@@ -1,14 +1,16 @@
 <template>
     <header class="SiteHeader">
         <div class="Inner">
-            <Btn
-                class="MenuToggle"
-                :icon="menuShown ? 'fas fa-xmark' : 'fas fa-bars'"
-                title="Menu"
-                square
-                ghost
-                :outline="false"
-                @click="$emit('toggleMenu')" />
+            <div class="MenuToggle">
+                <Btn
+                    :icon="menuShown ? 'fas fa-xmark' : 'fas fa-bars'"
+                    title="Menu"
+                    :aria-expanded="menuShown"
+                    square
+                    ghost
+                    :outline="false"
+                    @click="$emit('toggleMenu')" />
+            </div>
             <SiteBrand
                 :name="siteManager.brand.name"
                 :logo="withBase(siteManager.brand.logo ?? '')"
@@ -105,17 +107,15 @@ export default {
     padding: var(--sp1) var(--sp1-5);
     border-radius: var(--radius-m);
     font-size: var(--font-size-s);
-    color: var(--text-subtle);
-    transition: color .2s, background-color .2s;
+    color: var(--text-base);
+    transition: background-color .2s;
 }
 
 .NavLink:hover {
-    color: var(--text-base);
     background: var(--surface-shade);
 }
 
 .NavLink-active {
-    color: var(--text-base);
     font-weight: 600;
 }
 
@@ -125,7 +125,7 @@ export default {
     gap: var(--sp0-5);
 }
 
-.Inner .MenuToggle {
+.MenuToggle {
     display: none;
 }
 
@@ -138,8 +138,8 @@ export default {
         margin-left: auto;
     }
 
-    .Inner .MenuToggle {
-        display: inline-flex;
+    .MenuToggle {
+        display: flex;
         margin-left: calc(-1 * var(--sp1));
     }
 }

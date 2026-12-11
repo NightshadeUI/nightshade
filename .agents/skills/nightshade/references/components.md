@@ -156,7 +156,7 @@ Controls share one set of props. A new control takes the ones that make sense fo
 | `size` | `xs` `s` `m` `l` `xl`; inherits context unless an app default supplies it |
 | `flat` | no gradient, no raised shadow |
 | `outline` | a border in `--tone-border`. A look, not selected |
-| `ghost` | no surface; text in `--tone-text`. Unchosen stays ghost; chosen drops it |
+| `ghost` | transparent surface and text in `--tone-text`. An outlined ghost button also uses this color for its border |
 | `round` | radius of half the control's height |
 | `translucent` | blends with the background (`--translucency-*`) and blurs it |
 | `disabled` | dimmed, ignores input |
@@ -207,6 +207,10 @@ to change the typography here and on inputs with `labelStyle="text"`.
     <FieldLabel>Weekly digest</FieldLabel>
 </HGroup>
 ```
+
+A base button uses the same fill as `--surface-base`. Give a standalone action on that surface an outline, such as
+`<Btn label="Upload photo" outline />`. On a shaded sidebar, a filled base button can mark the current folder.
+Use `ghost` for toolbar actions that should show the panel through them.
 
 ## App-wide defaults
 

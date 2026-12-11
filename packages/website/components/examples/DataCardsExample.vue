@@ -10,7 +10,6 @@
                     :key="week"
                     :label="week"
                     :aria-pressed="index === selected"
-                    :ghost="index !== selected"
                     :tone="index === selected ? 'primary' : undefined"
                     outline
                     @click="selected = index" />

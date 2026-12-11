@@ -38,6 +38,7 @@
                         :label="mode === 'html' ? 'HTML' : 'Canvas'"
                         size="s"
                         :tone="renderMode === mode ? 'primary' : undefined"
+                        outline
                         @click="renderMode = mode" />
                 </InputGroup>
                 <HGroup>
@@ -49,16 +50,19 @@
                     <Btn
                         label="Pause"
                         size="s"
+                        outline
                         :disabled="!particleController.isRunning"
                         @click="particleController.pause()" />
                     <Btn
                         label="Resume"
                         size="s"
+                        outline
                         :disabled="!particleController.isPaused"
                         @click="particleController.resume()" />
                     <Btn
                         label="Stop"
                         size="s"
+                        outline
                         :disabled="particleController.isPaused && particleController.isDrained"
                         @click="particleController.stop()" />
                 </HGroup>

@@ -35,7 +35,7 @@ export default {
 <style scoped>
 .ToolPanel {
     --ToolPanel-size: var(--input-major-height);
-    --ToolPanel-padding: var(--input-minor-padding);
+    --ToolPanel-padding: var(--input-minor-padding) var(--input-gap);
     --ToolPanel-gap: var(--input-gap);
 
     --ToolPanel-background: var(--surface-deep);

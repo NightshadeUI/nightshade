@@ -77,7 +77,7 @@ input’s mixed state and displays a dash. [Email inbox example](/components/exa
     <Checkbox v-model="state.check" tone="primary" />
     <Checkbox v-model="state.xmark" mark="xmark" tone="danger" />
     <Checkbox v-model="state.dot" mark="dot" tone="secondary" round />
-    <Checkbox v-model="state.knob" mark="knob" tone="tertiary" />
+    <Checkbox v-model="state.knob" mark="knob" />
 </Demo>
 
 The `active` and `inactive` slots replace the mark entirely:

@@ -6,13 +6,15 @@
                     label="Tone axis"
                     size="s"
                     :tone="axis === 'tone' ? 'primary' : undefined"
-                    :ghost="axis !== 'tone'"
+                    :aria-pressed="axis === 'tone'"
+                    outline
                     @click="axis = 'tone'" />
                 <Btn
                     label="Size axis"
                     size="s"
                     :tone="axis === 'size' ? 'primary' : undefined"
-                    :ghost="axis !== 'size'"
+                    :aria-pressed="axis === 'size'"
+                    outline
                     @click="axis = 'size'" />
             </InputGroup>
             <div class="Options">
@@ -83,6 +85,7 @@
                     <Btn
                         :tone="axis === 'tone' ? current : 'primary'"
                         :size="axis === 'size' ? current : 'm'"
+                        :outline="current === 'base' || undefined"
                         label="Button"
                         icon="fas fa-seedling" />
                 </div>
@@ -100,12 +103,6 @@ const sizeScale = {
     m: '--sp4',
     l: '--sp5',
     xl: '--sp6',
-};
-
-/** The ramp step each tone fills controls from. */
-const fillStep = {
-    base: 100,
-    inverse: 0,
 };
 
 /**
@@ -142,10 +139,10 @@ export default {
 
         toneSteps() {
             const tone = this.tone;
-            const step = fillStep[tone] ?? 500;
+            const neutral = tone === 'base' || tone === 'inverse';
+            const step = neutral ? 0 : 500;
             const ramp = tone === 'inverse' ? 'base' : tone;
             const scale = `--color-${ramp}-${tone === 'inverse' ? 950 : step}`;
-            const neutral = tone in fillStep;
             return [
                 {
                     tier: 'Scale',

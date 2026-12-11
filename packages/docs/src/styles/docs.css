@@ -191,11 +191,8 @@
 
         /* Inline code */
 
-        :is(p, li, td, th, h2, h3, h4, h5, h6, .custom-block-title) > code {
-            padding: var(--sp0-25) var(--sp0-5);
-            border-radius: var(--radius-s);
-            background: var(--surface-shade);
-            color: var(--text-base);
+        code:not(pre code) {
+            color: var(--color-primary-600);
             overflow-wrap: break-word;
         }
 

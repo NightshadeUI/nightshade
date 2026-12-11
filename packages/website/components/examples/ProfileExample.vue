@@ -1,7 +1,9 @@
 <template>
     <form class="ProfileExample" @submit.prevent="submitProfile">
-        <div class="Identity">
-            <VGroup class="Photo" align="center" gap="1">
+        <HGroup
+            align="end"
+            gap="4">
+            <VGroup>
                 <div class="Portrait tone-secondary" aria-hidden="true">
                     <img v-if="photoUrl" :src="photoUrl" alt="" />
                     <span v-else>
@@ -12,13 +14,31 @@
                     type="button"
                     label="Upload photo"
                     size="s"
+                    outline
+                    icon="fas fa-upload"
                     @click="$refs.photo.click()" />
                 <input ref="photo" type="file" accept="image/*" hidden @change="pickPhoto" />
             </VGroup>
-            <InputText v-model="profile.name" class="Name" label="Display name" labelStyle="text" />
-            <InputText v-model="profile.email" class="Email" label="Email address" type="email" labelStyle="text" />
-            <InputText v-model="profile.location" class="Location" label="Location" labelStyle="text" />
-        </div>
+            <VGroup class="flex-1">
+                <InputText
+                    v-model="profile.name"
+                    label="Display name"
+                    labelStyle="text" />
+                <HGroup>
+                    <InputText
+                        v-model="profile.email"
+                        class="flex-1"
+                        label="Email address"
+                        type="email"
+                        labelStyle="text" />
+                    <InputText
+                        v-model="profile.location"
+                        class="flex-1"
+                        label="Location"
+                        labelStyle="text" />
+                </HGroup>
+            </VGroup>
+        </HGroup>
         <VGroup gap="0-5">
             <HGroup justify="space-between">
                 <FieldLabel>
@@ -55,7 +75,7 @@
         </fieldset>
         <HGroup class="Actions" wrap>
             <Btn type="submit" label="Submit" tone="primary" :disabled="!editor.dirty || !editor.isValid()" />
-            <Btn type="button" label="Cancel" :disabled="!editor.dirty" @click="cancelChanges" />
+            <Btn type="button" label="Cancel" outline :disabled="!editor.dirty" @click="cancelChanges" />
             <Hint role="status" class="text-s" :text="editor.dirty ? 'Unsaved changes' : notice" />
         </HGroup>
     </form>
@@ -133,31 +153,10 @@ export default {
     container-type: inline-size;
 }
 
-.Identity {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1.3fr) minmax(0, 1fr);
-    grid-template-areas:
-        "photo name name"
-        "photo email location";
-    align-items: end;
-    gap: var(--sp1-5) var(--sp2);
-}
-
-.Photo {
-    grid-area: photo;
-    align-self: end;
-    margin-inline-end: var(--sp1);
-}
-
-.Name { grid-area: name; }
-.Email { grid-area: email; }
-.Location { grid-area: location; }
-
 .Portrait {
     display: grid;
     place-items: center;
-    width: var(--sp10);
-    height: var(--sp10);
+    height: var(--sp12);
     overflow: hidden;
     border-radius: var(--radius-l);
     background: var(--tone-tint);

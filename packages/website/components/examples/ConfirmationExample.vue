@@ -3,6 +3,7 @@
         <Btn
             ref="action"
             :label="archived ? 'Restore draft' : 'Archive draft'"
+            outline
             :aria-haspopup="archived ? undefined : 'dialog'"
             @click="changeStatus" />
         <ContextPopup
@@ -24,7 +25,7 @@
                 </strong>
                 <Hint id="archive-detail" text="Move the field guide proposal to Archive. You can restore it later." />
                 <HGroup justify="end">
-                    <Btn ref="cancel" label="Cancel" @click="closePopup" />
+                    <Btn ref="cancel" label="Cancel" outline @click="closePopup" />
                     <Btn ref="archive" label="Archive" tone="primary" @click="archiveDraft" />
                 </HGroup>
             </VGroup>

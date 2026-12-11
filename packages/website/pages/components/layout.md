@@ -12,19 +12,19 @@ Rows and columns. `gap` names a step of the [spacing scale](/styles/sizing#spaci
 
 <Demo column>
     <HGroup gap="1">
-        <Btn label="One" />
-        <Btn label="Two" />
-        <Btn label="Three" />
+        <Btn label="One" outline />
+        <Btn label="Two" outline />
+        <Btn label="Three" outline />
     </HGroup>
     <HGroup gap="3" justify="space-between">
-        <Btn label="Start" />
+        <Btn label="Start" outline />
         <Btn label="End" tone="primary" />
     </HGroup>
 </Demo>
 
 ```html
 <HGroup gap="1" justify="space-between">
-    <Btn label="Cancel" />
+    <Btn label="Cancel" outline />
     <Btn label="Save" tone="primary" />
 </HGroup>
 ```
@@ -72,7 +72,15 @@ Its height is the major height of its size, so the controls inside take the size
 <Demo dual stacked column :initial="{ mode: 'move' }" v-slot="{ state }">
     <ToolPanel v-for="[panel, inner] in [['s', 'xs'], ['m', 's'], ['l', 'm'], ['xl', 'l']]" :key="panel" :size="panel">
         <InputGroup>
-            <Btn v-for="mode in ['move', 'draw', 'erase']" :key="mode" :label="mode" :size="inner" :ghost="state.mode !== mode" :tone="state.mode === mode ? 'primary' : undefined" @click="state.mode = mode" />
+            <Btn
+                v-for="mode in ['move', 'draw', 'erase']"
+                :key="mode"
+                :label="mode"
+                :size="inner"
+                :tone="state.mode === mode ? 'primary' : undefined"
+                :aria-pressed="state.mode === mode"
+                outline
+                @click="state.mode = mode" />
         </InputGroup>
         <Filler />
         <InputText v-model="state.mode" :size="inner" style="width: 96px" />
@@ -86,6 +94,6 @@ A tab shape with curved caps, in any of four directions. `InputBase` uses it for
 <Demo>
     <Tab label="Top" tone="primary" />
     <Tab label="Bottom" dir="bottom" tone="secondary" />
-    <Tab label="Left" dir="left" tone="tertiary" />
+    <Tab label="Left" dir="left" tone="inverse" />
     <Tab label="Right" dir="right" />
 </Demo>

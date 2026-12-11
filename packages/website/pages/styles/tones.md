@@ -14,7 +14,6 @@ title: Tones and roles
 | `inverse` | neutral, flipped | tooltips, controls on dark bands |
 | `primary` | the brand | the main action on a screen |
 | `secondary` | a second voice | highlights, links |
-| `tertiary` | a quiet accent | toolbars, secondary actions |
 | `success` | it worked | confirmations |
 | `warning` | careful | reversible risk |
 | `danger` | stop | errors, destructive actions |
@@ -44,10 +43,10 @@ Roles are stated once, against the context ramp, and every tone context re-resol
 
 | Role | Chromatic tones | `base` | `inverse` | Meaning |
 |------|-----------------|--------|-----------|---------|
-| `--tone-text` | `600` | `900` | `0` | tone-colored text and icons on the canvas |
+| `--tone-text` | `600` | `950` | `0` | tone-colored text and icons on the canvas |
 | `--tone-tint` | `100` | `100` | `100` | a soft background: chips, callouts, selection |
 | `--tone-tint-text` | `700` | `700` | `700` | text on the tint |
-| `--tone-fill` | `500` | `100` | `0` | the solid fill of a control |
+| `--tone-fill` | `500` | `0` | `0` | the solid fill of a control |
 | `--tone-fill-top`, `--tone-fill-bottom` | `400` to `600` | `0` to `200` | `200` to `0` | the two ends of the fill's bevel |
 | `--tone-fill-text` | contrast | `950` | `950` | text on the fill |
 | `--tone-border` | `600` | `400` | `0` | the edge of a control |

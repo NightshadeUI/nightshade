@@ -38,19 +38,6 @@
     --color-secondary-800: light-dark(oklch(0.42 0.0216 172), oklch(0.94 0.0216 172));
     --color-secondary-900: light-dark(oklch(0.36 0.0144 172), oklch(0.98 0.0144 172));
     --color-secondary-950: light-dark(oklch(0.32 0.0072 172), oklch(1 0.0072 172));
-    --color-tertiary-contrast: light-dark(#fff, #000);
-    --color-tertiary-0: light-dark(oklch(1 0.0025 20), oklch(0.32 0.0025 20));
-    --color-tertiary-50: light-dark(oklch(0.98 0.005 20), oklch(0.36 0.005 20));
-    --color-tertiary-100: light-dark(oklch(0.94 0.0075 20), oklch(0.42 0.0075 20));
-    --color-tertiary-200: light-dark(oklch(0.88 0.015 20), oklch(0.48 0.015 20));
-    --color-tertiary-300: light-dark(oklch(0.8 0.0225 20), oklch(0.56 0.0225 20));
-    --color-tertiary-400: light-dark(oklch(0.72 0.03 20), oklch(0.64 0.03 20));
-    --color-tertiary-500: light-dark(oklch(0.64 0.03 20), oklch(0.72 0.03 20));
-    --color-tertiary-600: light-dark(oklch(0.56 0.0225 20), oklch(0.8 0.0225 20));
-    --color-tertiary-700: light-dark(oklch(0.48 0.015 20), oklch(0.88 0.015 20));
-    --color-tertiary-800: light-dark(oklch(0.42 0.0075 20), oklch(0.94 0.0075 20));
-    --color-tertiary-900: light-dark(oklch(0.36 0.005 20), oklch(0.98 0.005 20));
-    --color-tertiary-950: light-dark(oklch(0.32 0.0025 20), oklch(1 0.0025 20));
     --color-success-contrast: #fff;
     --color-success-0: light-dark(oklch(1 0.012 140), oklch(0.32 0.012 140));
     --color-success-50: light-dark(oklch(0.98 0.024 140), oklch(0.36 0.024 140));
@@ -138,22 +125,6 @@
     --tone-900: var(--color-secondary-900);
     --tone-950: var(--color-secondary-950);
     --tone-contrast: var(--color-secondary-contrast);
-}
-
-.tone-tertiary {
-    --tone-0: var(--color-tertiary-0);
-    --tone-50: var(--color-tertiary-50);
-    --tone-100: var(--color-tertiary-100);
-    --tone-200: var(--color-tertiary-200);
-    --tone-300: var(--color-tertiary-300);
-    --tone-400: var(--color-tertiary-400);
-    --tone-500: var(--color-tertiary-500);
-    --tone-600: var(--color-tertiary-600);
-    --tone-700: var(--color-tertiary-700);
-    --tone-800: var(--color-tertiary-800);
-    --tone-900: var(--color-tertiary-900);
-    --tone-950: var(--color-tertiary-950);
-    --tone-contrast: var(--color-tertiary-contrast);
 }
 
 .tone-success {

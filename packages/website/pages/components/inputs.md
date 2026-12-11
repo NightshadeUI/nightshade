@@ -14,8 +14,10 @@ title: Text inputs
     column
     :initial="{ name: 'Ada Lovelace', email: '' }"
     v-slot="{ state }">
-    <InputText v-model="state.name" label="Name" />
-    <InputText v-model="state.email" label="Email" placeholder="ada@example.com" type="email" />
+    <VGroup gap="2">
+        <InputText v-model="state.name" label="Name" />
+        <InputText v-model="state.email" label="Email" placeholder="ada@example.com" type="email" />
+    </VGroup>
 </Demo>
 
 ```html
@@ -35,9 +37,11 @@ app’s stylesheet to give input labels and labeled toggles the same typography.
     column
     :initial="{ value: 'Nightshade' }"
     v-slot="{ state }">
-    <InputText v-model="state.value" label="Inline label" />
-    <InputText v-model="state.value" label="Text label" labelStyle="text" />
-    <InputText v-model="state.value" label="Tab label" labelStyle="tab" tone="primary" />
+    <VGroup gap="2">
+        <InputText v-model="state.value" label="Inline label" />
+        <InputText v-model="state.value" label="Text label" labelStyle="text" />
+        <InputText v-model="state.value" label="Tab label" labelStyle="tab" tone="primary" />
+    </VGroup>
 </Demo>
 
 ## Validation through context
@@ -127,9 +131,9 @@ Joins adjacent controls into one: inner radii drop, and a hairline gap of `--inp
 
 <Demo :initial="{ amount: '42' }" v-slot="{ state }">
     <InputGroup>
-        <Btn label="−" square />
+        <Btn label="−" square outline />
         <InputText v-model="state.amount" style="width: 96px" />
-        <Btn label="+" square />
+        <Btn label="+" square outline />
     </InputGroup>
     <InputGroup>
         <InputText v-model="state.amount" placeholder="Amount" />
@@ -146,16 +150,19 @@ Joins adjacent controls into one: inner radii drop, and a hairline gap of `--inp
 
 Sizes come from the context, so one class sizes a whole group. Inputs keep their joined edges inside it too:
 
+The view selector gives every button `outline` and uses `tone` to mark the current view.
+Omit `ghost` across the group so each border uses `--tone-border`.
+
 <Demo column :initial="{ query: '', view: 'grid' }" v-slot="{ state }">
     <InputGroup v-for="size in ['s', 'm', 'l']" :key="size" :class="`input-size-${size}`">
-        <Btn icon="fas fa-magnifying-glass" square />
+        <Btn icon="fas fa-magnifying-glass" square outline />
         <InputText v-model="state.query" placeholder="Search" class="flex-1" />
         <Btn label="Go" tone="primary" />
     </InputGroup>
     <InputGroup>
-        <Btn label="Grid" icon="fas fa-table-cells" :tone="state.view === 'grid' ? 'primary' : undefined" class="flex-1" @click="state.view = 'grid'" />
-        <Btn label="List" icon="fas fa-list" :tone="state.view === 'list' ? 'primary' : undefined" class="flex-1" @click="state.view = 'list'" />
-        <Btn label="Board" icon="fas fa-table-columns" :tone="state.view === 'board' ? 'primary' : undefined" class="flex-1" @click="state.view = 'board'" />
+        <Btn label="Grid" icon="fas fa-table-cells" :tone="state.view === 'grid' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'grid'" />
+        <Btn label="List" icon="fas fa-list" :tone="state.view === 'list' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'list'" />
+        <Btn label="Board" icon="fas fa-table-columns" :tone="state.view === 'board' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'board'" />
     </InputGroup>
 </Demo>
 

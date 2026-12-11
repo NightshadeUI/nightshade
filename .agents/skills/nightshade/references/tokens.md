@@ -10,8 +10,7 @@ Enumerable ladders, in `scales/`. Single values live in `settings/`, below.
 ### Color ramps
 
 - The generator writes one ramp per spec entry into the app's `palette.css`.
-- Include `base` and `primary`. The starter spec also supplies `secondary`, `tertiary`, `success`, `warning` and
-  `danger`.
+- Include `base` and `primary`. The starter spec also supplies `secondary`, `success`, `warning` and `danger`.
 
 | Variable | Meaning |
 |----------|---------|
@@ -132,10 +131,10 @@ Stated once against the context ramp; read them inside any `.tone-*` context.
 
 | Role | Step | `base` override |
 |------|------|---------------------------|
-| `--tone-text` | 600 | 900 |
+| `--tone-text` | 600 | 950 |
 | `--tone-tint` | 100 | — |
 | `--tone-tint-text` | 700 | — |
-| `--tone-fill` | 500 | 100 |
+| `--tone-fill` | 500 | 0 |
 | `--tone-fill-top` / `-bottom` | 400 / 600 (mirrored in dark) | 0 / 200 |
 | `--tone-fill-text` | contrast | 950 |
 | `--tone-border` | 600 | 400 |

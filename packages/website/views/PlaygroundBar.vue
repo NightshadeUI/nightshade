@@ -12,6 +12,7 @@
                 :ghost="!playgroundManager.options[option.key]"
                 size="s"
                 flat
+                :outline="false"
                 @click="playgroundManager.toggleOption(option.key)" />
         </div>
         <span class="Divider" />
@@ -24,6 +25,7 @@
                 :ghost="!playgroundManager.options[option.key]"
                 size="s"
                 flat
+                :outline="false"
                 @click="playgroundManager.toggleOption(option.key)" />
         </div>
         <Btn
@@ -34,6 +36,7 @@
             size="s"
             square
             ghost
+            :outline="false"
             @click="playgroundManager.reset()" />
     </div>
 </template>

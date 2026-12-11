@@ -10,7 +10,7 @@
                     size="s"
                     :round="false"
                     :outline="false"
-                    ghost
+                    :ghost="folder !== item.name"
                     :aria-current="folder === item.name ? 'true' : undefined"
                     @click="openFolder(item.name)">
                     <i :class="item.icon" aria-hidden="true" />
@@ -30,6 +30,7 @@
                     <Btn
                         size="s"
                         :label="actionLabel"
+                        outline
                         :disabled="!selected.length"
                         @click="moveSelected" />
                 </HGroup>
@@ -274,7 +275,6 @@ export default {
 }
 
 .Folder[aria-current] {
-    background: var(--surface-deep);
     color: var(--text-base);
     box-shadow: inset 2px 0 var(--color-primary-500);
     font-weight: var(--font-weight-bold);

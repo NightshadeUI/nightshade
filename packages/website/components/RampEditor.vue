@@ -203,6 +203,9 @@ export default {
     flex-flow: row wrap;
     align-items: center;
     gap: var(--sp1);
+    padding: var(--sp1);
+    border-radius: var(--radius-m);
+    background: var(--surface-shade);
 }
 
 .Text {

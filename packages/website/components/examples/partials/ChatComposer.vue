@@ -35,7 +35,7 @@
                     label="Attach file"
                     icon="fas fa-paperclip"
                     size="s"
-                    ghost
+                    outline
                     @click="$refs.file.click()" />
                 <input ref="file" type="file" hidden @change="pickFile" />
                 <Btn

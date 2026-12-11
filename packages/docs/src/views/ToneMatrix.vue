@@ -26,6 +26,7 @@
                         <Btn
                             :tone="tone"
                             :size="size"
+                            :outline="tone === 'base' || undefined"
                             label="Button" />
                     </slot>
                 </div>

@@ -91,6 +91,7 @@
                     </a>
                     <Btn
                         label="Water now"
+                        :outline="tone === 'base' || undefined"
                         icon="fas fa-droplet"
                         size="s" />
                 </div>

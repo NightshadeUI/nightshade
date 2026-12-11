@@ -125,7 +125,7 @@ Shows a bubble next to an anchor: the element behind `anchorRef` or `anchorEl`, 
             <div class="PopupTitle">Share this page</div>
             <p class="PopupText">Anyone with the link can view it. Only editors can make changes.</p>
             <div class="PopupActions">
-                <Btn label="Close" size="s" flat @click="state.shown = false" />
+                <Btn label="Close" size="s" flat outline @click="state.shown = false" />
                 <Btn :label="state.copied ? 'Copied' : 'Copy link'" :icon="state.copied ? 'fas fa-check' : 'far fa-copy'" size="s" tone="primary" @click="state.copied = true" />
             </div>
         </div>
@@ -133,7 +133,7 @@ Shows a bubble next to an anchor: the element behind `anchorRef` or `anchorEl`, 
 </Demo>
 
 ```html
-<Btn ref="anchor" label="Share" @click="shown = true" />
+<Btn ref="anchor" label="Share" tone="primary" @click="shown = true" />
 <ContextPopup
     v-if="shown"
     anchorRef="anchor"
@@ -186,14 +186,16 @@ The `v-tooltip` directive takes a string or an object:
 
 <Demo>
     <Btn label="Save" tone="primary" v-tooltip="'Saves the draft'" />
-    <Btn icon="fas fa-share-nodes" square v-tooltip="{ title: 'Share', text: 'Anyone with the link can view this page, but only editors can change it.' }" />
+    <Btn icon="fas fa-share-nodes" square outline v-tooltip="{ title: 'Share', text: 'Anyone with the link can view this page, but only editors can change it.' }" />
     <Btn icon="fas fa-trash-can" square ghost tone="danger" v-tooltip="{ title: 'Delete', text: 'Moves the page to the trash.', dir: 'right' }" />
 </Demo>
 
 ```html
-<Btn label="Save" v-tooltip="'Saves the draft'" />
+<Btn label="Save" tone="primary" v-tooltip="'Saves the draft'" />
 <Btn
     icon="fas fa-share-nodes"
+    square
+    outline
     v-tooltip="{ title: 'Share', text: 'Anyone with the link can view this page.' }" />
 ```
 
@@ -225,7 +227,7 @@ app.directive('tooltip', vTooltip);
 </Demo>
 
 ```html
-<Btn label="Publish">
+<Btn label="Publish" tone="primary">
     <template #after>
         <Tooltip dir="bottom">
             <strong>Publish</strong> goes live for everyone.
@@ -263,7 +265,7 @@ app.directive('tooltip', vTooltip);
 A `ContextPopup` holding a `BaseMenu`. Items are buttons, headers or separators, and can take a `tone`, an `icon` and `disabled`.
 
 <Demo :initial="{ shown: false, picked: 'nothing yet' }" v-slot="{ state }">
-    <Btn ref="menuAnchor" label="Actions" icon="fas fa-chevron-down" iconPos="right" @click="state.shown = true" />
+    <Btn ref="menuAnchor" label="Actions" icon="fas fa-chevron-down" iconPos="right" outline @click="state.shown = true" />
     <span class="Picked">Picked: {{ state.picked }}</span>
     <ContextMenu
         v-if="state.shown"

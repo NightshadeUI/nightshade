@@ -11,11 +11,10 @@ title: Button
 ## Tones
 
 <Demo>
-    <Btn label="base" />
+    <Btn label="base" outline />
     <Btn label="inverse" tone="inverse" />
     <Btn label="primary" tone="primary" />
     <Btn label="secondary" tone="secondary" />
-    <Btn label="tertiary" tone="tertiary" />
     <Btn label="success" tone="success" />
     <Btn label="warning" tone="warning" />
     <Btn label="danger" tone="danger" />
@@ -46,6 +45,9 @@ title: Button
     <Btn label="Ghost outline" tone="primary" ghost outline />
 </Demo>
 
+The base fill matches `--surface-base`. Give a base button on that surface an `outline` so its edge is visible.
+On a shaded panel, the same fill can stand on its own.
+
 `ghost` drops the surface and uses the tone's `text` role instead. Combined with `outline`, it's the classic secondary button.
 
 ## Icons
@@ -54,14 +56,14 @@ title: Button
 
 <Demo>
     <Btn label="Download" icon="fas fa-download" tone="primary" />
-    <Btn label="Next" icon="fas fa-arrow-right" iconPos="right" />
-    <Btn icon="fas fa-gear" title="Settings" square />
+    <Btn label="Next" icon="fas fa-arrow-right" iconPos="right" outline />
+    <Btn icon="fas fa-gear" title="Settings" square outline />
     <Btn icon="fas fa-heart" title="Like" tone="danger" square round />
 </Demo>
 
 ```html
-<Btn label="Next" icon="fas fa-arrow-right" iconPos="right" />
-<Btn icon="fas fa-gear" title="Settings" square />
+<Btn label="Next" icon="fas fa-arrow-right" iconPos="right" outline />
+<Btn icon="fas fa-gear" title="Settings" square outline />
 ```
 
 ## Layout

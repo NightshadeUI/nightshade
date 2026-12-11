@@ -35,7 +35,7 @@ For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
 | `ramps[].lightnessCurve`, `ramps[].chromaCurve` | optional: this ramp's own twelve-value curve, in place of the palette's; the multipliers still apply |
 
 - All three top-level fields are optional.
-- Omit `ramps` for the starter set of `base`, `primary`, `secondary`, `tertiary`, `success`, `warning` and `danger`.
+- Omit `ramps` for the starter set of `base`, `primary`, `secondary`, `success`, `warning` and `danger`.
 - A custom list replaces the starter set. Include `base` and `primary`, which the styles read by name.
 - Supply `name`, `hue`, `chroma` and `lightness` for every ramp. Use unique lowercase kebab-case names. The styles
   reserve `inverse`.

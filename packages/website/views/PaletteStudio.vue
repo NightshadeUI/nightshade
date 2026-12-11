@@ -19,6 +19,7 @@
                 <Btn
                     label="Copy spec"
                     icon="fas fa-code"
+                    outline
                     @click="copy(paletteManager.json, 'spec')" />
                 <Btn
                     label="Reset everything"
@@ -105,6 +106,7 @@
                     type="submit"
                     label="Add tone"
                     icon="fas fa-plus"
+                    outline
                     :disabled="!newRampValid" />
             </form>
         </section>
@@ -128,6 +130,7 @@
                         :label="size"
                         size="s"
                         :tone="gridSize === size ? 'primary' : undefined"
+                        outline
                         @click="gridSize = size" />
                 </InputGroup>
             </div>
@@ -183,6 +186,7 @@
                         :label="format.label"
                         size="s"
                         :tone="exportFormat === format.id ? 'primary' : undefined"
+                        outline
                         @click="exportFormat = format.id" />
                 </InputGroup>
             </div>

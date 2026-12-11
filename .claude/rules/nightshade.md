@@ -51,6 +51,8 @@ npx nightshade palette -f palette.json -o src/styles/palette.css
 
 ## Components
 
+- Arrange standard controls in an `HGroup` for a row or a `VGroup` for a column. Choose the `gap` for the
+  grouping, such as `gap="2"` between stacked fields or `gap="0-5"` between a field and its hint.
 - When using the standard Vue components, use `Hint` for de-emphasized descriptions and empty notices.
   Supply plain text through `text`, or use the default slot for inline markup such as links.
 - Label a toggle or checkbox by wrapping the control and a `FieldLabel` in `HGroup tagName="label"`.
@@ -79,7 +81,10 @@ npx nightshade palette -f palette.json -o src/styles/palette.css
 - Emit `update:modelValue` for v-model. Keep the content slots `before`, default and `after`.
 - Use the shared disabled settings. For hover, use the overlay on fills and the filter on wells.
 - Draw focus using the tone's focus roles with `:focus-visible`, or `:focus-within` on a field wrapper.
-- Drop `ghost` on the selected item in a ghost group. Keep `outline` stable so selection preserves border geometry.
+- Base buttons fill with `--tone-0`, which matches `--surface-base`. On that surface, use `outline` for a visible
+  edge. On a shaded panel, the base fill can stand on its own. Use `ghost` for an action that blends into its panel.
+- In an outlined button group, give every option `outline`, omit `ghost` throughout and show selection with `tone`.
+  Each option then draws its border from its own `--tone-border`. In a borderless toolbar, inactive actions can use `ghost`.
 
 ## Cascade layers
 
