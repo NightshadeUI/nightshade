@@ -1,6 +1,6 @@
 {
     "name": "@nightshadeui/website",
-    "version": "3.18.0",
+    "version": "3.19.0",
     "description": "The Nightshade website: philosophy, foundations, components, tools and extensions",
     "private": true,
     "type": "module",
@@ -17,14 +17,14 @@
     },
     "dependencies": {
         "@flexent/stack-frontend": "^2.27.0",
-        "@nightshadeui/canvas": "3.18.0",
-        "@nightshadeui/components": "3.18.0",
-        "@nightshadeui/docs": "3.18.0",
-        "@nightshadeui/palette-generator": "3.18.0",
-        "@nightshadeui/particle-system": "3.18.0",
-        "@nightshadeui/scroller": "3.18.0",
-        "@nightshadeui/stylesheets": "3.18.0",
-        "@nightshadeui/util": "3.18.0",
-        "@nightshadeui/vite": "3.18.0"
+        "@nightshadeui/canvas": "3.19.0",
+        "@nightshadeui/components": "3.19.0",
+        "@nightshadeui/docs": "3.19.0",
+        "@nightshadeui/palette-generator": "3.19.0",
+        "@nightshadeui/particle-system": "3.19.0",
+        "@nightshadeui/scroller": "3.19.0",
+        "@nightshadeui/stylesheets": "3.19.0",
+        "@nightshadeui/util": "3.19.0",
+        "@nightshadeui/vite": "3.19.0"
     }
 }

@@ -1,6 +1,6 @@
 {
     "name": "@nightshadeui/canvas",
-    "version": "3.18.0",
+    "version": "3.19.0",
     "description": "Nightshade canvas viewport primitives",
     "author": "Boris Okunskiy",
     "license": "ISC",
@@ -29,11 +29,11 @@
     "dependencies": {
         "@flexent/dom": "^2.27.0",
         "@flexent/init-decorator": "^2.27.0",
-        "@nightshadeui/util": "3.18.0",
+        "@nightshadeui/util": "3.19.0",
         "mesh-ioc": "^4.3.1",
         "nanoevent": "^1.0.0"
     },
     "devDependencies": {
-        "@nightshadeui/vite": "3.18.0"
+        "@nightshadeui/vite": "3.19.0"
     }
 }
