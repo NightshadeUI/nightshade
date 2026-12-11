@@ -18,7 +18,10 @@ This site sets them to Source Sans 3, Fraunces and Source Code Pro.
 
 ## Size scale
 
-Each step is a simple `px`. `--font-size-m` is body text; `--font-size-xxxl` is h1. Nightshade's styles don't map tags to the type scale: the app (or the system grown from the seed) does that, in its cascade layer, with display line-heights as ratios. Map the whole site, not only `.Prose`, or titles outside articles inherit `--line-height` (`--sp2`) and clip. This site maps them for itself; don't copy its `type.css` or its font tags.
+Nightshade supplies a pixel-based type scale. Its default body size is
+`--font-size-m`. This site uses `--font-size-xxxl` for `h1`. Set heading
+sizes and unitless line heights in your system's layer so multi-line titles
+have room between lines.
 
 Code is the same. Nightshade sets the monospace face on `pre` and `code`, not their size. Map code blocks for the whole app, and inline code inside running text only: a bare `code` rule in your layer would beat the `<code>` labels that components in lower layers draw.
 
@@ -59,8 +62,9 @@ h2 { font-size: var(--font-size-xxl);  line-height: 1.2; } /* 40px */
 
 A single-line box (a button, a link in a list, a row) sets its height and no vertical padding. Size adjusts the height and the padding; leave line-height inherited.
 
-Never `em` or `rem`, except `letter-spacing`. Font sizes are `--font-size-*`.
+Nightshade reserves `em` and `rem` for letter spacing. Its pixel-based type
+steps stay fixed when a reader changes the browser’s default font size.
 
 ## Utilities
 
-`.text-xxxs` to `.text-xxxl` set the size, `.text-thin` to `.text-heavy` the weight, and `.font-alt` and `.font-monospace` the family and its line height. `.prose` sets `--line-height-prose`. `.color-subtle` and `.color-faint` apply the canvas text roles.
+`.text-xxxs` to `.text-xxxl` set the size, `.text-thin` to `.text-heavy` the weight, and `.font-alt` and `.font-monospace` the family and its line height. `.prose` applies `line-height: var(--line-height-prose)`. `.color-subtle` and `.color-faint` apply the canvas text roles.

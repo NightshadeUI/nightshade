@@ -91,7 +91,7 @@ function checkDeclaration(at, property, value) {
         report(at, `${property} is a one-word role: role names are two words or more`);
     }
     if (LEGACY.test(property) || LEGACY.test(value)) {
-        report(at, `${property} uses a 2.x variable: see the migration reference`);
+        report(at, `${property} uses an unsupported Nightshade variable. Choose a token from the token catalog.`);
     }
     if (property !== 'letter-spacing' && /(?:^|[^\w-])(\d*\.?\d+)(r?em)\b/.test(value)) {
         report(at, `${property} uses em/rem: only letter-spacing may; font sizes are --font-size-*, every other length a token`);

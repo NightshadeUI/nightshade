@@ -47,6 +47,6 @@
         "@nightshadeui/util": "3.17.1",
         "@nightshadeui/vite": "3.17.1",
         "lightningcss": "^1.33.0",
-        "shiki": "^4.6.0"
+        "shiki": "^4.6.1"
     }
 }

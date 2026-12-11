@@ -28,6 +28,8 @@ Color knobs feed value knobs, which keeps geometry in one place:
 Group scoped styles by base rules, states, then visual variants. The library build
 places them in the system's [cascade layer](model.md#cascade-layers).
 
+<!-- #region control-example -->
+
 ```vue
 <template>
     <button
@@ -130,6 +132,8 @@ Use the shared disabled opacity and filter. Hover uses `--input-hover-overlay`
 on filled controls and `--input-hover-filter` on wells. Draw focus with the
 tone's focus roles. A text-field wrapper uses `:focus-within` to reflect focus
 on the input inside it.
+
+<!-- #endregion control-example -->
 
 ## Naming classes
 

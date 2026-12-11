@@ -2,7 +2,9 @@
 
 How design systems grown from Nightshade are built, written for people and for coding agents.
 
-Nightshade is a seed: principles, styles as CSS variables, and a palette generator. The methodology is how to grow it without drift. It covers the four tiers, the complete role vocabulary, the palette spec, the component variable grammar, app-wide defaults, recipes, and migrating from 2.x.
+The Nightshade 3.x methodology covers token tiers, roles, palettes,
+component variables and app-wide defaults. The recipes show how to use
+them in your own design system.
 
 ## Install
 
@@ -58,7 +60,6 @@ A plugin installs the skill for one person. The npm package is what makes the ru
 - [Palette](./skills/nightshade/references/palette.md): the spec, the generator, adding and tuning tones.
 - [Components](./skills/nightshade/references/components.md): the variable grammar, a component template, the prop grammar, app-wide defaults.
 - [Growing your own](./skills/nightshade/references/recipes/growing.md): from a palette spec to your own published system.
-- [Migrating from 2.x](./skills/nightshade/references/migration.md): the renames, a script, and a per-repository workflow.
 
 ## How it's built
 

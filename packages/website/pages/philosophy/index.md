@@ -45,7 +45,7 @@ With a short list in hand, an arbitrary `22px` or `#3a7bd5` rarely comes up. Whe
 
 ## CSS variables first
 
-Theming is CSS. There's no theme object, no build step and no provider tree. You set variables at your app's `:root`, and the browser does the rest, including light and dark.
+Once the palette CSS is loaded, the browser resolves tokens and chooses light or dark values using the active color scheme.
 
 Variables are layered and delegated, never flat. A button doesn't know your brand color. It knows `--tone-fill`, a role that names a step of the context ramp, which a `.tone-*` class points at one of your ramps. Change any link in that chain and everything after it follows.
 
@@ -54,7 +54,7 @@ Variables are layered and delegated, never flat. A button doesn't know your bran
 Most of an interface is buttons and text fields, so Nightshade optimizes those and lets everything else follow them.
 
 - Single-line controls use a fixed **height**, not padding, so they snap exactly onto the spacing grid.
-- Every control is `border-box`. A border never changes a size.
+- Controls use `border-box`. A fixed height includes the border and padding.
 - Toggles, checkboxes and slider knobs take the *minor* height of the same size, so they line up with the field next to them.
 
 ## Style over strict semantics

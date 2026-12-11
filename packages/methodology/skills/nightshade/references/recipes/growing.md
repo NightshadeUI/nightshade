@@ -12,7 +12,7 @@ npx nightshade palette -f design/palette.json -o src/styles/palette.css
 
 ## 2. Tune the scales
 
-A handful of variables set the character of the whole system:
+Set the grid, radius and type defaults in the system's layer.
 
 ```css
 :root {
@@ -42,7 +42,8 @@ Plans, environments, statuses: if the product has a color vocabulary, make each 
 
 ## 5. Wrap, map or replace components
 
-Wrap the standard components (props and context, not their internals), or write your own on the same grammar ([components.md](../components.md)), or map another library's variables to the roles. Whichever you pick, everything speaks the same tiers.
+Use a wrapper to supply common props. For a new control or a third-party library,
+see the [component grammar and mapping examples](../components.md).
 
 ```vue
 <template>
@@ -52,7 +53,7 @@ Wrap the standard components (props and context, not their internals), or write 
 </template>
 ```
 
-Need a look the standard control doesn't have? Write it on the grammar: `--AcmeAction-*` on `.AcmeAction`, defaulted from roles.
+For a custom action, declare its `--AcmeAction-*` variables on `.AcmeAction`.
 
 ## 6. Ship it as a package
 
@@ -82,11 +83,7 @@ Export any shared `$nightshade.defaults` and have the app provide them at its ro
 
 ## 7. Give it a site
 
-`@nightshadeui/docs` is a VitePress theme for the system's own documentation: a landing, navigation from `themeConfig`, and references (variables, palette, tones, scales) that read your styles live, so they show your system as it is. Import your stylesheets in the theme, register your components, and list your own public tokens in `themeConfig.variableGroups`. The variable reference is for the apps built on the system, not a catalogue of component knobs.
-
-The docs site is an app of yours: it imports the same stylesheets, so it already has the heading ladder. The docs theme does not map tags. Don't copy a `type.css` or font tags off the Nightshade website; that site is an app.
-
-```ts
-// docs/.vitepress/config.ts
-import { defineDocsConfig } from '@nightshadeui/docs/config';
-```
+`@nightshadeui/docs` supplies a VitePress theme with live references for the
+system's variables, palette, tones and scales. Import the same system CSS the
+apps use, register the components you document, and list the public tokens in
+`themeConfig.variableGroups`.

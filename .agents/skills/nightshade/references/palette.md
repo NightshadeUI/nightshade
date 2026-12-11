@@ -1,13 +1,14 @@
 # The palette
 
-All color starts in one JSON spec, kept in the repository. The generator turns it into `palette.css`, which is never edited by hand. `@nightshadeui/stylesheets` doesn't import a palette: the app imports its own next to the styles.
+Keep the palette spec in version control. Edit the spec and regenerate `palette.css`.
+Import the generated file alongside the stylesheets.
 
 ```css
 @import '@nightshadeui/stylesheets';
 @import './palette.css';
 ```
 
-While prototyping, `@nightshadeui/stylesheets/palette.css` is a starter: the generator's defaults. Replace it before the app's colors matter.
+For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
 
 ## The spec
 
@@ -33,7 +34,8 @@ While prototyping, `@nightshadeui/stylesheets/palette.css` is a starter: the gen
 | `ramps[].lightness` | multiplier on the lightness curve (above 1 lightens, below darkens) |
 | `ramps[].lightnessCurve`, `ramps[].chromaCurve` | optional: this ramp's own twelve-value curve, in place of the palette's; the multipliers still apply |
 
-Every field is optional. Leave out `ramps` and you get the starter seven: `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`. A spec with `ramps` replaces that list. It must keep `base` and `primary`, the ramps the styles read by name, and the generator refuses a spec without them. Ramp names are lowercase and kebab-case, and `inverse` is reserved.
+The three top-level fields are optional. Each supplied ramp requires `name`, `hue`,
+`chroma` and `lightness`. Omit `ramps` and you get the starter seven: `base`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`. A spec with `ramps` replaces that list. It must keep `base` and `primary`, the ramps the styles read by name, and the generator refuses a spec without them. Ramp names must be unique and use lowercase kebab-case, and `inverse` is reserved.
 
 ## Generating
 
@@ -66,11 +68,13 @@ The Palette Studio on the Nightshade website edits a spec visually and exports b
 
 For each ramp:
 
-- `--color-<name>-0` … `--color-<name>-950`, each `light-dark(<light>, <dark>)`. The dark ramp is the light one reversed, so step 0 is the canvas end in both schemes.
-- `--color-<name>-contrast`: `#000` or `#fff`, whichever reads on step 500, per scheme.
+- `--color-<name>-0` … `--color-<name>-950`, using `light-dark()` when the two values differ. The dark ramp is the light one reversed, so step 0 is the canvas end in both schemes.
+- `--color-<name>-contrast`: `#000` or `#fff`, chosen from step 500's OKLCH lightness and chroma in each scheme.
 - `.tone-<name>`: sets `--tone-0` … `--tone-950` and `--tone-contrast` to that ramp.
 
-Light and dark therefore come for free, as long as nothing downstream picks a scheme on its own. That's why components never call `light-dark()`.
+The browser selects the active scheme. The generator uses a threshold to choose
+text color. Measure contrast on the rendered fill, especially for gradients and
+translucent controls where the background differs from step 500.
 
 ## Adding a tone
 
@@ -85,7 +89,7 @@ Every tone role already resolves against the new ramp. Don't write `--pro-fill` 
 ## Tuning
 
 - **Too loud or too dull overall:** scale the chroma curve, or one ramp's `chroma`.
-- **A tone's fill is too light for white text:** lower its `lightness` a little; the contrast color flips where it needs to.
+- **A tone's fill is too light for white text:** lower its `lightness`, regenerate and check the resulting text color.
 - **Neutral feels cold or warm:** move `base`'s hue, and keep its `chroma` low (0.1–0.3).
 - **Dark mode feels washed out:** steepen the dark end of `lightnessCurve` (the last steps), since dark mode reads the curve mirrored.
 

@@ -1,8 +1,8 @@
 ---
 name: nightshade
 description: >-
-  Apply Nightshade design-system conventions when styling components, choosing tokens,
-  changing palettes or tones, auditing CSS, or migrating a Nightshade project from 2.x.
+  Apply Nightshade 3.x design-system conventions when styling components,
+  choosing tokens, changing palettes or tones, or auditing CSS.
 ---
 
 # Nightshade methodology
@@ -18,7 +18,6 @@ that uses a packaged design system, follow that package's tokens and public API.
 | Generate a palette or tune a ramp | [Palette](references/palette.md) |
 | Write a control, adapt a library or set app-wide defaults | [Components](references/components.md) |
 | Publish an application-owned design system | [Growing your own](references/recipes/growing.md) |
-| Migrate a 2.x project | [Migration guide](references/migration.md) |
 
 ## Checking changes
 

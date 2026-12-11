@@ -4,19 +4,19 @@ title: Tokens
 
 # Tokens
 
-<p class="Lead">Every public Nightshade variable belongs to one tier. A tier reads only the tiers before it, so you always know where a value comes from and where to change it.</p>
+<p class="Lead">Every public Nightshade variable belongs to one tier. Trace a token back through its dependencies to find where to change it.</p>
 
 ## Three tiers
 
 | Tier | What it holds | Example |
 |------|---------------|---------|
-| **Raw** | scales (enumerable ladders) and settings (single values), no meaning | `--color-primary-500`, `--sp4`, `--radius-m`, `--input-size-m-major-height`, `--font-main`, `--input-border-size` |
+| **Raw** | scales (enumerable ladders) and settings (shared defaults) | `--color-primary-500`, `--sp4`, `--radius-m`, `--input-size-m-major-height`, `--font-main`, `--input-border-size` |
 | **Context** | one tone ramp and one input size, for a subtree | `.tone-primary` → `--tone-500`, `.input-size-s` → `--input-major-height` |
 | **Role** | meaning, stated once | `--surface-deep`, `--border-base`, `--tone-fill`, `--tone-border` |
 
 A control you write reads the last tier that names what it needs: a role, or the size context. Default `--<Component>-*` on its root class from those. Those locals are the control's own, not tokens. See [Control grammar](/components/).
 
-Colors take all three steps, then the control reads the role. Sizes skip the role: a metric's name already says what it's for.
+A tone role reads the context ramp. A canvas role can read the base ramp directly. Sizes skip the role: a metric's name already says what it's for.
 
 <TokenChain />
 
@@ -24,11 +24,10 @@ Every public token, with what it's for and how far to override it, is on one pag
 
 ## The rules
 
-1. **Each tier reads only the tiers before it.** A role may read the context or a raw value; a scale reads only its own base step (`--sp`, `--radius-m`), and a setting at most picks a step of a scale. Inside the role tier, canvas roles come first: a tone role may read one (the neutral tone's shadow is `--shadow-medium`), never the reverse.
-2. **Multi-tone components read roles, not ramps.** A control that takes a `tone` (a button, an input) reads roles and the input size context, and the context ramp (`--tone-200`) when no role names what it needs, so one class re-tones it. A single-tone component, which is most of what an app builds, may read ramp steps directly (`--color-primary-600`). Neither calls `light-dark()`: the steps are already scheme-aware.
-3. **`light-dark()` lives in the generated palette**, and in the few roles that pick different steps per scheme.
-4. **`:root` is the default context:** the `base` tone and the `m` input size. Every component inherits from it unless told otherwise.
-5. **A control you write** reads roles and the size context, never a ramp, and defaults `--<Component>-*` on its root class. Those locals are not a public family. [Control grammar](/components/).
+1. A token can build on an earlier value in the same tier. Spacing steps derive from `--sp`, and the neutral base tone uses the canvas role `--shadow-medium`.
+2. Multi-tone controls read roles or context steps such as `--tone-200`. A component designed for a specific ramp can use a step such as `--color-primary-600` directly.
+3. Keep scheme-specific choices in the generated palette and roles. Components read the resulting values.
+4. The root supplies tone `base` and size `m`. A context class changes either for its subtree.
 
 ## Variable families
 

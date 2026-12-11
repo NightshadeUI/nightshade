@@ -79,5 +79,5 @@ components it targets.
 ## Checks and references
 
 After editing CSS, run `npx nightshade-methodology tokens <dir>…` on the affected
-directories. The `nightshade` skill includes the token catalog, palette commands,
-component examples and migration guide.
+directories. The `nightshade` skill includes the token catalog, palette commands
+and component examples.

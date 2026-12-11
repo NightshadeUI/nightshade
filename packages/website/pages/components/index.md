@@ -10,7 +10,7 @@ The standard components are an opt-in that already follows this. Already have a 
 
 ## The prop grammar
 
-Every control you write takes the props that make sense for it, with the same names and meanings. `tone` and `size` have no default: omit them, and the control inherits the region's context.
+Every control you write takes the props that make sense for it, with the same names and meanings. For standard controls, an explicit `tone` or `size` wins, followed by app-wide defaults, then the region's context.
 
 <PlaygroundBar active />
 
@@ -26,8 +26,8 @@ The playground bar above sets the same props on every demo of this section. Try 
 
 | Prop | Type | Effect |
 |------|------|--------|
-| `tone` | tone name | the [tone](/styles/tones); inherits the context when omitted |
-| `size` | `xs` `s` `m` `l` `xl` | the [input size](/styles/sizing#input-sizes); inherits the context when omitted |
+| `tone` | tone name | the [tone](/styles/tones); inherits context unless an app default supplies it |
+| `size` | `xs` `s` `m` `l` `xl` | the [input size](/styles/sizing#input-sizes); inherits context unless an app default supplies it |
 | `flat` | boolean | no gradient, no raised shadow |
 | `outline` | boolean | a border in `--tone-border`. A look, not selected |
 | `ghost` | boolean | no surface; text in `--tone-text`. Unchosen stays ghost; chosen drops it |
@@ -73,8 +73,8 @@ Default each local on the component's root class, from roles and the size contex
 | Kind | Named after | Holds | Examples |
 |------|-------------|-------|----------|
 | Color | a role | a color | `--Btn-fill`, `--Chip-text`, `--Toggle-border`, `--Btn-shadow` |
-| Value | a CSS property | a full value | `--Btn-background`, `--Btn-box-shadow`, `--Toggle-border-size` |
-| Size | a metric | a length | `--Btn-size`, `--Btn-padding`, `--Slider-knob-size` |
+| Value | a CSS property | a full value | `--Btn-background`, `--Btn-box-shadow` |
+| Size | a metric | a length | `--Btn-size`, `--Btn-padding`, `--Slider-knob-size`, `--Toggle-border-size` |
 
 Parts go in between: `--Slider-track-background`, `--Toggle-knob-transparency`. No `-color` and no `-surface` suffixes.
 
@@ -89,98 +89,13 @@ These locals are the control's own. They are not tokens, and they are not a rest
 
 ## Writing a control
 
-Context classes only when the prop is set. Heights from the size context. Roles, not ramps, when the control takes any tone.
-
-```vue
-<template>
-    <button
-        class="Tag"
-        :class="[
-            tone && `tone-${tone}`,
-            size && `input-size-${size}`,
-            {
-                'Tag-round': round,
-                'Tag-outline': outline,
-                'Tag-flat': flat,
-                'Tag-disabled': disabled,
-            },
-        ]"
-        :disabled="disabled">
-        <span class="Label">{{ label }}</span>
-    </button>
-</template>
-
-<script>
-export default {
-
-    props: {
-        label: { type: String },
-        tone: { type: String },
-        size: { type: String },
-        round: { type: Boolean, default: false },
-        outline: { type: Boolean, default: false },
-        flat: { type: Boolean, default: false },
-        disabled: { type: Boolean, default: false },
-    },
-
-};
-</script>
-
-<style scoped>
-.Tag {
-    --Tag-size: var(--input-major-height);
-    --Tag-padding: var(--input-major-padding);
-    --Tag-font-size: var(--input-font-size);
-    --Tag-background: var(--tone-tint);
-    --Tag-text: var(--tone-tint-text);
-    --Tag-border-size: 0px;
-    --Tag-border: transparent;
-    --Tag-radius: var(--radius-m);
-
-    box-sizing: border-box;
-    height: var(--Tag-size);
-    padding: 0 var(--Tag-padding);
-    border: var(--Tag-border-size) solid var(--Tag-border);
-    border-radius: var(--Tag-radius);
-    background: var(--Tag-background);
-    color: var(--Tag-text);
-    font-size: var(--Tag-font-size);
-}
-
-.Tag:not(:disabled):focus-visible {
-    outline: var(--input-outline-size) solid var(--tone-focus-outline);
-}
-
-.Tag-disabled {
-    opacity: var(--input-disabled-opacity);
-    filter: var(--input-disabled-filter);
-}
-
-.Tag-round {
-    --Tag-radius: calc(.5 * var(--Tag-size));
-}
-
-.Tag-outline {
-    --Tag-border-size: var(--input-border-size);
-    --Tag-border: var(--tone-border);
-}
-</style>
-```
-
-What makes it snap:
-
-- **Context, not defaults.** `tone` and `size` have no default. Add the class only when the prop is set, so the control inherits the region.
-- **Heights, not padding.** A single-line control has a fixed `height` from `--input-major-height` and is `border-box`. Companions take `--input-minor-height`. Leave line-height inherited. Padding is the padding token: don't subtract the border from it. Content doesn't jump when `outline` stays a look.
-- **Looks, not selected.** `outline` is a look. Chosen drops `ghost`; the rest stay ghost. Don't toggle a border as selected, especially in a row that would jump.
-- **Roles, not ramps,** when it's multi-tone. A control that takes `tone` reads roles, and `--tone-200` when none fits, never `--color-*`. A single-tone component may read ramp steps. Neither calls `light-dark()`.
-- **Shared states.** Disabled uses `--input-disabled-opacity` and `--input-disabled-filter`. Hover on a filled control is `--input-hover-overlay`; hover on a well is `--input-hover-filter`. Focus uses `:focus-visible` (`:focus-within` for text fields).
-- **A round control's radius is half its own height,** never a radius token.
+<!-- @include: ../../../methodology/skills/nightshade/references/components.md#control-example -->
 
 Root and parts are PascalCase and short (`Tag`, `Label`). Modifiers are the component plus camelCase (`Tag-flat`, `Tag-forceFocus`).
 
 ## Context, not configuration
 
-Leave `tone` and `size` out and a control takes them from its surroundings. One class changes a whole group:
+With no tone or size supplied by props or app defaults, a control inherits both from its surroundings. One class changes a whole group:
 
 ```html
 <div class="tone-danger input-size-s">

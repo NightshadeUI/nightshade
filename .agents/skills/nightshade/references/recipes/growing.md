@@ -1,6 +1,6 @@
 # Recipe: growing your own system
 
-How to turn the seed into an organization's design system, one tier at a time, without forking it. Once it ships, it is its apps' design system: they follow it, import from it rather than from `@nightshadeui/*`, and bring their gaps to it, not to Nightshade ([model.md](../model.md#whose-system)).
+Build a shared package when several apps need the same palette, tokens and controls.
 
 ## 1. Start from a palette spec
 
@@ -12,7 +12,7 @@ npx nightshade palette -f design/palette.json -o src/styles/palette.css
 
 ## 2. Tune the scales
 
-A handful of variables set the character of the whole system:
+Set the grid, radius and type defaults in the system's layer.
 
 ```css
 :root {
@@ -26,7 +26,8 @@ A handful of variables set the character of the whole system:
 
 ## 3. Reassign roles, not components
 
-Roles are the meaning tier. Changing what a deep surface or a tone's fill is takes one declaration, and every component follows. Roles may read ramp steps: that's the tier they belong to.
+Change a canvas role at the root to update every component that uses it.
+For a tone role, apply the override on the relevant [tone contexts](../model.md#roles).
 
 ```css
 :root {
@@ -41,7 +42,8 @@ Plans, environments, statuses: if the product has a color vocabulary, make each 
 
 ## 5. Wrap, map or replace components
 
-Wrap the standard components (props and context, not their internals), or write your own on the same grammar ([components.md](../components.md)), or map another library's variables to the roles. Whichever you pick, everything speaks the same tiers.
+Use a wrapper to supply common props. For a new control or a third-party library,
+see the [component grammar and mapping examples](../components.md).
 
 ```vue
 <template>
@@ -51,11 +53,13 @@ Wrap the standard components (props and context, not their internals), or write 
 </template>
 ```
 
-Need a look the standard control doesn't have? Write it on the grammar: `--AcmeAction-*` on `.AcmeAction`, defaulted from roles.
+For a custom action, declare its `--AcmeAction-*` variables on `.AcmeAction`.
 
 ## 6. Ship it as a package
 
-Put your CSS in its own cascade layer after Nightshade's and publish it. Apps then depend on your system, not on Nightshade directly. Nightshade's names, then yours, **once**, in that entry, before any `@import`. Components land in your layer through `cssLayer('acme')` in the package's Vite build; they never write `@layer` or list the order. Apps state your order first in their `index.html`, add their own layers after yours if they want any, and can leave their own CSS unlayered. [model.md](../model.md#cascade-layers).
+Publish a CSS entry that imports the palette, typography and role overrides in
+your own layer. Consumers import this entry from your package.
+See [cascade layers](../model.md#cascade-layers) for the corresponding Vite and HTML setup.
 
 ```css
 @layer nightshade, nightshade-docs, nightshade-components, acme;
@@ -75,22 +79,11 @@ pre { font-size: var(--font-size-xs); line-height: 1.5; }
 :is(p, li, td, th) > code { font-size: var(--font-size-s); }
 ```
 
-Ship the look too: export the `$nightshade.defaults` your system wants (`{ flat: true }`), and have every app provide them once at its root. Map `h1`–`h6`, `pre` and inline `code` in that layer, so apps and the docs site inherit the ladder. Nightshade does not. Stay in the layers.
+Export any shared `$nightshade.defaults` and have the app provide them at its root.
 
 ## 7. Give it a site
 
-`@nightshadeui/docs` is a VitePress theme for the system's own documentation: a landing, navigation from `themeConfig`, and references (variables, palette, tones, scales) that read your styles live, so they show your system as it is. Import your stylesheets in the theme, register your components, and list your own public tokens in `themeConfig.variableGroups`. The variable reference is for the apps built on the system, not a catalogue of component knobs.
-
-The docs site is an app of yours: it imports the same stylesheets, so it already has the heading ladder. The docs theme does not map tags. Don't copy a `type.css` or font tags off the Nightshade website; that site is an app.
-
-```ts
-// docs/.vitepress/config.ts
-import { defineDocsConfig } from '@nightshadeui/docs/config';
-```
-
-## Shortcuts that cost later
-
-- Copying a component's CSS to change one color works, but changing the role it reads does the same in one line, and stays in sync.
-- Ramp steps written inside a multi-tone component stop following the tone. A role, or a step of the context ramp, keeps it snapping. In a single-tone component they're fine.
-- A second spacing or sizing system beside `--sp*` and the input sizes drifts. Extend the vocabularies instead.
-- A `light-dark()` in a component picks a scheme by hand. The ramps already do, so the component only needs a role.
+`@nightshadeui/docs` supplies a VitePress theme with live references for the
+system's variables, palette, tones and scales. Import the same system CSS the
+apps use, register the components you document, and list the public tokens in
+`themeConfig.variableGroups`.

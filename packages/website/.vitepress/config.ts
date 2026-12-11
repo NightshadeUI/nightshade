@@ -203,17 +203,6 @@ export default defineDocsConfig({
                     },
                 ],
             },
-            {
-                id: 'release',
-                title: 'Release',
-                link: '/migration',
-                pages: [
-                    {
-                        title: 'Migrating to 3.0',
-                        link: '/migration',
-                    },
-                ],
-            },
         ],
     },
     vite: {

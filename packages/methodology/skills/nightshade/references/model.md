@@ -88,7 +88,7 @@ See the [component grammar](components.md).
 
 Cascade layers control which CSS declaration wins. For normal author stylesheet
 rules, later layers outrank earlier ones regardless of selector specificity.
-Unlayered rules outrank named layers. For `!important`, layer precedence reverses.
+Unlayered rules outrank named layers. For `!important`, layer precedence reverses. [CSS Cascade Level 5](https://www.w3.org/TR/css-cascade-5/#cascade-sort)
 
 CSS establishes a layer's position when it first encounters its name.
 Declare the full order before imports in the system's CSS entry. Reserve the

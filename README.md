@@ -61,8 +61,6 @@ npm run build    # every package, then the website
 npm run lint
 ```
 
-Migrating from 2.x: see `packages/website/pages/migration.md`, or the Migrating to 3.0 page on the website.
-
 ## License
 
 ISC
