@@ -1,3 +1,4 @@
+export { default as Badge } from './Badge.vue';
 export { default as BaseMenu } from './BaseMenu.vue';
 export { default as Btn } from './Btn.vue';
 export { default as Bubble } from './Bubble.vue';

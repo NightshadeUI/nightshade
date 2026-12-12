@@ -1,6 +1,6 @@
 # @nightshadeui/components
 
-Standard Nightshade controls for Vue 3: buttons, chips, text inputs, toggles, sliders, layout groups and overlays. They read the styles' roles and context, and share one grammar of props: `tone`, `size`, `flat`, `outline`, `ghost`, `round`, `translucent`, `disabled`.
+Standard Nightshade components for Vue 3 include buttons, badges, chips, text inputs, toggles, sliders, layout groups and overlays. They read the styles' roles and context, and share visual props such as `tone`, `size`, `flat`, `outline`, `ghost`, `round` and `translucent`.
 
 ```bash
 npm i @nightshadeui/stylesheets @nightshadeui/components

@@ -172,7 +172,7 @@ Controls share one set of props. A new control takes the ones that make sense fo
 | Role | Components |
 |------|------------|
 | Actions and input | `Btn`, `RouterBtn`, `Checkbox`, `Toggle`, `Slider`, `InputBase`, `InputText`, `InputTextarea`, `InputSelect` |
-| Layout and labels | `Chip`, `FieldLabel`, `Hint`, `HGroup`, `VGroup`, `InputGroup`, `Filler`, `ToolPanel`, `Tab`, `TabCap` |
+| Layout and labels | `Badge`, `Chip`, `FieldLabel`, `Hint`, `HGroup`, `VGroup`, `InputGroup`, `Filler`, `ToolPanel`, `Tab`, `TabCap` |
 | Overlays and menus | `Bubble`, `ContextPopup`, `Tooltip`, `ContextMenu`, `BaseMenu`, `ModalOverlay` |
 
 ```ts
@@ -192,6 +192,8 @@ for (const [name, component] of Object.entries(standardComponents)) {
 ```
 
 - Install `vue-router` in apps that use `RouterBtn`.
+- Use `Badge` for counts, statuses and units. It renders a `div` at the minor height of its size context.
+  In a button’s `after` slot, use `<Badge tagName="span" :label="count" round />`.
 - Use `<Hint text="No messages yet." />` for quiet descriptions and empty notices. The default slot accepts inline
   markup, such as a link. Both forms use the subtle text role and prose line height.
 - Give overlays a teleport target with `id="overlays"`.
@@ -211,6 +213,9 @@ to change the typography here and on inputs with `labelStyle="text"`.
 A base button uses the same fill as `--surface-base`. Give a standalone action on that surface an outline, such as
 `<Btn label="Upload photo" outline />`. On a shaded sidebar, a filled base button can mark the current folder.
 Use `ghost` for toolbar actions that should show the panel through them.
+
+`Btn` and `RouterBtn` accept `tint` to use `--tone-tint` and `--tone-tint-text`. Combine it with `flat`
+to remove the shadows. When `ghost` is also set, the button uses its ghost colors.
 
 ## App-wide defaults
 

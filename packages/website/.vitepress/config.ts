@@ -155,6 +155,10 @@ export default defineDocsConfig({
                         link: '/components/button',
                     },
                     {
+                        title: 'Badge',
+                        link: '/components/badge',
+                    },
+                    {
                         title: 'Chip',
                         link: '/components/chip',
                     },

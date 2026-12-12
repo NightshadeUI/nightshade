@@ -8,6 +8,7 @@
             effectiveStyle.size && `input-size-${effectiveStyle.size}`,
             `Btn-iconPos-${resolvedProps.iconPos}`,
             {
+                'Btn-tint': effectiveStyle.tint && !effectiveStyle.ghost,
                 'Btn-ghost': effectiveStyle.ghost,
                 'Btn-round': effectiveStyle.round,
                 'Btn-outline': effectiveStyle.outline,
@@ -93,6 +94,7 @@ export default {
         tone: { type: String },
         size: { type: String },
         flat: { type: Boolean, default: false },
+        tint: { type: Boolean, default: false },
         outline: { type: Boolean, default: false },
         round: { type: Boolean, default: false },
         translucent: { type: Boolean, default: false },
@@ -139,6 +141,7 @@ export default {
                 tone: resolvedProps.tone,
                 size: resolvedProps.size,
                 flat: resolvedProps.flat,
+                tint: resolvedProps.tint,
                 outline: resolvedProps.outline,
                 round: resolvedProps.round,
                 translucent: resolvedProps.translucent,
@@ -326,6 +329,13 @@ export default {
 .Btn-outline {
     --Btn-border: var(--tone-border);
     --Btn-border-size: var(--input-border-size);
+}
+
+.Btn-tint {
+    --Btn-fill: var(--tone-tint);
+    --Btn-fill-top: var(--Btn-fill);
+    --Btn-fill-bottom: var(--Btn-fill);
+    --Btn-text: var(--tone-tint-text);
 }
 
 .Btn-ghost {

@@ -83,6 +83,7 @@ npx nightshade palette -f palette.json -o src/styles/palette.css
 - Draw focus using the tone's focus roles with `:focus-visible`, or `:focus-within` on a field wrapper.
 - Base buttons fill with `--tone-0`, which matches `--surface-base`. On that surface, use `outline` for a visible
   edge. On a shaded panel, the base fill can stand on its own. Use `ghost` for an action that blends into its panel.
+- Use `tint` on a button for chip colors. For partial selection, pair it with `aria-pressed="mixed"`.
 - In an outlined button group, give every option `outline`, omit `ghost` throughout and show selection with `tone`.
   Each option then draws its border from its own `--tone-border`. In a borderless toolbar, inactive actions can use `ghost`.
 

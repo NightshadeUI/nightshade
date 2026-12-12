@@ -38,6 +38,7 @@ title: Button
 
 <Demo dual>
     <Btn label="Default" tone="primary" />
+    <Btn label="Tint" tone="primary" tint />
     <Btn label="Flat" tone="primary" flat />
     <Btn label="Outline" tone="primary" outline />
     <Btn label="Round" tone="primary" round />
@@ -49,6 +50,23 @@ The base fill matches `--surface-base`. Give a base button on that surface an `o
 On a shaded panel, the same fill can stand on its own.
 
 `ghost` drops the surface and uses the tone's `text` role instead. Combined with `outline`, it's the classic secondary button.
+
+### Partial selection
+
+`tint` uses the same fill and text colors as a chip. Add `flat` to remove the shadows.
+For a button that toggles a group of thumbnails, use ghost when none are selected, tint when some are selected,
+and the solid fill when all are selected. Expose the same state through `aria-pressed`.
+
+```vue
+<Btn
+    label="Portrait"
+    tone="primary"
+    :ghost="mark === 'none'"
+    :tint="mark === 'partial'"
+    :flat="mark === 'partial'"
+    :aria-pressed="mark === 'partial' ? 'mixed' : mark === 'all'"
+    @click="togglePortraits" />
+```
 
 ## Icons
 
@@ -78,6 +96,8 @@ On a shaded panel, the same fill can stand on its own.
 ## Slots
 
 `before`, the default slot and `after` receive `hover`, `active`, `focus` and `blocked`. The `label` slot replaces only the label.
+
+To pair an action with a count, put a [badge in the button’s `after` slot](/components/badge#inside-a-button).
 
 ```html
 <Btn tone="primary">

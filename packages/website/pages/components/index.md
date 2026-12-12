@@ -44,12 +44,15 @@ The standard set, as examples:
 | Control | Takes |
 |---------|-------|
 | `Btn`, `RouterBtn` | all of them |
+| `Badge` | `tone`, `size`, `flat`, `outline`, `ghost`, `round`, `translucent` |
 | `Toggle`, `Slider` | all but `forceActive` and `activeOverrides` |
 | `Checkbox` | all but `translucent`, `forceActive` and `activeOverrides` |
 | `InputText`, `InputTextarea`, `InputSelect` | all but `translucent`, `forceActive` and `activeOverrides` |
 | `Chip` | all but `forceActive` and the state overrides |
 | `ToolPanel` | `size`, `flat`, `outline`, `round` |
 | `Tab` | `tone`, `size` |
+
+`Badge`, `Btn` and `RouterBtn` also take `tint` for chip colors. `ghost` takes precedence when both are set.
 
 ### State overrides
 
@@ -147,7 +150,7 @@ Controls are built to sit together: one height per size, one grid, one set of sw
         </HGroup>
     </HGroup>
     <ToolPanel>
-        <Chip :label="`${state.seats} seats`" tone="secondary" icon="fas fa-user" size="s" />
+        <Badge :label="`${state.seats} seats`" tone="secondary" tint />
         <Slider v-model="state.seats" :min="1" :max="50" size="s" tone="secondary" class="flex-1" />
         <Btn icon="fas fa-check" size="s" tone="success" square />
     </ToolPanel>
@@ -174,6 +177,7 @@ Or register them all: `standardComponents`. `@nightshadeui/components/css` still
 | Component | Page |
 |-----------|------|
 | `Btn`, `RouterBtn` | [Button](/components/button) |
+| `Badge` | [Badge](/components/badge) |
 | `Chip` | [Chip](/components/chip) |
 | `Hint` | [Hint](/components/hint) |
 | `InputBase`, `InputText`, `InputTextarea`, `InputSelect`, `InputGroup` | [Text inputs](/components/inputs) |
