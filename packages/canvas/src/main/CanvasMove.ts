@@ -1,0 +1,60 @@
+import { Point, subtractPoints } from '@nightshadeui/util';
+import { dependency } from 'mesh-ioc';
+
+import { CanvasEvents } from './CanvasEvents.js';
+import { CanvasObjectRegistry } from './CanvasObjectRegistry.js';
+import { CanvasSelection } from './CanvasSelection.js';
+import { CanvasSpace } from './CanvasSpace.js';
+
+export class CanvasMove {
+
+    private events = dependency(this, CanvasEvents);
+    private selection = dependency(this, CanvasSelection);
+    private objectRegistry = dependency(this, CanvasObjectRegistry);
+    private space = dependency(this, CanvasSpace);
+
+    private movingIds = new Set<string>();
+    private moveOriginPos: Point | null = null;
+
+    init() {
+        this.events.dragMove.on(ev => this.onDragMove(ev));
+        this.events.dragEnd.on(() => this.stopMovingSelection());
+        this.events.unmounted.on(() => this.stopMovingSelection());
+    }
+
+    isMoving(objectId: string) {
+        return this.movingIds.has(objectId);
+    }
+
+    startMovingSelection(ev: MouseEvent) {
+        this.movingIds = new Set(this.selection.getSelectedIds());
+        this.moveOriginPos = { x: ev.pageX, y: ev.pageY };
+        for (const objectId of this.movingIds) {
+            const controller = this.objectRegistry.get(objectId);
+            controller?.onMoveStart();
+        }
+    }
+
+    private onDragMove(ev: MouseEvent) {
+        if (!this.moveOriginPos) {
+            return;
+        }
+        const localFrom = this.space.pageToLocal(this.moveOriginPos);
+        const localTo = this.space.pageToLocal({ x: ev.pageX, y: ev.pageY });
+        const offset = subtractPoints(localTo, localFrom);
+        for (const objectId of this.movingIds) {
+            const controller = this.objectRegistry.get(objectId);
+            controller?.onMoveOffset(offset);
+        }
+    }
+
+    stopMovingSelection() {
+        for (const objectId of this.movingIds) {
+            const controller = this.objectRegistry.get(objectId);
+            controller?.onMoveEnd();
+        }
+        this.movingIds.clear();
+        this.moveOriginPos = null;
+    }
+
+}

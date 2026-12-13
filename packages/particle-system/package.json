@@ -10,15 +10,16 @@
             "types": "./dist/index.d.ts",
             "import": "./dist/particle-system.mjs"
         },
-        "./src": "./src/index.ts"
+        "./src": "./src/main/index.ts"
     },
     "files": [
         "dist",
-        "src"
+        "src/main"
     ],
     "scripts": {
         "build:watch": "vite build --watch",
-        "build": "NODE_ENV=production vite build"
+        "build": "NODE_ENV=production vite build",
+        "test": "cd src/test && node --test"
     },
     "peerDependencies": {
         "vue": "^3.5.22"

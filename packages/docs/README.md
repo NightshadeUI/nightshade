@@ -13,6 +13,7 @@ npm i -D @nightshadeui/docs vitepress vue
 import { defineDocsConfig } from '@nightshadeui/docs/config';
 
 export default defineDocsConfig({
+    srcDir: 'src/main/pages',
     title: 'Acme Design',
     themeConfig: {
         brand: {
@@ -54,7 +55,7 @@ import '@acme/design/stylesheets';
 import { DocsTheme } from '@nightshadeui/docs';
 import type { Theme } from 'vitepress';
 
-import * as components from '../../../src/components/index.js';
+import * as components from '../../src/main/components/index.js';
 
 export default {
     extends: DocsTheme,

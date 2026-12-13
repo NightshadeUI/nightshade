@@ -46,7 +46,7 @@ function injectCss(): Plugin {
 export default defineConfig({
     build: {
         lib: {
-            entry: 'src/index.ts',
+            entry: 'src/main/index.ts',
             formats: ['es'],
         },
         cssCodeSplit: true,
@@ -55,7 +55,7 @@ export default defineConfig({
             external: ['vue', /^@nightshadeui\//],
             output: {
                 preserveModules: true,
-                preserveModulesRoot: 'src',
+                preserveModulesRoot: 'src/main',
                 entryFileNames: '[name].js',
                 // `components/Btn.vue_vue_type_style_index_0_scoped_….css` → `components/Btn.css`
                 assetFileNames: asset => asset.names[0].replace(/\.vue_vue_type_style.*$/, '.css'),
@@ -73,7 +73,8 @@ export default defineConfig({
         cssLayer('nightshade-components'),
         vue({}),
         dts({
-            include: ['src/**'],
+            entryRoot: 'src/main',
+            include: ['src/main/**'],
         }),
         injectCss(),
     ],

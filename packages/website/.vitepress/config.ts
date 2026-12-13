@@ -7,7 +7,7 @@ import { cssLayer } from '@nightshadeui/vite';
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 export default defineDocsConfig({
-    srcDir: 'pages',
+    srcDir: 'src/main/pages',
     // GitHub Pages serves the project at https://nightshadeui.github.io/nightshade/.
     base: '/nightshade/',
     title: 'Nightshade',
@@ -221,8 +221,8 @@ export default defineDocsConfig({
         publicDir: fileURLToPath(new URL('../public', import.meta.url)),
         // The site compiles the components' and the canvas' sources: they keep their layer. The rest is the site's.
         plugins: [
-            cssLayer('nightshade-components', { dir: new URL('../../components/src/', import.meta.url) }),
-            cssLayer('nightshade-components', { dir: new URL('../../canvas/src/', import.meta.url) }),
+            cssLayer('nightshade-components', { dir: new URL('../../components/src/main/', import.meta.url) }),
+            cssLayer('nightshade-components', { dir: new URL('../../canvas/src/main/', import.meta.url) }),
             cssLayer('site'),
         ],
         resolve: {

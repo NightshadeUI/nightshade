@@ -26,7 +26,7 @@ Opt-ins orbit your system:
 ```bash
 npm i @nightshadeui/stylesheets
 npm i -D @nightshadeui/cli
-npx nightshade palette -f palette.json -o src/palette.css
+npx nightshade palette -f src/main/stylesheets/palette.json -o src/main/stylesheets/palette.css
 ```
 
 ```css

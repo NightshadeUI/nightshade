@@ -8,44 +8,44 @@
     "sideEffects": false,
     "exports": {
         ".": {
-            "types": "./out/index.d.ts",
-            "import": "./out/index.js",
-            "default": "./out/index.js"
+            "types": "./out/main/index.d.ts",
+            "import": "./out/main/index.js",
+            "default": "./out/main/index.js"
         },
         "./src": {
-            "types": "./src/index.ts",
-            "import": "./src/index.ts",
-            "default": "./src/index.ts"
+            "types": "./src/main/index.ts",
+            "import": "./src/main/index.ts",
+            "default": "./src/main/index.ts"
         },
         "./dom": {
-            "types": "./out/dom/index.d.ts",
-            "import": "./out/dom/index.js",
-            "default": "./out/dom/index.js"
+            "types": "./out/main/dom/index.d.ts",
+            "import": "./out/main/dom/index.js",
+            "default": "./out/main/dom/index.js"
         },
         "./src/dom": {
-            "types": "./src/dom/index.ts",
-            "import": "./src/dom/index.ts",
-            "default": "./src/dom/index.ts"
+            "types": "./src/main/dom/index.ts",
+            "import": "./src/main/dom/index.ts",
+            "default": "./src/main/dom/index.ts"
         },
         "./vector2": {
-            "types": "./out/vector2.d.ts",
-            "import": "./out/vector2.js",
-            "default": "./out/vector2.js"
+            "types": "./out/main/vector2.d.ts",
+            "import": "./out/main/vector2.js",
+            "default": "./out/main/vector2.js"
         },
         "./src/vector2": {
-            "types": "./src/vector2.ts",
-            "import": "./src/vector2.ts",
-            "default": "./src/vector2.ts"
+            "types": "./src/main/vector2.ts",
+            "import": "./src/main/vector2.ts",
+            "default": "./src/main/vector2.ts"
         }
     },
     "files": [
-        "out",
-        "src"
+        "out/main",
+        "src/main"
     ],
     "scripts": {
         "build": "tsc -b"
     },
     "dependencies": {
-        "@flexent/dom": "^2.28.0"
+        "@flexent/dom": "^2.29.0"
     }
 }

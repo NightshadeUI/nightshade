@@ -8,14 +8,14 @@
     "sideEffects": false,
     "exports": {
         ".": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.js"
+            "types": "./dist/main/index.d.ts",
+            "import": "./dist/main/index.js"
         },
-        "./src": "./src/index.ts"
+        "./src": "./src/main/index.ts"
     },
     "files": [
-        "dist",
-        "src"
+        "dist/main",
+        "src/main"
     ],
     "scripts": {
         "build": "tsc"

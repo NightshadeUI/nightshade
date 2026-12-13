@@ -4,9 +4,9 @@ import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { readExampleNames, VARIABLE_GROUPS } from '../catalog/variables.js';
+import { readExampleNames, VARIABLE_GROUPS } from '../main/catalog/variables.js';
 
-const STYLESHEETS = join(dirname(fileURLToPath(import.meta.url)), '../../../stylesheets');
+const STYLESHEETS = join(dirname(fileURLToPath(import.meta.url)), '../../../stylesheets/src/main');
 
 describe('variable catalog', () => {
 

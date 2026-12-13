@@ -8,13 +8,12 @@
     "sideEffects": false,
     "exports": {
         ".": {
-            "types": "./index.d.mts",
-            "import": "./index.mjs"
+            "types": "./src/main/index.d.mts",
+            "import": "./src/main/index.mjs"
         }
     },
     "files": [
-        "index.mjs",
-        "index.d.mts"
+        "src/main"
     ],
     "peerDependencies": {
         "vite": ">=6"

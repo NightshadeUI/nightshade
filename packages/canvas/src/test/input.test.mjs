@@ -209,6 +209,22 @@ test('a canvas with an empty parent registers and mounts input in its own mesh',
     assert.equal(getEventListeners(window, 'mousedown').length, 0);
 });
 
+test('a canvas ends a move on drag end and on unmount', () => {
+    const canvas = new CanvasController({ autoCenter: false });
+    canvas.mount(new TestElement());
+    const object = canvas.createObjectController('item');
+    canvas.objectRegistry.register(object);
+    const start = new TestMouseEvent('uidragstart', { pageX: 0, pageY: 0 });
+    object.onUiDragStart(start);
+    assert.equal(object.isMoving(), true);
+    object.onUiDragEnd(new TestMouseEvent('uidragend', { pageX: 0, pageY: 0 }));
+    assert.equal(object.isMoving(), false);
+    object.onUiDragStart(start);
+    assert.equal(object.isMoving(), true);
+    canvas.unmount();
+    assert.equal(object.isMoving(), false);
+});
+
 test('moving a viewport releases old input, pan listeners and scheduled centering', () => {
     const other = new TestWindow();
     const frames = new Set();

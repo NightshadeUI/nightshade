@@ -7,25 +7,24 @@
     "type": "module",
     "sideEffects": [
         "*.css",
-        "./src/index.ts",
-        "./src/docs-theme.ts"
+        "./src/main/index.ts",
+        "./src/main/docs-theme.ts"
     ],
     "exports": {
-        ".": "./src/index.ts",
-        "./src": "./src/index.ts",
+        ".": "./src/main/index.ts",
+        "./src": "./src/main/index.ts",
         "./config": {
-            "types": "./out/helpers/define-docs-config.d.ts",
-            "import": "./out/helpers/define-docs-config.js"
+            "types": "./out/main/helpers/define-docs-config.d.ts",
+            "import": "./out/main/helpers/define-docs-config.js"
         },
-        "./styles.css": "./src/styles/docs.css",
-        "./hero-backdrop": "./src/components/HeroBackdrop.vue"
+        "./styles.css": "./src/main/styles/docs.css",
+        "./hero-backdrop": "./src/main/components/HeroBackdrop.vue"
     },
     "files": [
-        "src",
-        "out/config",
-        "out/helpers",
-        "out/catalog",
-        "!src/test"
+        "src/main",
+        "out/main/config",
+        "out/main/helpers",
+        "out/main/catalog"
     ],
     "scripts": {
         "build": "tsc -b",

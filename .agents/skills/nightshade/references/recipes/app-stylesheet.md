@@ -6,7 +6,7 @@ For an app with its own palette, these two imports are enough. Put the layer ord
 the app's HTML head so that loading a component first produces the same cascade. Import this entry once at startup.
 
 ```css
-/* styles/index.css */
+/* src/main/stylesheets/index.css */
 @layer nightshade, nightshade-docs, nightshade-components, acme;
 
 @import '@nightshadeui/stylesheets';
@@ -29,12 +29,12 @@ Store and uses the generator’s default curves.
 }
 ```
 
-Save this as `palette.json`. With `@nightshadeui/cli` installed, run the following command from the styles directory
+Save this as `src/main/stylesheets/palette.json`. With `@nightshadeui/cli` installed, run the command from the app root
 and commit both files. A prototype can use `@nightshadeui/stylesheets/palette.css` for the second import.
 [Palette spec and generator](../palette.md)
 
 ```sh
-npx nightshade palette -f palette.json -o palette.css
+npx nightshade palette -f src/main/stylesheets/palette.json -o src/main/stylesheets/palette.css
 ```
 
 ## A shared stylesheet package
@@ -44,7 +44,7 @@ generated palette, root overrides and typography. Each app imports its own page 
 Here is a minimal version of that layout for an app using the `nightshade` umbrella.
 
 ```css
-/* packages/stylesheets/index.css */
+/* frontend/stylesheets/src/main/index.css */
 @layer nightshade, nightshade-docs, nightshade-components, acme;
 
 @import 'nightshade/css';
@@ -94,12 +94,12 @@ pre {
 }
 ```
 
-Give the workspace a name such as `@acme/stylesheets`, export `"./index.css"` as its `"."` entry, and declare
+Give the workspace a name such as `@acme/stylesheets`, export `"./src/main/index.css"` as its `"."` entry, and declare
 `nightshade` as its dependency. Install `@nightshadeui/cli` as a development dependency for the palette command.
 An app that depends on the workspace can then use this entry with the same layer order in its HTML head.
 
 ```css
-/* storefront/styles/index.css */
+/* frontend/storefront/src/main/stylesheets/index.css */
 @layer nightshade, nightshade-docs, nightshade-components, acme;
 
 @import '@acme/stylesheets';

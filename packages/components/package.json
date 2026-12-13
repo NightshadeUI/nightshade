@@ -13,15 +13,14 @@
             "import": "./dist/index.js"
         },
         "./css": {
-            "types": "./css.d.ts",
+            "types": "./src/main/css.d.ts",
             "default": "./dist/components.css"
         },
-        "./src": "./src/index.ts"
+        "./src": "./src/main/index.ts"
     },
     "files": [
         "dist",
-        "src",
-        "css.d.ts"
+        "src/main"
     ],
     "scripts": {
         "build:watch": "vite build --watch",

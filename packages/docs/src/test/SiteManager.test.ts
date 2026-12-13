@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { DocsThemeConfig } from '../config/DocsThemeConfig.js';
-import { SiteManager } from '../managers/SiteManager.js';
+import { DocsThemeConfig } from '../main/config/DocsThemeConfig.js';
+import { SiteManager } from '../main/managers/SiteManager.js';
 
 const config: DocsThemeConfig = {
     brand: { name: 'Acme' },

@@ -1,9 +1,9 @@
 {
     "extends": "../../tsconfig.base.json",
     "include": [
-        "**/*.ts",
-        "**/*.js",
-        "**/*.vue"
+        "src/main/**/*.ts",
+        "src/main/**/*.js",
+        "src/main/**/*.vue"
     ],
     "compilerOptions": {
         "rootDir": "src",

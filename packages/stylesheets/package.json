@@ -7,26 +7,29 @@
     "sideEffects": false,
     "exports": {
         ".": {
-            "types": "./css.d.ts",
-            "default": "./index.css"
+            "types": "./src/main/css.d.ts",
+            "default": "./src/main/index.css"
         },
-        "./palette.css": "./palette.css",
-        "./scales/*": "./scales/*",
-        "./settings/*": "./settings/*",
-        "./roles/*": "./roles/*",
-        "./context/*": "./context/*",
-        "./base.css": "./base.css",
-        "./utilities.css": "./utilities.css",
+        "./palette.css": "./src/main/palette.css",
+        "./scales/*": "./src/main/scales/*",
+        "./settings/*": "./src/main/settings/*",
+        "./roles/*": "./src/main/roles/*",
+        "./context/*": "./src/main/context/*",
+        "./base.css": "./src/main/base.css",
+        "./utilities.css": "./src/main/utilities.css",
         "./kbd": {
-            "types": "./css.d.ts",
-            "default": "./modules/kbd/index.css"
+            "types": "./src/main/css.d.ts",
+            "default": "./src/main/modules/kbd/index.css"
         },
         "./transitions": {
-            "types": "./css.d.ts",
-            "default": "./modules/transitions/index.css"
+            "types": "./src/main/css.d.ts",
+            "default": "./src/main/modules/transitions/index.css"
         }
     },
     "scripts": {
-        "palette": "nightshade palette -o palette.css"
-    }
+        "palette": "nightshade palette -o src/main/palette.css"
+    },
+    "files": [
+        "src/main"
+    ]
 }

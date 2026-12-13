@@ -44,7 +44,7 @@ For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
 
 ```bash
 npm i -D @nightshadeui/cli
-npx nightshade palette -f palette.json -o src/styles/palette.css
+npx nightshade palette -f src/main/stylesheets/palette.json -o src/main/stylesheets/palette.css
 ```
 
 | Option | Effect |

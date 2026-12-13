@@ -7,27 +7,28 @@
     "type": "module",
     "exports": {
         ".": {
-            "types": "./out/cli.d.ts",
-            "import": "./out/cli.js",
-            "default": "./out/cli.js"
+            "types": "./out/bin/cli.d.ts",
+            "import": "./out/bin/cli.js",
+            "default": "./out/bin/cli.js"
         }
     },
-    "types": "./out/cli.d.ts",
+    "types": "./out/bin/cli.d.ts",
     "bin": {
-        "nightshade": "./bin/nightshade.mjs"
+        "nightshade": "./src/bin/nightshade.mjs"
     },
     "engines": {
         "node": ">=22.12"
     },
     "files": [
-        "bin",
-        "out"
+        "src/bin/nightshade.mjs",
+        "out/bin",
+        "out/main"
     ],
     "scripts": {
         "build": "tsc -b"
     },
     "dependencies": {
-        "@flexent/stack-cli": "^2.28.0",
+        "@flexent/stack-cli": "^2.29.0",
         "@nightshadeui/palette-generator": "3.21.0",
         "mesh-ioc": "^4.3.1",
         "reflect-metadata": "^0.2.2"

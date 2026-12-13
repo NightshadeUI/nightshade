@@ -7,16 +7,16 @@
     "sideEffects": false,
     "exports": {
         ".": {
-            "types": "./index.d.ts",
-            "import": "./index.mjs"
+            "types": "./src/main/index.d.ts",
+            "import": "./src/main/index.mjs"
         },
         "./css": {
-            "types": "./css.d.ts",
-            "default": "./index.css"
+            "types": "./src/main/css.d.ts",
+            "default": "./src/main/index.css"
         },
         "./vite": {
-            "types": "./vite.d.mts",
-            "import": "./vite.mjs"
+            "types": "./src/main/vite.d.mts",
+            "import": "./src/main/vite.mjs"
         }
     },
     "dependencies": {
@@ -26,5 +26,8 @@
     },
     "peerDependencies": {
         "vue": "^3.5.22"
-    }
+    },
+    "files": [
+        "src/main"
+    ]
 }

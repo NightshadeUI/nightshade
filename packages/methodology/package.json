@@ -14,12 +14,12 @@
         "./src": "./src/main/index.ts"
     },
     "bin": {
-        "nightshade-methodology": "./cli/nightshade-methodology.mjs"
+        "nightshade-methodology": "./src/bin/nightshade-methodology.mjs"
     },
     "files": [
         "out/main",
         "src/main",
-        "cli",
+        "src/bin",
         "AGENTS.md",
         "skills",
         "rules",
@@ -27,8 +27,8 @@
         ".cursor-plugin"
     ],
     "scripts": {
-        "build": "tsc -b && node cli/build-rules.mjs",
+        "build": "tsc -b && node src/bin/build-rules.mjs",
         "test": "node --test \"out/test/**/*.test.js\"",
-        "postinstall": "node cli/postinstall.mjs"
+        "postinstall": "node src/bin/postinstall.mjs"
     }
 }

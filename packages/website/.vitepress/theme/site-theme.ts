@@ -6,19 +6,19 @@ import { DocsTheme } from '@nightshadeui/docs/src';
 import { Theme } from 'vitepress';
 import { Component, defineAsyncComponent, reactive } from 'vue';
 
-import { CanvasDemoManager } from '../../managers/CanvasDemoManager.js';
-import { PaletteManager } from '../../managers/PaletteManager.js';
-import { ParticleDemoManager } from '../../managers/ParticleDemoManager.js';
-import { PlaygroundManager } from '../../managers/PlaygroundManager.js';
-import { ScrollerDemoManager } from '../../managers/ScrollerDemoManager.js';
-import SiteLayout from '../../views/SiteLayout.vue';
+import { CanvasDemoManager } from '../../src/main/managers/CanvasDemoManager.js';
+import { PaletteManager } from '../../src/main/managers/PaletteManager.js';
+import { ParticleDemoManager } from '../../src/main/managers/ParticleDemoManager.js';
+import { PlaygroundManager } from '../../src/main/managers/PlaygroundManager.js';
+import { ScrollerDemoManager } from '../../src/main/managers/ScrollerDemoManager.js';
+import SiteLayout from '../../src/main/views/SiteLayout.vue';
 
 const siteComponents = import.meta.glob<{ default: Component }>([
-    '../../views/*.vue',
-    '../../components/*.vue',
+    '../../src/main/views/*.vue',
+    '../../src/main/components/*.vue',
 ], { eager: true });
 
-const examples = import.meta.glob<{ default: Component }>('../../components/examples/*.vue');
+const examples = import.meta.glob<{ default: Component }>('../../src/main/components/examples/*.vue');
 
 /**
  * The Nightshade site: the docs theme, plus the palette studio, the look playground and the opt-in demos.

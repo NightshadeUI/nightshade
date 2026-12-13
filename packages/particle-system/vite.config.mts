@@ -7,7 +7,7 @@ import dts from 'vite-plugin-dts';
 export default defineConfig({
     build: {
         lib: {
-            entry: 'src/index.ts',
+            entry: 'src/main/index.ts',
             formats: ['es'],
             fileName: 'particle-system',
         },
@@ -27,7 +27,8 @@ export default defineConfig({
         cssLayer('nightshade-components'),
         vue({}),
         dts({
-            include: ['src/**'],
+            entryRoot: 'src/main',
+            include: ['src/main/**'],
         }),
     ],
 });

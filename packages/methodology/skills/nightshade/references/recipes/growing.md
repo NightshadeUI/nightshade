@@ -8,7 +8,7 @@ Build a shared package when several apps need the same palette, tokens and contr
 - Keep the spec in version control as the source of the system's colors.
 
 ```bash
-npx nightshade palette -f design/palette.json -o src/styles/palette.css
+npx nightshade palette -f src/main/stylesheets/palette.json -o src/main/stylesheets/palette.css
 ```
 
 ## 2. Tune the scales

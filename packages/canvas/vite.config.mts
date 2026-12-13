@@ -7,12 +7,12 @@ import dts from 'vite-plugin-dts';
 export default defineConfig({
     build: {
         lib: {
-            entry: 'src/index.ts',
+            entry: 'src/main/index.ts',
             formats: ['es'],
             fileName: 'canvas',
         },
         rolldownOptions: {
-            external: ['vue', 'mesh-ioc', '@flexent/dom', '@flexent/init-decorator', /^@nightshadeui\//],
+            external: ['vue', 'mesh-ioc', '@flexent/dom', /^@nightshadeui\//],
             // mesh-ioc uses class names as binding keys.
             output: { keepNames: true },
         },
@@ -29,7 +29,8 @@ export default defineConfig({
         cssLayer('nightshade-components'),
         vue({}),
         dts({
-            include: ['src/**'],
+            entryRoot: 'src/main',
+            include: ['src/main/**'],
         }),
     ],
 });
