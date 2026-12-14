@@ -10,9 +10,8 @@ title: Toggle and checkbox
 
 ## Labeling a control
 
-Wrap one control and its text in an `HGroup` rendered as a native label. Click the text or focus the
-control and press Space. `FieldLabel` and the text-style label on `InputText` use uppercase text and
-`--text-subtle` by default.
+`HGroup tagName="label"` wraps one control and its text in a native label. Clicking the text or pressing
+Space on the focused control toggles it. `InputText` also renders `FieldLabel` when `labelStyle="text"`.
 
 <Demo :initial="{ digest: true }" v-slot="{ state }">
     <HGroup tagName="label">
@@ -97,6 +96,51 @@ The `active` and `inactive` slots replace the mark entirely:
     font-size: .55em;
 }
 </style>
+
+## Radio buttons
+
+`Checkbox` renders a checkbox by default. With `type="radio"`, options with the same `name` form a native
+radio group. Arrow keys move the selection. Clicking the selected option keeps it checked.
+
+<Demo :initial="{ frequency: 'Weekly' }" v-slot="{ state }">
+    <VGroup role="radiogroup" aria-label="Digest frequency" gap="1">
+        <HGroup v-for="option in ['Daily', 'Weekly', 'Monthly']" :key="option" tagName="label">
+            <Checkbox
+                type="radio"
+                name="frequency"
+                :value="option"
+                round
+                mark="knob"
+                activeTone="primary"
+                :modelValue="state.frequency === option"
+                @update:modelValue="state.frequency = option" />
+            <FieldLabel>{{ option }}</FieldLabel>
+        </HGroup>
+    </VGroup>
+</Demo>
+
+The parent stores one value, initially `'Weekly'`. Each control takes a boolean `modelValue`.
+Only the newly selected radio emits an update. Its `value` supplies the native form value.
+
+```vue
+<VGroup role="radiogroup" aria-label="Digest frequency" gap="1">
+    <HGroup v-for="option in ['Daily', 'Weekly', 'Monthly']" :key="option" tagName="label">
+        <Checkbox
+            type="radio"
+            name="frequency"
+            :value="option"
+            round
+            mark="knob"
+            activeTone="primary"
+            :modelValue="frequency === option"
+            @update:modelValue="frequency = option" />
+        <FieldLabel>{{ option }}</FieldLabel>
+    </HGroup>
+</VGroup>
+```
+
+`round` and `mark="knob"` control appearance independently of the input type.
+`indeterminate` applies only to checkboxes.
 
 ## Sizes
 

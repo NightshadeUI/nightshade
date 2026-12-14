@@ -19,7 +19,7 @@
         @mouseleave="hover = false"
         @focusin="focus = true"
         @focusout="focus = false">
-        <span v-if="resolvedProps.indeterminate" class="Dash" />
+        <span v-if="isIndeterminate" class="Dash" />
         <slot v-else-if="resolvedProps.modelValue" name="active">
             <component
                 :is="markComponent"
@@ -31,11 +31,13 @@
         </slot>
         <slot v-else name="inactive" />
         <input
-            type="checkbox"
+            :type="inputType"
+            :name="resolvedProps.name"
+            :value="resolvedProps.value"
             :aria-label="$attrs['aria-label']"
             :aria-labelledby="$attrs['aria-labelledby']"
             :checked="resolvedProps.modelValue"
-            :indeterminate.prop="resolvedProps.indeterminate"
+            :indeterminate.prop="isIndeterminate"
             :disabled="resolvedProps.disabled"
             @change="onChange" />
     </span>
@@ -55,6 +57,13 @@ export default {
     mixins: [nightshadeMixin],
 
     props: {
+        type: {
+            type: String,
+            default: 'checkbox',
+            validator: value => ['checkbox', 'radio'].includes(value),
+        },
+        name: { type: String },
+        value: { type: [String, Number] },
         mark: { type: String, default: 'check' },
         modelValue: { type: Boolean },
         indeterminate: Boolean,
@@ -84,6 +93,14 @@ export default {
 
     computed: {
 
+        inputType() {
+            return this.resolvedProps.type === 'radio' ? 'radio' : 'checkbox';
+        },
+
+        isIndeterminate() {
+            return this.inputType === 'checkbox' && this.resolvedProps.indeterminate;
+        },
+
         markComponent() {
             if (this.resolvedProps.mark === 'check') {
                 return GlyphCheck;
@@ -95,7 +112,7 @@ export default {
         },
 
         isActive() {
-            return this.resolvedProps.indeterminate || !!this.resolvedProps.modelValue;
+            return this.isIndeterminate || !!this.resolvedProps.modelValue;
         },
 
         baseStyle() {

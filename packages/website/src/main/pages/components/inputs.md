@@ -148,21 +148,46 @@ Joins adjacent controls into one: inner radii drop, and a hairline gap of `--inp
 </InputGroup>
 ```
 
-Sizes come from the context, so one class sizes a whole group. Inputs keep their joined edges inside it too:
+One size class on the group sizes all its controls.
 
-The view selector gives every button `outline` and uses `tone` to mark the current view.
-Omit `ghost` across the group so each border uses `--tone-border`.
-
-<Demo column :initial="{ query: '', view: 'grid' }" v-slot="{ state }">
+<Demo column :initial="{ query: '' }" v-slot="{ state }">
     <InputGroup v-for="size in ['s', 'm', 'l']" :key="size" :class="`input-size-${size}`">
         <Btn icon="fas fa-magnifying-glass" square outline />
         <InputText v-model="state.query" placeholder="Search" class="flex-1" />
         <Btn label="Go" tone="primary" />
     </InputGroup>
-    <InputGroup>
-        <Btn label="Grid" icon="fas fa-table-cells" :tone="state.view === 'grid' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'grid'" />
-        <Btn label="List" icon="fas fa-list" :tone="state.view === 'list' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'list'" />
-        <Btn label="Board" icon="fas fa-table-columns" :tone="state.view === 'board' ? 'primary' : undefined" class="flex-1" outline @click="state.view = 'board'" />
+</Demo>
+
+### Selectable button groups
+
+Give every button `tint` and omit `outline` and `ghost`. Bind `tone` and `aria-pressed` to the same selection state.
+Selected buttons use `primary` and the others use `base`.
+
+Choose one view in the first group. In the second, toggle each detail independently.
+
+<Demo column :initial="{ view: 'Grid', details: { Owner: true, Date: true, Size: false } }" v-slot="{ state }">
+    <InputGroup role="group" aria-label="View">
+        <Btn
+            v-for="[view, icon] in [['Grid', 'fa-table-cells'], ['List', 'fa-list'], ['Board', 'fa-table-columns']]"
+            :key="view"
+            class="flex-1"
+            :label="view"
+            :icon="`fas ${icon}`"
+            tint
+            :tone="state.view === view ? 'primary' : 'base'"
+            :aria-pressed="state.view === view"
+            @click="state.view = view" />
+    </InputGroup>
+    <InputGroup role="group" aria-label="Visible details">
+        <Btn
+            v-for="(visible, detail) in state.details"
+            :key="detail"
+            class="flex-1"
+            :label="detail"
+            tint
+            :tone="visible ? 'primary' : 'base'"
+            :aria-pressed="visible"
+            @click="state.details[detail] = !visible" />
     </InputGroup>
 </Demo>
 

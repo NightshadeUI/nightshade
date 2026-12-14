@@ -71,15 +71,15 @@ Its height is the major height of its size, so the controls inside take the size
 
 <Demo dual stacked column :initial="{ mode: 'move' }" v-slot="{ state }">
     <ToolPanel v-for="[panel, inner] in [['s', 'xs'], ['m', 's'], ['l', 'm'], ['xl', 'l']]" :key="panel" :size="panel">
-        <InputGroup>
+        <InputGroup role="group" aria-label="Drawing tool">
             <Btn
                 v-for="mode in ['move', 'draw', 'erase']"
                 :key="mode"
                 :label="mode"
                 :size="inner"
-                :tone="state.mode === mode ? 'primary' : undefined"
+                tint
+                :tone="state.mode === mode ? 'primary' : 'base'"
                 :aria-pressed="state.mode === mode"
-                outline
                 @click="state.mode = mode" />
         </InputGroup>
         <Filler />

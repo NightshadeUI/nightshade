@@ -9,9 +9,9 @@
                     v-for="(week, index) in weeks"
                     :key="week"
                     :label="week"
+                    tint
+                    :tone="index === selected ? 'primary' : 'base'"
                     :aria-pressed="index === selected"
-                    :tone="index === selected ? 'primary' : undefined"
-                    outline
                     @click="selected = index" />
             </InputGroup>
         </HGroup>

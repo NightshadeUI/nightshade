@@ -1,16 +1,14 @@
-# The palette
+# Palette
 
-Keep the palette spec in version control. Edit the spec and regenerate `palette.css`.
-Import the generated file alongside the stylesheets.
+- The app owns the palette spec and generated `palette.css`. Both files live together in version control.
+- The [CSS entry](app-stylesheet.md) imports the generated file alongside `@nightshadeui/stylesheets`.
+- The starter palette is available at `@nightshadeui/stylesheets/palette.css`.
 
-```css
-@import '@nightshadeui/stylesheets';
-@import './palette.css';
-```
+## Spec
 
-For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
-
-## The spec
+- `lightnessCurve`, `chromaCurve` and `ramps` are optional. An empty object selects all defaults.
+- The starter ramps are `base`, `primary`, `secondary`, `success`, `warning` and `danger`.
+- A custom list replaces the starter set. The styles depend on `base` and `primary` by name.
 
 ```json
 {
@@ -19,42 +17,37 @@ For a prototype, import the starter at `@nightshadeui/stylesheets/palette.css`.
     "ramps": [
         { "name": "base", "hue": 320, "chroma": 0.2, "lightness": 1 },
         { "name": "primary", "hue": 340, "chroma": 1.2, "lightness": 1 },
-        { "name": "secondary", "hue": 172, "chroma": 0.72, "lightness": 1 }
+        { "name": "pro", "hue": 290, "chroma": 1, "lightness": 1 }
     ]
 }
 ```
 
-| Field | Meaning |
-|-------|---------|
-| `lightnessCurve` | twelve OKLCH lightness values, one per step `0` … `950`, shared by every ramp without its own |
-| `chromaCurve` | twelve OKLCH chroma values, shared by every ramp without its own |
-| `ramps[].name` | the ramp and its tone: `--color-<name>-*` and `.tone-<name>` |
-| `ramps[].hue` | OKLCH hue, 0–360 |
-| `ramps[].chroma` | multiplier on the chroma curve (0 is grey, 1 is the curve, 2 is twice as vivid) |
-| `ramps[].lightness` | multiplier on the lightness curve (above 1 lightens, below darkens) |
-| `ramps[].lightnessCurve`, `ramps[].chromaCurve` | optional: this ramp's own twelve-value curve, in place of the palette's; the multipliers still apply |
+### Ramps and curves
 
-- All three top-level fields are optional.
-- Omit `ramps` for the starter set of `base`, `primary`, `secondary`, `success`, `warning` and `danger`.
-- A custom list replaces the starter set. Include `base` and `primary`, which the styles read by name.
-- Supply `name`, `hue`, `chroma` and `lightness` for every ramp. Use unique lowercase kebab-case names. The styles
-  reserve `inverse`.
+- Each ramp has a unique lowercase kebab-case `name`. The styles reserve `inverse` for mirrored `base`.
+- `hue` is the OKLCH hue in degrees from 0 to 360.
+- `chroma` and `lightness` are nonnegative multipliers. A multiplier of 1 preserves the curve and 0 chroma gives gray.
+- Each curve has twelve values, one for each step from 0 to 950.
+- A ramp can supply its own `lightnessCurve` or `chromaCurve` in place of the shared curve. Multipliers still apply.
 
-## Generating
+## Generation
 
-```bash
+- The Palette Studio exports the spec and CSS. The CLI generates the same CSS from a saved spec.
+- `-f` or `--file` reads the spec from a file, with `-` for stdin. Without a file the CLI uses defaults.
+- `-o` or `--output` selects a file instead of stdout.
+- `-s` or `--selector` sets the ramp selector, which defaults to `:root`.
+- `--raw` emits bare declarations without a selector or tone classes.
+
+```sh
 npm i -D @nightshadeui/cli
 npx nightshade palette -f src/main/stylesheets/palette.json -o src/main/stylesheets/palette.css
 ```
 
-| Option | Effect |
-|--------|--------|
-| `-f, --file <path>` | read the spec (`-` for stdin); without it, the defaults |
-| `-o, --output <path>` | write to a file instead of stdout |
-| `-s, --selector <selector>` | where the ramps are declared, `:root` by default |
-| `--raw` | bare declarations, without a selector or tone contexts |
+### TypeScript API
 
-Generate the same CSS in TypeScript.
+- `PaletteSpecSchema` decodes external data such as file contents, storage and clipboard input.
+- The generator checks curve lengths and required, duplicate and reserved names.
+- `generateRampSteps(ramp, spec)` supplies the light-scheme values for swatches.
 
 ```ts
 import { generatePaletteCss, PaletteSpecSchema } from '@nightshadeui/palette-generator';
@@ -63,38 +56,25 @@ const spec = PaletteSpecSchema.decode(JSON.parse(text));
 const css = generatePaletteCss(spec, ':root');
 ```
 
-- Decode files, storage and clipboard input with `PaletteSpecSchema`.
-- Use `generateRampSteps(ramp, spec)` to draw swatches. The Palette Studio can export the spec and the CSS.
+## Generated tones
 
-## What it writes
+- The example's `pro` ramp produces `--color-pro-0` through `--color-pro-950` and `--color-pro-contrast`.
+- `.tone-pro` maps the local `--tone-*` steps and contrast to that ramp. Existing roles resolve against it.
+- A `tone` prop selects a tone for one control. A context class supplies it to a region.
 
-For each ramp:
+```vue
+<section class="tone-pro">
+    <span class="color-tone">Pro plan</span>
+    <Btn type="button" label="Compare plans" />
+</section>
+<Btn type="button" tone="pro" label="Upgrade" />
+```
 
-- `--color-<name>-0` … `--color-<name>-950`, using `light-dark()` when the two values differ. The dark ramp is the
-  light one reversed, so step 0 is the canvas end in both schemes.
-- `--color-<name>-contrast`: `#000` or `#fff`, chosen from step 500's OKLCH lightness and chroma in each scheme.
-- `.tone-<name>`: sets `--tone-0` … `--tone-950` and `--tone-contrast` to that ramp.
+## Color schemes and contrast
 
-- The browser selects the active scheme.
-- Measure contrast on the rendered fill. Gradients and translucent backgrounds can differ from step 500.
-
-## Adding a tone
-
-A tone is a word in your product's color vocabulary: a plan, an environment, a status.
-
-1. Add a ramp to the spec: `{ "name": "pro", "hue": 290, "chroma": 1, "lightness": 1 }`.
-2. Regenerate `palette.css` and commit both files.
-3. Use it: `<Btn tone="pro">`, `<section class="tone-pro">`, or `class="tone-pro color-tone"` for text.
-
-- Existing tone roles resolve against the new ramp automatically.
-- If the fill reads poorly, tune the ramp's `chroma` and `lightness` multipliers and regenerate.
-
-## Tuning
-
-- **Too loud or too dull overall:** scale the chroma curve, or one ramp's `chroma`.
-- **A tone's fill is too light for white text:** lower its `lightness`, regenerate and check the resulting text color.
-- **Neutral feels cold or warm:** move `base`'s hue, and keep its `chroma` low (0.1–0.3).
-- **Dark mode feels washed out:** steepen the dark end of `lightnessCurve` (the last steps), since dark mode reads
-  the curve mirrored.
-
-Check both schemes after any change.
+- Dark mode reads the light ramp in reverse. Step 0 stays at the canvas end in both schemes.
+- `light-dark()` carries differing values. The browser selects the active scheme.
+- The contrast token selects black or white from step 500's lightness and chroma in each scheme.
+- Gradients and transparency change the rendered fill. Contrast checks cover the actual background in both schemes.
+- A ramp's `chroma` changes its intensity. Low chroma (0.1–0.3) keeps `base` close to neutral as its hue changes.
+- Lower `lightness` darkens a ramp. The last steps of `lightnessCurve` affect the canvas end in dark mode.

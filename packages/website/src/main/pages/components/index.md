@@ -141,8 +141,15 @@ Controls are built to sit together: one height per size, one grid, one set of sw
     </HGroup>
     <InputTextarea v-model="state.comment" label="Comment" labelStyle="tab" tone="secondary" placeholder="Say something nice" />
     <HGroup justify="space-between" wrap>
-        <InputGroup>
-            <Btn v-for="plan in ['solo', 'team', 'org']" :key="plan" :label="plan" :tone="state.plan === plan ? 'primary' : undefined" outline @click="state.plan = plan" />
+        <InputGroup role="group" aria-label="Plan">
+            <Btn
+                v-for="plan in ['solo', 'team', 'org']"
+                :key="plan"
+                :label="plan"
+                tint
+                :tone="state.plan === plan ? 'primary' : 'base'"
+                :aria-pressed="state.plan === plan"
+                @click="state.plan = plan" />
         </InputGroup>
         <HGroup tagName="label">
             <Toggle v-model="state.notify" tone="primary" />

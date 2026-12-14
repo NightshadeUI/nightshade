@@ -115,7 +115,8 @@ describe('Methodology', () => {
         const link = join(root, CLAUDE_SKILL);
         rmSync(link, { recursive: true });
         cpSync(join(root, SKILL), link, { recursive: true });
-        write(CLAUDE_SKILL + '/references/compositions.md', 'Stale copy\n');
+        const reference = '/references/selectable-button-groups.md';
+        write(CLAUDE_SKILL + reference, 'Stale copy\n');
         write(CLAUDE_SKILL + '/obsolete.md', 'Removed in the update\n');
         write(SKILL + '/SKILL.md', 'Old skill\n');
         write('.agents/skills/other/SKILL.md', 'Local skill\n');
@@ -125,7 +126,7 @@ describe('Methodology', () => {
         assert.deepEqual(stale, [SKILL, CLAUDE_SKILL, CLAUDE_RULE].sort());
         methodology.sync();
         assert.equal(existsSync(join(link, 'obsolete.md')), false);
-        assert.equal(read(CLAUDE_SKILL + '/references/compositions.md'), read(SKILL + '/references/compositions.md'));
+        assert.equal(read(CLAUDE_SKILL + reference), read(SKILL + reference));
         assert.ok(lstatSync(join(root, CLAUDE_RULE)).isFile());
         rmSync(link, { recursive: true });
         symlinkSync('../../.agents/skills/other', link, 'dir');

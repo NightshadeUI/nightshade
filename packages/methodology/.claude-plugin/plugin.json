@@ -1,6 +1,6 @@
 {
     "name": "nightshade",
-    "description": "Nightshade methodology: always-on rules plus a skill with the token catalog, palette workflow, component grammar, recipes and a token checker for design systems grown from Nightshade.",
+    "description": "Nightshade rules and references for CSS tokens, palettes, Vue components and interaction patterns, with a token checker.",
     "author": {
         "name": "Boris Okunskiy"
     },

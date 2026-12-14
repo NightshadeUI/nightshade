@@ -47,8 +47,8 @@ Want the standard components too? `npm i nightshade` bundles the styles and `@ni
 npm i --save-dev @nightshadeui/methodology
 ```
 
-It adds Nightshade rules alongside your project instructions and installs the `nightshade` skill with control
-compositions, stylesheet recipes and a token checker. A local `npm update @nightshadeui/methodology` refreshes
+It adds Nightshade rules alongside your project instructions and installs the `nightshade` skill with Vue
+patterns, stylesheet references and a token checker. A local `npm update @nightshadeui/methodology` refreshes
 the managed files when the package updates. [Methodology installation](packages/methodology/README.md)
 
 ## Tokens in one paragraph

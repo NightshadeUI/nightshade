@@ -1,73 +1,74 @@
 # @nightshadeui/methodology
 
-How design systems grown from Nightshade are built, written for people and for coding agents.
+Nightshade 3.x conventions for people and coding agents working on application-owned design systems.
+The [rules](AGENTS.md) cover shared conventions. The [skill](skills/nightshade/SKILL.md) links to focused references.
 
-The Nightshade 3.x methodology covers token tiers, roles, palettes,
-component variables and app-wide defaults. The recipes show how to use
-them in your own design system.
+## Design system
 
-## Install
+- The [model](skills/nightshade/references/model.md) describes ownership, principles, token tiers and cascade layers.
+- The [token catalog](skills/nightshade/references/tokens.md) lists scales, settings, contexts, roles and defaults.
+- The [palette](skills/nightshade/references/palette.md) covers the spec, generator, tone classes and color schemes.
+- [Components](skills/nightshade/references/components.md) share variable names, props, states and app defaults.
+- [App stylesheets](skills/nightshade/references/app-stylesheet.md) cover CSS entries, typography and shared styles.
+- [Shared design systems](skills/nightshade/references/shared-system.md) cover package exports, wrappers and docs.
+
+## Patterns
+
+- [Field labels](skills/nightshade/references/field-labels.md) pair text and hints with toggles and checkboxes.
+- [Radio buttons](skills/nightshade/references/radio-buttons.md) share one selected value.
+- [Selectable button groups](skills/nightshade/references/selectable-button-groups.md) support one or more selections.
+- [Confirmation dialogs](skills/nightshade/references/confirmation-dialogs.md) handle dismissal and keyboard focus.
+- The [message composer](skills/nightshade/references/message-composer.md) groups a textarea and form actions.
+
+## Installation
+
+A local install or update at the project root refreshes the managed files when the package changes.
+Checked-in copies make the same conventions available to agents before dependency installation.
 
 ```sh
 npm i --save-dev @nightshadeui/methodology
 npm update @nightshadeui/methodology
 ```
 
-Install the package at the project root. A local npm install or update runs its install hook and refreshes the
-following files when the installed package changes.
+- The install hook skips CI, global installs and environments with `NIGHTSHADE_METHODOLOGY_SKIP=1`.
+- `sync` also works when the package manager skips install scripts.
+- Updates replace the block between `<!-- nightshade-methodology:begin -->` and `<!-- nightshade-methodology:end -->`.
+- Older `[Nightshade] Follow …` pointers upgrade in place. Local text outside the block and Flexent rules stay intact.
 
-| Path | What | Read by |
-|------|------|---------|
-| `AGENTS.md` | full rules between Nightshade's markers | Codex and other project agents |
-| `.github/copilot-instructions.md` | the same managed block with skill links relative to this file | GitHub Copilot |
-| `.agents/nightshade/RULES.md` | standalone rules | agents and people |
-| `.claude/rules/nightshade.md` | rules with skill links relative to Claude's rules directory | Claude Code |
-| `.cursor/rules/nightshade.mdc` | `RULES.md` as an always-on rule | Cursor |
-| `.agents/skills/nightshade/` | the `nightshade` Agent Skill: token catalog, palette, components, recipes, token checker | Codex, Cursor, GitHub Copilot, and other Agent Skills tools |
-| `.claude/skills/nightshade` | a relative link to the skill, or a refreshed copy where symlinks are unavailable | Claude Code |
-| `CLAUDE.md` | `@AGENTS.md`, created only when missing | Claude Code, which doesn't read `AGENTS.md` on its own |
-| `GEMINI.md` | imports `AGENTS.md`, reusing an existing import | Gemini CLI |
+## Managed files
 
-Commit these files. Agents that read the repository without installing anything (cloud agents, fresh clones) then see the same rules as everyone else.
-
-The install step is skipped in CI, for global installs, and when `NIGHTSHADE_METHODOLOGY_SKIP=1` is set. If your package manager skips install scripts, run `npx nightshade-methodology sync` after installing or upgrading.
-
-Nightshade works on its own or alongside Flexent. Keep local conventions outside the
-`<!-- nightshade-methodology:begin -->` and `<!-- nightshade-methodology:end -->` markers.
-Updates replace that section in place, including the legacy `[Nightshade] Follow …` line from older installs.
-Project text, Flexent's block and other skills retain their owners.
+- `AGENTS.md` and `.github/copilot-instructions.md` contain the rules with relative skill links.
+- `.agents/nightshade/RULES.md` contains the standalone rules.
+- `.agents/skills/nightshade/` contains the [Agent Skill](https://agentskills.io), references and token checker.
+- `.claude/rules/nightshade.md` contains the Claude Code rules. `.claude/skills/nightshade` links to the skill
+  or holds a refreshed copy where symlinks are unavailable.
+- `.cursor/rules/nightshade.mdc` contains the always-on Cursor rule.
+- A missing `CLAUDE.md` receives `@AGENTS.md`. `GEMINI.md` imports `AGENTS.md` and retains an existing import.
 
 ## Commands
 
 ```sh
-npx nightshade-methodology sync [root]     # install or refresh the rules and skill
-npx nightshade-methodology check [root]    # exit 1 if they are missing or stale (for CI)
-npx nightshade-methodology tokens [dir…]   # report CSS that breaks the variable grammar, in every directory given
+npx nightshade-methodology sync [root]
+npx nightshade-methodology check [root]
+npx nightshade-methodology tokens [dir…]
 ```
 
-`tokens` reads `.css`, `.scss` and the `<style>` blocks of `.vue` files. It checks variable names and fallbacks, selected legacy tokens, units, border arithmetic and `@layer` in Vue styles. It also flags `light-dark()` based on the property name. The checker cannot determine a variable's purpose from its name alone. It doesn't flag ramp steps: single-tone components may read them, and whether a component is multi-tone is a judgment call.
+- `sync` installs or refreshes the rules and skill.
+- `check` exits with status 1 when files are missing or stale.
+- `tokens` checks CSS, SCSS and Vue style blocks for variable names, fallbacks, legacy tokens, units,
+  border arithmetic, `light-dark()` placement and component `@layer` declarations.
+- The checker skips generated `palette.css`. Direct ramp references depend on whether a component supports
+  multiple tones, so they remain a review question.
 
-## Other tools
+## Other installations
 
-| Tool | Rules | Skill |
-|------|-------|-------|
-| **Claude Code** (as a plugin) | — | `/plugin marketplace add NightshadeUI/nightshade`, then `/plugin install nightshade@nightshade` |
-| **Cursor** (as a plugin) | the plugin adds `rules/nightshade.mdc` as an always-on rule | Customize → Plugins → From GitHub Repository → `NightshadeUI/nightshade` |
-| **Claude.ai, Claude Desktop** | paste `.agents/nightshade/RULES.md` into the project instructions | zip `skills/nightshade` and upload it under Settings → Capabilities → Skills |
+- A plugin installs the skill for one person. The npm package adds the methodology to the project.
+- Claude Code supports the marketplace and plugin commands below.
+- Cursor's plugin installer accepts the GitHub repository `NightshadeUI/nightshade` and includes `rules/nightshade.mdc`.
+- Claude.ai and Claude Desktop accept the standalone rules as project instructions and a zipped
+  `skills/nightshade` directory under Settings → Capabilities → Skills.
 
-A plugin installs the skill for one person. The npm package is what makes the rules part of the project.
-
-## Guidelines
-
-- [The model](./skills/nightshade/references/model.md): the seed, the principles, the tiers and cascade layers.
-- [Tokens](./skills/nightshade/references/tokens.md): every scale, context and role, with defaults.
-- [Palette](./skills/nightshade/references/palette.md): the spec, the generator, adding and tuning tones.
-- [Components](./skills/nightshade/references/components.md): the variable grammar, a component template, the prop grammar, app-wide defaults.
-- [Control compositions](./skills/nightshade/references/compositions.md) show a labeled preference, a message composer and a period selector.
-- [App stylesheets](./skills/nightshade/references/recipes/app-stylesheet.md) show a minimal CSS entry and a shared stylesheet workspace.
-- [Growing your own](./skills/nightshade/references/recipes/growing.md): from a palette spec to your own published system.
-
-## How it's built
-
-- **Rules** ([`AGENTS.md`](./AGENTS.md)) load on every turn, so they stay short: only the non-negotiables.
-- **The skill** ([`skills/nightshade`](./skills/nightshade/SKILL.md)) follows the open [Agent Skills](https://agentskills.io) format. Agents read only its name and description until a task needs it.
+```text
+/plugin marketplace add NightshadeUI/nightshade
+/plugin install nightshade@nightshade
+```
