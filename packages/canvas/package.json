@@ -20,19 +20,19 @@
     "scripts": {
         "build:watch": "vite build --watch",
         "build": "NODE_ENV=production vite build",
-        "test": "cd src/test && node --test"
+        "test": "node --test \"src/test/**/*.test.mjs\""
     },
     "peerDependencies": {
         "vue": "^3.5.22"
     },
     "dependencies": {
-        "@flexent/dom": "^2.30.0",
+        "@flexent/dom": "^2.31.0",
         "@nightshadeui/util": "3.23.0",
         "mesh-ioc": "^4.3.1",
         "nanoevent": "^1.0.0"
     },
     "devDependencies": {
-        "@flexent/init-decorator": "^2.30.0",
+        "@flexent/init-decorator": "^2.31.0",
         "@nightshadeui/vite": "3.23.0"
     }
 }

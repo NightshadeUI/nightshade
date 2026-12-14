@@ -28,7 +28,7 @@
     ],
     "scripts": {
         "build": "tsc -b",
-        "test": "cd out/test && node --test"
+        "test": "node --test \"out/test/**/*.test.js\""
     },
     "peerDependencies": {
         "@nightshadeui/particle-system": "3.23.0",

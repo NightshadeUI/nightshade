@@ -19,7 +19,7 @@
     "scripts": {
         "build:watch": "vite build --watch",
         "build": "NODE_ENV=production vite build",
-        "test": "cd src/test && node --test"
+        "test": "node --test \"src/test/**/*.test.mjs\""
     },
     "peerDependencies": {
         "vue": "^3.5.22"
