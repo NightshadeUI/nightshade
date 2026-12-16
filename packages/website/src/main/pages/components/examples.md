@@ -36,7 +36,7 @@ Press Enter to send or Shift+Enter for another line. Attached files can be downl
 
 <<< ../../components/examples/ChatExample.vue
 
-<<< ../../components/examples/partials/ChatComposer.vue
+<<< ../../components/examples/ChatComposer.vue
 
 <<< ../../components/SectionTitle.vue
 

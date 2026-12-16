@@ -46,10 +46,10 @@
     },
     "devDependencies": {
         "@fastify/pre-commit": "^2.2.2",
-        "@flexent/eslint-config": "^2.32.0",
-        "@flexent/eslint-config-vue": "^2.32.0",
-        "@flexent/methodology": "^2.32.0",
-        "@flexent/repo-tools": "^2.32.0",
+        "@flexent/eslint-config": "^2.33.0",
+        "@flexent/eslint-config-vue": "^2.33.0",
+        "@flexent/methodology": "^2.33.0",
+        "@flexent/repo-tools": "^2.33.0",
         "@types/node": "^24.19.5",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/language-core": "^3.4.1",
@@ -70,7 +70,7 @@
     },
     "allowScripts": {
         "@fastify/pre-commit@2.2.2": true,
-        "@flexent/methodology@2.32.0": true,
+        "@flexent/methodology@2.33.0": true,
         "fsevents": false
     }
 }

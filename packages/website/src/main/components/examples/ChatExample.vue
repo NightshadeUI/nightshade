@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import ChatComposer from './partials/ChatComposer.vue';
+import ChatComposer from './ChatComposer.vue';
 
 export default {
 
