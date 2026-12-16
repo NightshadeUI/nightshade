@@ -1,17 +1,30 @@
 <template>
-    <section class="ChatExample" aria-label="Editorial desk chat">
-        <HGroup class="RoomHeader" gap="1-5">
-            <span class="RoomMark tone-secondary" aria-hidden="true">
+    <section
+        class="ChatExample"
+        aria-label="Editorial desk chat">
+        <HGroup
+            class="RoomHeader"
+            gap="1-5">
+            <span
+                class="RoomMark tone-secondary"
+                aria-hidden="true">
                 #
             </span>
             <VGroup gap="0-5">
                 <SectionTitle>
                     Editorial desk
                 </SectionTitle>
-                <Hint class="text-s" text="Jules Park and Mara Ellis" />
+                <Hint
+                    class="text-s"
+                    text="Jules Park and Mara Ellis" />
             </VGroup>
         </HGroup>
-        <VGroup ref="thread" class="Thread" role="log" aria-label="Messages" gap="2">
+        <VGroup
+            ref="thread"
+            class="Thread"
+            role="log"
+            aria-label="Messages"
+            gap="2">
             <div
                 v-for="(message, index) in messages"
                 :key="index"
@@ -29,14 +42,22 @@
                     <span v-if="message.text">
                         {{ message.text }}
                     </span>
-                    <a v-if="message.url" class="File" :href="message.url" :download="message.filename">
-                        <i class="fas fa-paperclip" aria-hidden="true" />
+                    <a
+                        v-if="message.url"
+                        class="File"
+                        :href="message.url"
+                        :download="message.filename">
+                        <i
+                            class="fas fa-paperclip"
+                            aria-hidden="true" />
                         {{ message.filename }}
                     </a>
                 </div>
             </div>
         </VGroup>
-        <ChatComposer class="Composer" @send="postMessage" />
+        <ChatComposer
+            class="Composer"
+            @send="postMessage" />
     </section>
 </template>
 

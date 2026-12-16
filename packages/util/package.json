@@ -46,6 +46,6 @@
         "build": "tsc -b"
     },
     "dependencies": {
-        "@flexent/dom": "^2.31.0"
+        "@flexent/dom": "^2.32.0"
     }
 }

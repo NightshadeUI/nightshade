@@ -7,7 +7,9 @@
         :round="false"
         flat
         @submit.prevent="sendMessage">
-        <VGroup class="ComposerBody" gap="1">
+        <VGroup
+            class="ComposerBody"
+            gap="1">
             <textarea
                 ref="textarea"
                 v-model="draft"
@@ -16,7 +18,10 @@
                 placeholder="Message the editorial desk…"
                 rows="2"
                 @keydown.enter="handleEnter" />
-            <HGroup v-if="attachment" class="Attachment" gap="0-5">
+            <HGroup
+                v-if="attachment"
+                class="Attachment"
+                gap="0-5">
                 <span class="Filename nowrap">
                     {{ attachment.name }}
                 </span>
@@ -37,7 +42,11 @@
                     size="s"
                     outline
                     @click="$refs.file.click()" />
-                <input ref="file" type="file" hidden @change="pickFile" />
+                <input
+                    ref="file"
+                    type="file"
+                    hidden
+                    @change="pickFile" />
                 <Btn
                     type="submit"
                     label="Send"

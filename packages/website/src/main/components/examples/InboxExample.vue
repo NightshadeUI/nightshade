@@ -1,7 +1,9 @@
 <template>
     <div class="InboxExample">
         <div class="MailLayout">
-            <nav class="Folders" aria-label="Mail folders">
+            <nav
+                class="Folders"
+                aria-label="Mail folders">
                 <Btn
                     v-for="item in folders"
                     :key="item.name"
@@ -13,7 +15,9 @@
                     :ghost="folder !== item.name"
                     :aria-current="folder === item.name ? 'true' : undefined"
                     @click="openFolder(item.name)">
-                    <i :class="item.icon" aria-hidden="true" />
+                    <i
+                        :class="item.icon"
+                        aria-hidden="true" />
                     <span>
                         {{ item.name }}
                     </span>
@@ -23,7 +27,10 @@
                 </Btn>
             </nav>
             <div class="Mailbox">
-                <HGroup class="Toolbar" justify="space-between" wrap>
+                <HGroup
+                    class="Toolbar"
+                    justify="space-between"
+                    wrap>
                     <SectionTitle>
                         {{ folder }}
                     </SectionTitle>
@@ -82,12 +89,19 @@
                         size="xs"
                         flat
                         :outline="false" />
-                    <time class="Time" :datetime="mail.time">
+                    <time
+                        class="Time"
+                        :datetime="mail.time">
                         {{ mail.time }}
                     </time>
                 </HGroup>
-                <Hint v-if="!visible.length" class="Empty" :text="`No messages in ${folder}.`" />
-                <span class="Announce" role="status">
+                <Hint
+                    v-if="!visible.length"
+                    class="Empty"
+                    :text="`No messages in ${folder}.`" />
+                <span
+                    class="Announce"
+                    role="status">
                     {{ notice }}
                 </span>
             </div>

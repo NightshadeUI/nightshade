@@ -110,7 +110,9 @@
                         <Btn
                             label="Preview"
                             tone="secondary" />
-                        <Btn label="Cancel" outline />
+                        <Btn
+                            label="Cancel"
+                            outline />
                     </div>
                     <Hint class="Footnote">
                         The switches above set <code>

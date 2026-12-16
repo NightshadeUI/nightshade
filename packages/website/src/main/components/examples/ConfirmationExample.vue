@@ -23,10 +23,20 @@
                 <strong id="archive-title">
                     Archive this draft?
                 </strong>
-                <Hint id="archive-detail" text="Move the field guide proposal to Archive. You can restore it later." />
+                <Hint
+                    id="archive-detail"
+                    text="Move the field guide proposal to Archive. You can restore it later." />
                 <HGroup justify="end">
-                    <Btn ref="cancel" label="Cancel" outline @click="closePopup" />
-                    <Btn ref="archive" label="Archive" tone="primary" @click="archiveDraft" />
+                    <Btn
+                        ref="cancel"
+                        label="Cancel"
+                        outline
+                        @click="closePopup" />
+                    <Btn
+                        ref="archive"
+                        label="Archive"
+                        tone="primary"
+                        @click="archiveDraft" />
                 </HGroup>
             </VGroup>
         </ContextPopup>

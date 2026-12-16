@@ -37,7 +37,9 @@
             <VGroup
                 class="TestNode tone-primary"
                 :class="{ 'TestNode-selected': testNode.isSelected }">
-                <HGroup gap="1" align="stretch">
+                <HGroup
+                    gap="1"
+                    align="stretch">
                     <InputText
                         v-model="testNode.pos.x"
                         class="ControlInput"

@@ -1,11 +1,18 @@
 <template>
-    <form class="ProfileExample" @submit.prevent="submitProfile">
+    <form
+        class="ProfileExample"
+        @submit.prevent="submitProfile">
         <HGroup
             align="end"
             gap="4">
             <VGroup>
-                <div class="Portrait tone-secondary" aria-hidden="true">
-                    <img v-if="photoUrl" :src="photoUrl" alt="" />
+                <div
+                    class="Portrait tone-secondary"
+                    aria-hidden="true">
+                    <img
+                        v-if="photoUrl"
+                        :src="photoUrl"
+                        alt="" />
                     <span v-else>
                         {{ initials }}
                     </span>
@@ -17,7 +24,12 @@
                     outline
                     icon="fas fa-upload"
                     @click="$refs.photo.click()" />
-                <input ref="photo" type="file" accept="image/*" hidden @change="pickPhoto" />
+                <input
+                    ref="photo"
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    @change="pickPhoto" />
             </VGroup>
             <VGroup class="flex-1">
                 <InputText
@@ -60,23 +72,45 @@
             <legend>
                 Notifications
             </legend>
-            <HGroup tagName="label" justify="space-between">
+            <HGroup
+                tagName="label"
+                justify="space-between">
                 <FieldLabel>
                     Email me when I’m mentioned
                 </FieldLabel>
-                <Toggle v-model="profile.mentions" activeTone="primary" />
+                <Toggle
+                    v-model="profile.mentions"
+                    activeTone="primary" />
             </HGroup>
-            <HGroup tagName="label" justify="space-between">
+            <HGroup
+                tagName="label"
+                justify="space-between">
                 <FieldLabel>
                     Send a weekly digest
                 </FieldLabel>
-                <Toggle v-model="profile.digest" activeTone="primary" />
+                <Toggle
+                    v-model="profile.digest"
+                    activeTone="primary" />
             </HGroup>
         </fieldset>
-        <HGroup class="Actions" wrap>
-            <Btn type="submit" label="Submit" tone="primary" :disabled="!editor.dirty || !editor.isValid()" />
-            <Btn type="button" label="Cancel" outline :disabled="!editor.dirty" @click="cancelChanges" />
-            <Hint role="status" class="text-s" :text="editor.dirty ? 'Unsaved changes' : notice" />
+        <HGroup
+            class="Actions"
+            wrap>
+            <Btn
+                type="submit"
+                label="Submit"
+                tone="primary"
+                :disabled="!editor.dirty || !editor.isValid()" />
+            <Btn
+                type="button"
+                label="Cancel"
+                outline
+                :disabled="!editor.dirty"
+                @click="cancelChanges" />
+            <Hint
+                role="status"
+                class="text-s"
+                :text="editor.dirty ? 'Unsaved changes' : notice" />
         </HGroup>
     </form>
 </template>

@@ -19,8 +19,12 @@
         @mouseleave="hover = false"
         @focusin="focus = true"
         @focusout="focus = false">
-        <span v-if="isIndeterminate" class="Dash" />
-        <slot v-else-if="resolvedProps.modelValue" name="active">
+        <span
+            v-if="isIndeterminate"
+            class="Dash" />
+        <slot
+            v-else-if="resolvedProps.modelValue"
+            name="active">
             <component
                 :is="markComponent"
                 v-if="markComponent"
@@ -29,7 +33,9 @@
                 v-else
                 class="Mark" />
         </slot>
-        <slot v-else name="inactive" />
+        <slot
+            v-else
+            name="inactive" />
         <input
             :type="inputType"
             :name="resolvedProps.name"

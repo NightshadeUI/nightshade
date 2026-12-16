@@ -1,10 +1,15 @@
 <template>
     <VGroup class="DataCardsExample">
-        <HGroup justify="space-between" wrap>
+        <HGroup
+            justify="space-between"
+            wrap>
             <SectionTitle>
                 Field guide readership
             </SectionTitle>
-            <InputGroup class="input-size-s" role="group" aria-label="Reporting week">
+            <InputGroup
+                class="input-size-s"
+                role="group"
+                aria-label="Reporting week">
                 <Btn
                     v-for="(week, index) in weeks"
                     :key="week"
@@ -16,7 +21,11 @@
             </InputGroup>
         </HGroup>
         <div class="Cards">
-            <article v-for="metric in metrics" :key="metric.name" class="Card" :class="`tone-${metric.tone}`">
+            <article
+                v-for="metric in metrics"
+                :key="metric.name"
+                class="Card"
+                :class="`tone-${metric.tone}`">
                 <div class="Name">
                     {{ metric.name }}
                 </div>
