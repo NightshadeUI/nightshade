@@ -1,6 +1,6 @@
 {
     "name": "@nightshadeui/components",
-    "version": "3.26.0",
+    "version": "3.27.0",
     "description": "Standard Nightshade components: opt-in Vue primitives that read the styles",
     "author": "Boris Okunskiy",
     "license": "ISC",
@@ -36,10 +36,10 @@
         }
     },
     "dependencies": {
-        "@nightshadeui/util": "3.26.0",
-        "@nightshadeui/stylesheets": "3.26.0"
+        "@nightshadeui/util": "3.27.0",
+        "@nightshadeui/stylesheets": "3.27.0"
     },
     "devDependencies": {
-        "@nightshadeui/vite": "3.26.0"
+        "@nightshadeui/vite": "3.27.0"
     }
 }
