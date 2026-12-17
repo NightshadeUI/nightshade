@@ -16,7 +16,7 @@
         "vue": "^3.5.47"
     },
     "dependencies": {
-        "@flexent/stack-frontend": "^2.34.1",
+        "@flexent/stack-vue": "^2.35.0",
         "@nightshadeui/canvas": "3.28.0",
         "@nightshadeui/components": "3.28.0",
         "@nightshadeui/docs": "3.28.0",

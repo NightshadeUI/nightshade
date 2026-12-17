@@ -1,4 +1,4 @@
-import { EditSession } from '@flexent/stack-frontend';
+import { EditSession } from '@flexent/stack-vue';
 
 interface Profile {
     name: string;
